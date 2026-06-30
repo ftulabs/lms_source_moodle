@@ -528,9 +528,83 @@ class quiz_overview_report extends attempts_report {
      */
     protected function regrade_batch_of_attempts($quiz, array $attempts,
             bool $dryrun, \core\dml\sql_join $groupstudentsjoins) {
-        global $OUTPUT;
+        global $OUTPUT, $CFG;
         $this->clear_regrade_table($quiz, $groupstudentsjoins);
 
+        // Dry runs and a missing worker fall back to sequential regrading.
+        $workerscript = $CFG->dirroot . '/local/regrade_direct_jobe.php';
+        if ($dryrun || !file_exists($workerscript)) {
+            $this->regrade_batch_sequential($quiz, $attempts, $dryrun, $groupstudentsjoins);
+            return;
+        }
+
+        // Size the worker pool to the current Jobe cluster capacity.
+        $capacityscript = $CFG->dirroot . '/local/regrade_detect_capacity.php';
+        $capacity = file_exists($capacityscript)
+            ? json_decode(shell_exec('php ' . escapeshellarg($capacityscript)), true)
+            : null;
+        $workers = max(1, (int)($capacity['recommended_workers'] ?? 4));
+        $jobenodes = $capacity['jobe_nodes'] ?? '?';
+
+        $total = count($attempts);
+        $progressbar = new progress_bar('quiz_overview_regrade', 500, true);
+
+        // Stage attempt ids and a results log for the worker pool.
+        $logdir = sys_get_temp_dir() . '/regrade_' . $quiz->id . '_' . getmypid();
+        @mkdir($logdir, 0755, true);
+        $idsfile = $logdir . '/ids.txt';
+        $resultsfile = $logdir . '/results.jsonl';
+        file_put_contents($idsfile, implode("\n", array_map(static fn($a) => $a->id, $attempts)));
+        touch($resultsfile);
+
+        // Each worker regrades one attempt; xargs caps concurrency at $workers.
+        $cmd = sprintf(
+            'cat %s | xargs -P %d -I {} php -d memory_limit=256M %s {} >> %s 2>&1',
+            escapeshellarg($idsfile), $workers, escapeshellarg($workerscript), escapeshellarg($resultsfile)
+        );
+        $proc = proc_open($cmd, [
+            0 => ['pipe', 'r'],
+            1 => ['file', '/dev/null', 'w'],
+            2 => ['file', '/dev/null', 'w'],
+        ], $pipes);
+        fclose($pipes[0]);
+
+        // Report progress by counting completed result lines.
+        do {
+            $status = proc_get_status($proc);
+            clearstatcache(true, $resultsfile);
+            $done = min(count(file($resultsfile, FILE_SKIP_EMPTY_LINES)), $total);
+            $progressbar->update($done, $total, "Regrading {$done}/{$total} ({$workers} workers, {$jobenodes} Jobe nodes)");
+            if ($status['running']) {
+                usleep(500000);
+            }
+        } while ($status['running']);
+        proc_close($proc);
+
+        clearstatcache(true, $resultsfile);
+        $done = count(file($resultsfile, FILE_SKIP_EMPTY_LINES));
+        $progressbar->update($done, $total, "Regrade complete: {$done} attempts");
+
+        @unlink($idsfile);
+        @unlink($resultsfile);
+        @rmdir($logdir);
+
+        if (!$dryrun) {
+            $this->update_overall_grades($quiz);
+        }
+    }
+
+    /**
+     * Sequential regrade, used for dry runs or when the parallel worker is unavailable.
+     *
+     * @param stdClass $quiz the quiz settings.
+     * @param array $attempts attempts to regrade.
+     * @param bool $dryrun if true, only report what would change.
+     * @param \core\dml\sql_join $groupstudentsjoins which users' attempts to consider.
+     */
+    protected function regrade_batch_sequential($quiz, array $attempts,
+            bool $dryrun, \core\dml\sql_join $groupstudentsjoins) {
+        global $OUTPUT;
         $progressbar = new progress_bar('quiz_overview_regrade', 500, true);
         $a = [
             'count' => count($attempts),
