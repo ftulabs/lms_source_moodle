@@ -3,10 +3,19 @@ defined('MOODLE_INTERNAL') || die();
 
 class qformat_aipdf extends qformat_default {
     
-    public function provide_import() {
-        return true;
+    public function provide_import() {                                                                                                                                         
+        return true;                                                                                                                                                           
     }
     
+    public function mime_type() {
+        return 'application/pdf';
+    }
+        
+    public function export_file_extension() {
+        return '.pdf';
+    }
+
+                 
     public function importprocess() {
         global $USER;
         
