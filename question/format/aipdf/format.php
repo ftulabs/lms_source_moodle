@@ -20,7 +20,7 @@ class qformat_aipdf extends qformat_default {
         global $USER;
         
         // Lấy đường dẫn thật của file PDF vừa upload
-        $filename = $this->realfilename;
+        $filename = !empty($this->filename) ? $this->filename : $this->realfilename;
         if (empty($filename) || !file_exists($filename)) {
             $this->error('Không tìm thấy file PDF.');
             return false;
@@ -31,7 +31,7 @@ class qformat_aipdf extends qformat_default {
         $cfile = new CURLFile($filename, 'application/pdf', 'exam.pdf');
         $data = array('image' => $cfile);
         
-        curl_setopt($ch, CURLOPT_URL, 'http://localhost:8000/api/v1/generate-xml-image');
+        curl_setopt($ch, CURLOPT_URL, 'http://aipdf.internal:8000/api/v1/generate-xml-image');
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
