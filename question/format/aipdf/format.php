@@ -58,6 +58,10 @@ class qformat_aipdf extends qformat_default {
         }
         
         $xml_string = $json['xml'];
+        if (!str_contains($xml_string, '<question')) {
+            $this->error('AI Server không tìm thấy câu hỏi nào trong file PDF đã upload.');
+            return false;
+        }
         
         // MẸO: Lưu chuỗi XML ra một file tạm, rồi dùng lại plugin qformat_xml có sẵn của Moodle để đọc!
         $temp_xml_file = make_request_directory() . '/temp_ai_parsed.xml';
