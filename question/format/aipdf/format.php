@@ -3,15 +3,24 @@ defined('MOODLE_INTERNAL') || die();
 
 class qformat_aipdf extends qformat_default {
     
-    public function provide_import() {
-        return true;
+    public function provide_import() {                                                                                                                                         
+        return true;                                                                                                                                                           
     }
     
+    public function mime_type() {
+        return 'application/pdf';
+    }
+        
+    public function export_file_extension() {
+        return '.pdf';
+    }
+
+                 
     public function importprocess() {
         global $USER;
         
         // Lấy đường dẫn thật của file PDF vừa upload
-        $filename = $this->realfilename;
+        $filename = !empty($this->filename) ? $this->filename : $this->realfilename;
         if (empty($filename) || !file_exists($filename)) {
             $this->error('Không tìm thấy file PDF.');
             return false;
@@ -22,7 +31,11 @@ class qformat_aipdf extends qformat_default {
         $cfile = new CURLFile($filename, 'application/pdf', 'exam.pdf');
         $data = array('image' => $cfile);
         
-        curl_setopt($ch, CURLOPT_URL, 'http://localhost:8000/api/v1/generate-xml-image');
+        $api_url = getenv('MOODLE_AI_IMPORT_URL');
+        if (empty($api_url)) {
+            $api_url = 'http://aipdf.internal:8000/api/v1/generate-xml-image';
+        }
+        curl_setopt($ch, CURLOPT_URL, $api_url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
