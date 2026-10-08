@@ -157,7 +157,7 @@ class qtype_coderunner_testing_outcome {
     public function mark_as_fraction() {
         if ($this->status === self::STATUS_VALID) {
             // Need to return exactly 1.0 for a right answer.
-            $fraction = $this->actualmark / $this->maxpossmark;
+            $fraction = $this->maxpossmark > 0 ? $this->actualmark / $this->maxpossmark : 0.0;
             return abs($fraction - 1.0) < self::TOLERANCE ? 1.0 : $fraction;
         } else {
             return 0;
@@ -361,7 +361,7 @@ class qtype_coderunner_testing_outcome {
         foreach ($this->testresults as $testresult) {
             $testisvisible = $this->should_display_result($testresult) && !$hidingrest;
             if ($canviewhidden || $testisvisible) {
-                $fraction = $testresult->awarded / $testresult->mark;
+                $fraction = $testresult->mark > 0 ? $testresult->awarded / $testresult->mark : (empty($testresult->iscorrect) ? 0.0 : 1.0);
                 $tablerow = [$fraction];   // Will be rendered as tick or cross.
                 $icol = 0;
                 foreach ($resultcolumns as $colspec) {
