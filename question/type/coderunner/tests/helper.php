@@ -27,8 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/question/type/coderunner/tests/test.php');
 
-qtype_coderunner_testcase::setup_test_sandbox_configuration();
-
 // Special class of exception thrown when the helper is asked to construct
 // a CodeRunner question of a type for which no prototype exists.
 // This may occur if, say Matlab has been installed in a sandbox but the
@@ -193,7 +191,7 @@ class qtype_coderunner_test_helper extends question_test_helper {
 
 
     /**
-     * Gets the form data that would come back when the editing form is saved,
+     * Gets the form data that would come back when the editing form is saved
      * if you were creating a Python3 question with a template that just
      * prints the student answer. This question has no test cases defined.
      * @return stdClass the form data.

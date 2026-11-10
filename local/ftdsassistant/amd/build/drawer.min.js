@@ -1,0 +1,478 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+
+/**
+ * Right-hand "Trợ lý Moodle" drawer for site admins.
+ *
+ * Written directly as an AMD module (no grunt toolchain on the server); amd/build/drawer.min.js is a copy.
+ * All assistant HTML comes from the server already rendered from markdown and sanitised by HTML Purifier;
+ * everything else (user text, statuses, errors, confirmation dialogs) is inserted with textContent.
+ *
+ * @module     local_ftdsassistant/drawer
+ * @copyright  2026 FTU Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['jquery', 'core/ajax', 'core/drawer', 'core/pubsub', 'core/drawer_events'],
+function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
+    'use strict';
+
+    var Drawer = DrawerModule.default || DrawerModule;
+    var PubSub = PubSubModule.default || PubSubModule;
+    var DrawerEvents = DrawerEventsModule.default || DrawerEventsModule;
+
+    var ACTIVE = ['queued', 'running', 'confirm'];
+    var STORAGE_KEY = 'local_ftdsassistant_open';
+
+    var S = {};
+    var root = null;
+    var els = {};
+    var loaded = false;
+    var loading = null;
+    var activeTurn = 0;
+    var pollTimer = null;
+    var pollFailures = 0;
+    var turns = {};
+
+    /**
+     * Call one external function.
+     *
+     * @param {String} name
+     * @param {Object} args
+     * @returns {Promise}
+     */
+    var call = function(name, args) {
+        return Ajax.call([{methodname: 'local_ftdsassistant_' + name, args: args || {}}])[0];
+    };
+
+    /**
+     * Create an element.
+     *
+     * @param {String} tag
+     * @param {String} cls
+     * @param {String} text optional textContent
+     * @returns {HTMLElement}
+     */
+    var el = function(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) {
+            node.className = cls;
+        }
+        if (text !== undefined && text !== null) {
+            node.textContent = text;
+        }
+        return node;
+    };
+
+    var errorText = function(ex) {
+        if (ex && (ex.message || ex.error)) {
+            return ex.message || ex.error;
+        }
+        return String(ex);
+    };
+
+    var nearBottom = function() {
+        var m = els.messages;
+        return m.scrollHeight - m.scrollTop - m.clientHeight < 120;
+    };
+
+    var scrollBottom = function() {
+        els.messages.scrollTop = els.messages.scrollHeight;
+    };
+
+    var setNotice = function(text) {
+        els.notice.textContent = text || '';
+        els.notice.classList.toggle('hidden', !text);
+    };
+
+    var setBusy = function(busy) {
+        document.querySelectorAll('[data-region="local-ftdsassistant-busy"]').forEach(function(dot) {
+            dot.classList.toggle('hidden', !busy);
+        });
+        els.send.disabled = !!busy;
+    };
+
+    var storage = function(value) {
+        try {
+            if (value === undefined) {
+                return window.sessionStorage.getItem(STORAGE_KEY);
+            }
+            if (value) {
+                window.sessionStorage.setItem(STORAGE_KEY, '1');
+            } else {
+                window.sessionStorage.removeItem(STORAGE_KEY);
+            }
+        } catch (e) {
+            // Storage unavailable (private mode): the drawer simply does not reopen across pages.
+        }
+        return null;
+    };
+
+    var renderWelcome = function() {
+        var box = el('div', 'lfa-welcome');
+        box.setAttribute('data-region', 'lfa-welcome');
+        box.appendChild(el('p', 'mb-0', S.welcome));
+        var chip = el('button', 'btn lfa-chip', S.example1);
+        chip.type = 'button';
+        chip.addEventListener('click', function() {
+            els.input.value = S.example1;
+            send();
+        });
+        box.appendChild(chip);
+        els.messages.appendChild(box);
+    };
+
+    var removeWelcome = function() {
+        var w = els.messages.querySelector('[data-region="lfa-welcome"]');
+        if (w) {
+            w.remove();
+        }
+    };
+
+    /**
+     * Render a turn (user bubble + assistant bubble) and remember its nodes.
+     *
+     * @param {Object} t turn as returned by the server
+     */
+    var renderTurn = function(t) {
+        var user = el('div', 'lfa-msg lfa-msg-user');
+        user.appendChild(el('div', 'lfa-who', S.you));
+        user.appendChild(el('div', 'lfa-bubble', t.prompt));
+        els.messages.appendChild(user);
+
+        var asst = el('div', 'lfa-msg lfa-msg-assistant');
+        asst.appendChild(el('div', 'lfa-who', S.assistant));
+        var bubble = el('div', 'lfa-bubble hidden');
+        var status = el('div', 'lfa-status hidden');
+        var dots = el('span', 'lfa-dots');
+        dots.setAttribute('aria-hidden', 'true');
+        dots.appendChild(el('span'));
+        dots.appendChild(el('span'));
+        dots.appendChild(el('span'));
+        var statusText = el('span');
+        status.appendChild(dots);
+        status.appendChild(statusText);
+        var error = el('div', 'lfa-error hidden');
+        error.setAttribute('role', 'alert');
+        asst.appendChild(bubble);
+        asst.appendChild(status);
+        asst.appendChild(error);
+        els.messages.appendChild(asst);
+
+        turns[t.id] = {bubble: bubble, status: status, statusText: statusText, error: error, wrap: asst,
+            confirm: null, html: null};
+        updateTurn(t);
+    };
+
+    /**
+     * Show the confirmation card raised by an OWUI tool (__event_call__ "confirmation").
+     *
+     * @param {Object} t
+     * @param {Object} nodes
+     */
+    var showConfirm = function(t, nodes) {
+        if (nodes.confirm) {
+            return;
+        }
+        var card = el('div', 'lfa-confirm');
+        card.setAttribute('role', 'alertdialog');
+        card.appendChild(el('div', 'lfa-confirm-title', t.confirmtitle || S.confirmheading));
+        card.appendChild(el('div', 'lfa-confirm-message', t.confirmmessage));
+        var actions = el('div', 'lfa-confirm-actions');
+        var yes = el('button', 'btn btn-primary btn-sm', S.confirmyes);
+        var no = el('button', 'btn btn-secondary btn-sm', S.confirmno);
+        yes.type = no.type = 'button';
+        var answer = function(accept) {
+            yes.disabled = no.disabled = true;
+            call('answer_confirmation', {turnid: t.id, accept: accept}).then(function() {
+                actions.replaceWith(el('div', 'lfa-confirm-done', accept ? S.confirmsent_yes : S.confirmsent_no));
+                return null;
+            }).catch(function(ex) {
+                yes.disabled = no.disabled = false;
+                setNotice(errorText(ex));
+            });
+        };
+        yes.addEventListener('click', function() {
+            answer(true);
+        });
+        no.addEventListener('click', function() {
+            answer(false);
+        });
+        actions.appendChild(yes);
+        actions.appendChild(no);
+        card.appendChild(actions);
+        nodes.wrap.appendChild(card);
+        nodes.confirm = card;
+        yes.focus();
+    };
+
+    /**
+     * Apply a polled turn state to its nodes.
+     *
+     * @param {Object} t
+     */
+    var updateTurn = function(t) {
+        var nodes = turns[t.id];
+        if (!nodes) {
+            return;
+        }
+        if (t.html !== nodes.html) {
+            // Server-rendered, HTML Purifier-sanitised markdown.
+            nodes.bubble.innerHTML = t.html;
+            nodes.html = t.html;
+        }
+        nodes.bubble.classList.toggle('hidden', !t.html);
+        var active = ACTIVE.indexOf(t.status) !== -1;
+        nodes.status.classList.toggle('hidden', !active || t.hasconfirm);
+        nodes.statusText.textContent = t.statustext || S.thinking;
+        nodes.error.textContent = t.status === 'error' ? t.error : '';
+        nodes.error.classList.toggle('hidden', t.status !== 'error');
+        if (t.hasconfirm) {
+            showConfirm(t, nodes);
+        } else if (nodes.confirm && nodes.confirm.querySelector('.lfa-confirm-actions')) {
+            // Dialog resolved elsewhere (timeout): drop the stale buttons.
+            nodes.confirm.remove();
+            nodes.confirm = null;
+        }
+    };
+
+    var stopPolling = function() {
+        if (pollTimer) {
+            clearTimeout(pollTimer);
+            pollTimer = null;
+        }
+        activeTurn = 0;
+        setBusy(false);
+    };
+
+    var poll = function() {
+        pollTimer = null;
+        if (!activeTurn) {
+            return;
+        }
+        var id = activeTurn;
+        call('poll_turn', {turnid: id}).then(function(t) {
+            pollFailures = 0;
+            var stick = nearBottom();
+            updateTurn(t);
+            if (stick) {
+                scrollBottom();
+            }
+            if (ACTIVE.indexOf(t.status) !== -1) {
+                pollTimer = setTimeout(poll, t.status === 'confirm' ? 1500 : 900);
+            } else {
+                stopPolling();
+            }
+            return null;
+        }).catch(function(ex) {
+            pollFailures++;
+            if (pollFailures > 5) {
+                stopPolling();
+                setNotice(errorText(ex));
+            } else {
+                pollTimer = setTimeout(poll, 2000 * pollFailures);
+            }
+        });
+    };
+
+    var startPolling = function(id) {
+        activeTurn = id;
+        pollFailures = 0;
+        setBusy(true);
+        if (pollTimer) {
+            clearTimeout(pollTimer);
+        }
+        pollTimer = setTimeout(poll, 600);
+    };
+
+    var loadState = function() {
+        if (loading) {
+            return loading;
+        }
+        loading = call('get_state', {}).then(function(state) {
+            loaded = true;
+            els.messages.textContent = '';
+            turns = {};
+            setNotice(state.notice);
+            if (!state.turns.length) {
+                renderWelcome();
+            }
+            state.turns.forEach(renderTurn);
+            scrollBottom();
+            if (state.activeturnid) {
+                startPolling(state.activeturnid);
+            }
+            return null;
+        }).catch(function(ex) {
+            setNotice(errorText(ex));
+        }).then(function() {
+            loading = null;
+            return null;
+        });
+        return loading;
+    };
+
+    var autosize = function() {
+        els.input.style.height = 'auto';
+        els.input.style.height = Math.min(els.input.scrollHeight + 2, 160) + 'px';
+    };
+
+    var send = function() {
+        var text = els.input.value.trim();
+        if (!text) {
+            return;
+        }
+        if (activeTurn) {
+            setNotice(S.busy);
+            return;
+        }
+        els.send.disabled = true;
+        call('send_message', {message: text}).then(function(res) {
+            if (!res.turnid) {
+                els.send.disabled = false;
+                setNotice(res.error);
+                return null;
+            }
+            setNotice('');
+            removeWelcome();
+            els.input.value = '';
+            autosize();
+            renderTurn({id: res.turnid, prompt: text, html: '', status: res.error ? 'error' : 'queued',
+                statustext: S.connecting, error: res.error, hasconfirm: false});
+            scrollBottom();
+            if (!res.error) {
+                startPolling(res.turnid);
+            } else {
+                els.send.disabled = false;
+            }
+            return null;
+        }).catch(function(ex) {
+            els.send.disabled = false;
+            setNotice(errorText(ex));
+        });
+    };
+
+    var newConversation = function() {
+        call('new_conversation', {}).then(function(res) {
+            if (!res.ok) {
+                setNotice(res.error);
+                return null;
+            }
+            stopPolling();
+            turns = {};
+            els.messages.textContent = '';
+            setNotice('');
+            renderWelcome();
+            els.input.focus();
+            return null;
+        }).catch(function(ex) {
+            setNotice(errorText(ex));
+        });
+    };
+
+    var toggles = function() {
+        return document.querySelectorAll('[data-action="local-ftdsassistant-toggle"]');
+    };
+
+    var isOpen = function() {
+        return !root.classList.contains('hidden');
+    };
+
+    var open = function() {
+        Drawer.show(root);
+        toggles().forEach(function(t) {
+            t.setAttribute('aria-expanded', 'true');
+        });
+        // Close the messaging drawer if it is open, like Moodle's own right-hand drawers do.
+        PubSub.publish('message-drawer-hide');
+        storage(true);
+        if (!loaded) {
+            loadState();
+        }
+        setTimeout(function() {
+            els.input.focus();
+        }, 50);
+    };
+
+    var close = function() {
+        Drawer.hide(root);
+        toggles().forEach(function(t) {
+            t.setAttribute('aria-expanded', 'false');
+        });
+        storage(false);
+    };
+
+    return {
+        /**
+         * Initialise.
+         *
+         * @param {Object} config {strings: {...}}
+         */
+        init: function(config) {
+            root = document.getElementById('local-ftdsassistant-drawer');
+            if (!root || root.dataset.lfaInit) {
+                return;
+            }
+            root.dataset.lfaInit = '1';
+            S = config.strings || {};
+            els = {
+                messages: root.querySelector('[data-region="lfa-messages"]'),
+                notice: root.querySelector('[data-region="lfa-notice"]'),
+                form: root.querySelector('[data-region="lfa-form"]'),
+                input: root.querySelector('[data-region="lfa-input"]'),
+                send: root.querySelector('[data-action="lfa-send"]')
+            };
+
+            document.addEventListener('click', function(e) {
+                var toggle = e.target.closest('[data-action="local-ftdsassistant-toggle"]');
+                if (toggle) {
+                    e.preventDefault();
+                    if (isOpen()) {
+                        close();
+                    } else {
+                        open();
+                    }
+                }
+            });
+            root.querySelector('[data-action="lfa-close"]').addEventListener('click', function() {
+                close();
+                var t = toggles()[0];
+                if (t) {
+                    t.focus();
+                }
+            });
+            root.querySelector('[data-action="lfa-new"]').addEventListener('click', newConversation);
+            root.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    close();
+                }
+            });
+            els.form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                send();
+            });
+            els.input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+                    e.preventDefault();
+                    send();
+                }
+            });
+            els.input.addEventListener('input', autosize);
+
+            // Another right-hand drawer (e.g. messaging) opened: get out of its way.
+            PubSub.subscribe(DrawerEvents.DRAWER_SHOWN, function(shown) {
+                var node = shown && shown.get ? shown.get(0) : shown;
+                if (node && node !== root && isOpen()) {
+                    close();
+                }
+            });
+
+            if (storage() === '1') {
+                open();
+            }
+        }
+    };
+});

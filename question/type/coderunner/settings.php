@@ -30,7 +30,7 @@ $links = [
     get_string(
         'bulkquestiontester',
         'qtype_coderunner',
-        ['link' => (string) new moodle_url('/question/type/coderunner/bulktestindex.php')]
+        ['link' => (string) new moodle_url('/question/type/coderunner/scripts/bulktest.php')]
     ),
 ];
 
@@ -90,60 +90,17 @@ $settings->add(new admin_setting_configcheckbox(
     false
 ));
 
-// Local server fallback resource limits
-$settings->add(new admin_setting_heading(
-    'localjobe_limits',
-    get_string('localjobe_limits', 'qtype_coderunner'),
-    get_string('localjobe_limits_desc', 'qtype_coderunner')
-));
-
-$settings->add(new admin_setting_configtext(
-    "qtype_coderunner/localjobe_max_cpu_percent",
-    get_string('localjobe_max_cpu_percent', 'qtype_coderunner'),
-    get_string('localjobe_max_cpu_percent_desc', 'qtype_coderunner'),
-    80,
-    PARAM_INT,
-    5
-));
-
-$settings->add(new admin_setting_configtext(
-    "qtype_coderunner/localjobe_max_ram_percent",
-    get_string('localjobe_max_ram_percent', 'qtype_coderunner'),
-    get_string('localjobe_max_ram_percent_desc', 'qtype_coderunner'),
-    80,
-    PARAM_INT,
-    5
-));
-
-$settings->add(new admin_setting_configtext(
-    "qtype_coderunner/localjobe_max_concurrent",
-    get_string('localjobe_max_concurrent', 'qtype_coderunner'),
-    get_string('localjobe_max_concurrent_desc', 'qtype_coderunner'),
-    10,
-    PARAM_INT,
-    5
-));
-
-$settings->add(new admin_setting_configtext(
-    "qtype_coderunner/localjobe_rate_limit_per_minute",
-    get_string('localjobe_rate_limit_per_minute', 'qtype_coderunner'),
-    get_string('localjobe_rate_limit_per_minute_desc', 'qtype_coderunner'),
-    60,
-    PARAM_INT,
-    5
-));
-
 
 // Deprecated setting in v2025070800. Now using db/caches.php for ttl.
 // $cachettlsetting = new admin_setting_configtext(
-//     "qtype_coderunner/gradecachettl",
-//     get_string('settingsgradecachettl', 'qtype_coderunner'),
-//     get_string('settingsgradecachettl_desc', 'qtype_coderunner'),
-//     constants::GRADING_CACHE_DEFAULT_TTL,
-//     PARAM_INT,
-//     10
+// "qtype_coderunner/gradecachettl",
+// get_string('settingsgradecachettl', 'qtype_coderunner'),
+// get_string('settingsgradecachettl_desc', 'qtype_coderunner'),
+// constants::GRADING_CACHE_DEFAULT_TTL,
+// PARAM_INT,
+// 10
 // );
-//$settings->add($cachettlsetting);
+// $settings->add($cachettlsetting).
 
 
 $settings->add(new admin_setting_configtext(

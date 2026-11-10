@@ -1,0 +1,34 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+}}
+{{!
+    @template local_ftdsassistant/navbar_toggle
+
+    Navbar button that opens the assistant drawer (same slot/markup as the messaging toggle).
+
+    Example context (json):
+    {
+        "title": "Mở/đóng Trợ lý Moodle"
+    }
+}}
+<div class="popover-region collapsed local-ftdsassistant-toggle-region">
+    <a
+        href="#"
+        id="local-ftdsassistant-toggle"
+        class="nav-link popover-region-toggle position-relative icon-no-margin"
+        role="button"
+        aria-expanded="false"
+        aria-controls="local-ftdsassistant-drawer"
+        aria-label="{{title}}"
+        title="{{title}}"
+        data-action="local-ftdsassistant-toggle"
+    >
+        <i class="icon fa fa-robot fa-fw" aria-hidden="true"></i>
+        <span class="local-ftdsassistant-busy-dot hidden" data-region="local-ftdsassistant-busy"></span>
+    </a>
+</div>

@@ -1,0 +1,65 @@
+/* Regrade tracker grid. Colours come from Bootstrap's table-info / table-success /
+   table-warning cell classes; these rules only handle layout and readability. */
+.local-regradetracker-summary .rgt-slotpending {
+    margin-right: .75rem;
+    white-space: nowrap;
+}
+
+.local-regradetracker-wrap {
+    max-height: 75vh;
+    overflow: auto;
+}
+
+table.local-regradetracker-grid {
+    font-size: .875rem;
+    margin-bottom: 0;
+}
+
+table.local-regradetracker-grid thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #fff;
+    white-space: nowrap;
+}
+
+table.local-regradetracker-grid td.rgt-student {
+    min-width: 12rem;
+}
+
+table.local-regradetracker-grid td.rgt-cell {
+    min-width: 8.5rem;
+    vertical-align: top;
+}
+
+table.local-regradetracker-grid .rgt-mark {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+table.local-regradetracker-grid .rgt-by {
+    display: block;
+    font-size: .75rem;
+    color: #495057;
+    line-height: 1.2;
+}
+
+table.local-regradetracker-grid form.rgt-toggle {
+    display: inline;
+    margin: 0;
+}
+
+table.local-regradetracker-grid .rgt-cell .btn-sm {
+    padding: 0 .35rem;
+    font-size: .75rem;
+    margin-top: .2rem;
+}
+
+table.local-regradetracker-grid td.rgt-progress {
+    white-space: nowrap;
+}
+
+table.local-regradetracker-grid tr.rgt-rowdone td.rgt-progress {
+    color: #1e7e34;
+    font-weight: 600;
+}

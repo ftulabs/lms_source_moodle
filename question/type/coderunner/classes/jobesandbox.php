@@ -57,13 +57,6 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
     private $languages = null;   // Languages supported by this sandbox.
     private $httpcode = null;    // HTTP response code.
     private $response = null;    // Response from HTTP request to server.
-    private $servers_tried = []; // Track which servers have been tried for fallback.
-    
-    // Cache for resource checks (to avoid checking too frequently)
-    private static $resource_check_cache = null;
-    private static $resource_check_time = null;
-    private static $concurrent_requests = 0; // Track concurrent requests to local server
-    private static $rate_limit_timestamps = []; // Track request timestamps for rate limiting
 
     /** @var ?string Jobe server host name. */
     private $jobeserver;
@@ -180,13 +173,13 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
         $cachesuffix = "___{$cachecategory}___";
 
         // if ($context->context_level == CONTEXT_COURSECAT) {
-        //     $cachesuffix = "_coursecatcontextid_{$courseid}";
+        // $cachesuffix = "_coursecatcontextid_{$courseid}";
         // } else {
-        //     $cachesuffix = "_courseid_{$courseid}";
+        // $cachesuffix = "_courseid_{$courseid}";
         // }
 
         // if ($cachecategory === 'uncategorized') {
-        //     echo $cachecategory;
+        // echo $cachecategory;
         // }
 
         $language = strtolower($language);
@@ -267,7 +260,6 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
 
         if (!$runresult) {  // If cache read failed regrade, to be safe.
             $this->currentjobid = sprintf('%08x', mt_rand());
-            $this->servers_tried = []; // Reset servers tried list for this execution.
 
             // Create a single curl object here, with support for cookies, and use it for all requests.
             // This supports Jobe back-ends that use cookies for sticky load-balancing.
@@ -281,23 +273,6 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
                     'CURLOPT_COOKIEFILE' => $cookiefile,
             ]);
             $postbody = ['run_spec' => $runspec];
-            
-            // Track the current server being used (use first server by priority).
-            $original_server_setting = $this->jobeserver;
-            $all_servers = [];
-            $current_server = $this->jobeserver;
-            
-            // Parse all servers if multiple are configured
-            if (strpos($current_server, ';') !== false) {
-                $all_servers = array_values(array_filter(array_map('trim', explode(';', $current_server)), 'strlen'));
-                $current_server = $all_servers[0]; // Use first server (priority order - remote first).
-                // Temporarily set to first server to ensure get_jobe_connection_info uses it
-                $this->jobeserver = $current_server;
-            } else {
-                $all_servers = [$current_server];
-            }
-            $this->servers_tried[] = $current_server;
-            
             // Try submitting the job. If we get a 404, try again after
             // putting all the files on the server. Anything else is an error.
             $httpcode = $this->submit($postbody, $curl);
@@ -313,82 +288,13 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
                 }
             }
 
-            // NEW: Handle 429 (rate limit) - fallback to local server
-            if ($httpcode == 429 && count($all_servers) > 1) {
-                // Find local server (localhost, 127.0.0.1, or contains 'local')
-                $local_server = null;
-                foreach ($all_servers as $server) {
-                    $server_lower = strtolower($server);
-                    if (strpos($server_lower, 'localhost') !== false || 
-                        strpos($server_lower, '127.0.0.1') !== false ||
-                        strpos($server_lower, 'local') !== false ||
-                        $server === 'localhost' || $server === '127.0.0.1') {
-                        $local_server = $server;
-                        break;
-                    }
-                }
-                
-                // If local server found and not already tried, check resources before fallback
-                if ($local_server && !in_array($local_server, $this->servers_tried)) {
-                    // Check if local server resources are available before falling back
-                    if ($this->check_local_server_resources()) {
-                        // Increment concurrent request counter
-                        self::$concurrent_requests++;
-                        
-                        try {
-                            // Switch to local server for this request
-                            $this->jobeserver = $local_server;
-                            $this->servers_tried[] = $local_server;
-                            $current_server = $local_server; // Update current server for logging
-                            
-                            // Delete old cookie file and create new one for new server
-                            @unlink($cookiefile);
-                            $cookiefile = $CFG->tempdir . '/qtype_coderunner/session_cookies_' . $this->currentjobid . '.txt';
-                            
-                            // Recreate curl for new server (new connection)
-                            $curl = new curl();
-                            $curl->setopt([
-                                'CURLOPT_COOKIEJAR' => $cookiefile,
-                                'CURLOPT_COOKIEFILE' => $cookiefile,
-                            ]);
-                            
-                            // Retry submission with local server
-                            $httpcode = $this->submit($postbody, $curl);
-                            
-                            // Handle 404 again if needed (for file uploads)
-                            if ($httpcode == 404 && $files !== null) {
-                                foreach ($files as $filename => $contents) {
-                                    if (($httpcode = $this->put_file($contents, $curl)) != 204) {
-                                        break;
-                                    }
-                                }
-                                if ($httpcode == 204) {
-                                    $httpcode = $this->submit($postbody, $curl);
-                                }
-                            }
-                        } finally {
-                            // Always decrement concurrent request counter
-                            self::$concurrent_requests--;
-                        }
-                    } else {
-                        // Resources not available, don't fallback - return 429 error
-                        // This prevents flooding the local server
-                    }
-                }
-            }
-
             // Delete the cookie file.
             @unlink($cookiefile);
-            
-            // Restore original server setting for next request
-            $this->jobeserver = $original_server_setting;
 
             $runresult = [];
             $runresult['sandboxinfo'] = [
-                'jobeserver' => $current_server, // Show which server was actually used
+                'jobeserver' => $this->jobeserver,
                 'jobeapikey' => $this->apikey,
-                'servers_tried' => $this->servers_tried, // Track fallback
-                'fallback_used' => (count($this->servers_tried) > 1), // Boolean flag
             ];
 
             $okresponse = in_array($httpcode, [200, 203]);  // Allow 203, which can result from an intevening proxy server.
@@ -447,11 +353,11 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
             // Skip "//" comments.
             if ($prog[$i] . $prog[$i + 1] == '//') {
                 $skipto = strpos($prog, "\n", $i + 2);
-            // Skip "/**/" comments.
+                // Skip "/**/" comments.
             } else if ($prog[$i] . $prog[$i + 1] == '/*') {
                 $skipto = strpos($prog, '*/', $i + 2) + 2;
                 $filteredprog[] = ' ';  // The string '/**/' is a token delimiter.
-            // Skip strings.
+                // Skip strings.
             } else if ($prog[$i] == '"') {
                 // Matches the whole string.
                 if (preg_match('/"((\\.)|[^\\"])*"/', $prog, $matches, 0, $i)) {
@@ -459,7 +365,7 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
                 } else {
                     $skipto = false;
                 }
-            // Copy everything else.
+                // Copy everything else.
             } else {
                 $filteredprog[] = $prog[$i];
             }
@@ -497,7 +403,6 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
             '400' => self::JOBE_400_ERROR,
             '401' => self::SUBMISSION_LIMIT_EXCEEDED,
             '403' => self::AUTH_ERROR,
-            '429' => self::SUBMISSION_LIMIT_EXCEEDED,  // Too Many Requests - rate limit exceeded
         ];
         if (isset($codemap[$httpcode])) {
             return $codemap[$httpcode];
@@ -517,8 +422,7 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
 
         [$url, $headers] = $this->get_jobe_connection_info($resource);
 
-        $body = ["file_contents" => $contentsb64];
-        $curl->setHeader($headers);
+        $body = ['file_contents' => $contentsb64];
         $result = $curl->put($url, json_encode($body));
         $returncode = $curl->info['http_code'];
         return $result === false ? -1 : $returncode;
@@ -531,28 +435,21 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
      * also get the HTTP headers that should be sent.
      *
      * @param string $resource specific REST API call to add to the URL.
-     * @param string|null $preferred_server If specified, use this server instead of selecting one.
      * @return array with two elements, the URL for the given resource,
      * and the HTTP headers that should be used in the request.
      */
-    private function get_jobe_connection_info($resource, $preferred_server = null) {
+    private function get_jobe_connection_info($resource) {
         $jobe = $this->jobeserver;
         if (strpos($jobe, ';') !== false) {
-            // Support multiple servers with priority-based selection.
+            // Support multiple servers - thanks Khang Pham Nguyen KHANG: 2021/10/18.
             $servers = array_values(array_filter(array_map('trim', explode(';', $jobe)), 'strlen'));
-            
-            if ($preferred_server !== null && in_array($preferred_server, $servers)) {
-                // Use the preferred server (for fallback scenarios).
-                $jobe = $preferred_server;
-            } else if ($this->currentjobid) {
+            if ($this->currentjobid) {
                 // Make sure to use the same jobe server when files are involved.
-                // Use first server (priority order) when files are involved to maintain consistency.
-                $jobe = $servers[0];
+                $rand = intval($this->currentjobid, 16);
             } else {
-                // Use first server by default (priority-based, not random).
-                // This ensures remote server is tried first.
-                $jobe = $servers[0];
+                $rand = mt_rand();
             }
+            $jobe = $servers[$rand % count($servers)];
         }
         $jobe = trim($jobe); // Remove leading or trailing extra whitespace from the settings.
         $protocol = 'http://';
@@ -648,151 +545,5 @@ class qtype_coderunner_jobesandbox extends qtype_coderunner_sandbox {
     // with filename.
     private function filter_file_path($s) {
         return preg_replace('|(/home/jobe/runs/jobe_[a-zA-Z0-9_]+/)([a-zA-Z0-9_]+)|', '$2', $s);
-    }
-    
-    /**
-     * Check if local server resources are available for fallback.
-     * Prevents flooding the local server by checking CPU, RAM, concurrent requests, and rate limits.
-     * 
-     * @return bool True if resources are available, false otherwise
-     */
-    private function check_local_server_resources() {
-        global $CFG;
-        
-        // Get configuration limits
-        $max_cpu_percent = get_config('qtype_coderunner', 'localjobe_max_cpu_percent');
-        $max_ram_percent = get_config('qtype_coderunner', 'localjobe_max_ram_percent');
-        $max_concurrent = get_config('qtype_coderunner', 'localjobe_max_concurrent');
-        $rate_limit_per_minute = get_config('qtype_coderunner', 'localjobe_rate_limit_per_minute');
-        
-        // Use defaults if not configured
-        if (empty($max_cpu_percent)) {
-            $max_cpu_percent = 80;
-        }
-        if (empty($max_ram_percent)) {
-            $max_ram_percent = 80;
-        }
-        if (empty($max_concurrent)) {
-            $max_concurrent = 10;
-        }
-        if (empty($rate_limit_per_minute)) {
-            $rate_limit_per_minute = 60;
-        }
-        
-        // Check concurrent requests
-        if (self::$concurrent_requests >= $max_concurrent) {
-            return false; // Too many concurrent requests
-        }
-        
-        // Check rate limiting (requests per minute)
-        $now = time();
-        $one_minute_ago = $now - 60;
-        
-        // Clean old timestamps (older than 1 minute)
-        self::$rate_limit_timestamps = array_filter(
-            self::$rate_limit_timestamps,
-            function($timestamp) use ($one_minute_ago) {
-                return $timestamp > $one_minute_ago;
-            }
-        );
-        
-        // Check if rate limit exceeded
-        if (count(self::$rate_limit_timestamps) >= $rate_limit_per_minute) {
-            return false; // Rate limit exceeded
-        }
-        
-        // Add current request timestamp
-        self::$rate_limit_timestamps[] = $now;
-        
-        // Check CPU and RAM usage (cache for 5 seconds to avoid excessive system calls)
-        $cache_time = 5;
-        if (self::$resource_check_time === null || (time() - self::$resource_check_time) > $cache_time) {
-            // Check CPU usage
-            $cpu_usage = $this->get_cpu_usage();
-            if ($cpu_usage > $max_cpu_percent) {
-                return false; // CPU usage too high
-            }
-            
-            // Check RAM usage
-            $ram_usage = $this->get_ram_usage();
-            if ($ram_usage > $max_ram_percent) {
-                return false; // RAM usage too high
-            }
-            
-            // Cache the results
-            self::$resource_check_cache = [
-                'cpu' => $cpu_usage,
-                'ram' => $ram_usage,
-            ];
-            self::$resource_check_time = time();
-        } else {
-            // Use cached values
-            $cpu_usage = self::$resource_check_cache['cpu'];
-            $ram_usage = self::$resource_check_cache['ram'];
-            
-            if ($cpu_usage > $max_cpu_percent || $ram_usage > $max_ram_percent) {
-                return false;
-            }
-        }
-        
-        return true; // All checks passed
-    }
-    
-    /**
-     * Get current CPU usage percentage.
-     * 
-     * @return float CPU usage percentage (0-100)
-     */
-    private function get_cpu_usage() {
-        // Try to get CPU usage from /proc/loadavg or top command
-        $loadavg = @file_get_contents('/proc/loadavg');
-        if ($loadavg !== false) {
-            $loads = explode(' ', $loadavg);
-            $load1min = floatval($loads[0]);
-            $cpu_cores = intval(shell_exec('nproc 2>/dev/null') ?: 4);
-            // Convert load average to percentage (load / cores * 100)
-            $cpu_percent = min(100, ($load1min / $cpu_cores) * 100);
-            return $cpu_percent;
-        }
-        
-        // Fallback: try top command
-        $top_output = @shell_exec("top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | sed 's/%us,//' 2>/dev/null");
-        if ($top_output !== null) {
-            return floatval(trim($top_output));
-        }
-        
-        // If we can't determine, assume it's OK (conservative approach)
-        return 0;
-    }
-    
-    /**
-     * Get current RAM usage percentage.
-     * 
-     * @return float RAM usage percentage (0-100)
-     */
-    private function get_ram_usage() {
-        // Read memory info from /proc/meminfo
-        $meminfo = @file_get_contents('/proc/meminfo');
-        if ($meminfo !== false) {
-            preg_match('/MemTotal:\s+(\d+)\s+kB/', $meminfo, $total_match);
-            preg_match('/MemAvailable:\s+(\d+)\s+kB/', $meminfo, $available_match);
-            
-            if (isset($total_match[1]) && isset($available_match[1])) {
-                $total = intval($total_match[1]);
-                $available = intval($available_match[1]);
-                $used = $total - $available;
-                $ram_percent = ($used / $total) * 100;
-                return $ram_percent;
-            }
-        }
-        
-        // Fallback: try free command
-        $free_output = @shell_exec("free | grep Mem | awk '{printf \"%.1f\", (\$3/\$2) * 100}' 2>/dev/null");
-        if ($free_output !== null) {
-            return floatval(trim($free_output));
-        }
-        
-        // If we can't determine, assume it's OK (conservative approach)
-        return 0;
     }
 }

@@ -33,7 +33,7 @@ require_once($CFG->dirroot . '/question/type/coderunner/db/upgradelib.php');
 /**
  * @coversNothing
  */
-class qtype_coderunner_testcase extends advanced_testcase {
+abstract class qtype_coderunner_testcase extends advanced_testcase {
     protected $hasfailed = false; // Set to true when a test fails.
 
     /** @var stdClass Holds question category.*/
@@ -71,7 +71,7 @@ class qtype_coderunner_testcase extends advanced_testcase {
         if (is_readable($localconfig)) {
             require($localconfig);
         } else {
-            throw new coding_exception('tests/fixtures/test-sandbox-config.php must exist to define test configuration');
+            self::markTestSkipped('tests/fixtures/test-sandbox-config.php must exist to define test configuration');
         }
         $USER->username  = 'tester';
         $USER->email     = 'tester@nowhere.com';
@@ -83,7 +83,7 @@ class qtype_coderunner_testcase extends advanced_testcase {
     // to conditionally skip later tests. See jobesendbox_test.
     // Name can't be made moodle-standards compliant as it's defined by phpunit.
     // $e is the exception to be thrown.
-    protected function onNotSuccessfulTest(Throwable $t): never {
+    protected function onnotsuccessfultest(Throwable $t): never {
         $this->hasfailed = true;
         throw $t;
     }

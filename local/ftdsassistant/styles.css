@@ -1,0 +1,366 @@
+/* local_ftdsassistant: everything is scoped to the drawer / its navbar toggle. */
+
+[data-region="right-hand-drawer"].local-ftdsassistant-drawer.drawer {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-region="right-hand-drawer"].local-ftdsassistant-drawer.hidden {
+    right: -400px;
+}
+
+@media (max-width: 575.98px) {
+    [data-region="right-hand-drawer"].local-ftdsassistant-drawer.drawer {
+        width: 100%;
+    }
+    [data-region="right-hand-drawer"].local-ftdsassistant-drawer.hidden {
+        right: -100%;
+    }
+}
+
+.local-ftdsassistant-drawer .lfa-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.local-ftdsassistant-drawer .lfa-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .625rem .5rem .625rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    background: #fff;
+}
+
+.local-ftdsassistant-drawer .lfa-heading {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.local-ftdsassistant-drawer .lfa-avatar {
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--primary, #0f6cbf);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: .625rem;
+}
+
+.local-ftdsassistant-drawer .lfa-avatar .icon {
+    margin: 0;
+    font-size: 1rem;
+    width: auto;
+    height: auto;
+}
+
+.local-ftdsassistant-drawer .lfa-titles {
+    min-width: 0;
+}
+
+.local-ftdsassistant-drawer .lfa-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.local-ftdsassistant-drawer .lfa-subtitle {
+    font-size: .75rem;
+    color: #6a737b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.local-ftdsassistant-drawer .lfa-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.local-ftdsassistant-drawer .lfa-actions .btn {
+    color: #495057;
+}
+
+.local-ftdsassistant-drawer .lfa-actions .btn:hover,
+.local-ftdsassistant-drawer .lfa-actions .btn:focus {
+    color: var(--primary, #0f6cbf);
+    background: #f0f3f6;
+}
+
+.local-ftdsassistant-drawer .lfa-notice {
+    margin: .75rem .75rem 0;
+    font-size: .85rem;
+}
+
+.local-ftdsassistant-drawer .lfa-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1rem .875rem;
+    background: #f5f7f9;
+}
+
+.local-ftdsassistant-drawer .lfa-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.local-ftdsassistant-drawer .lfa-msg-user {
+    align-items: flex-end;
+}
+
+.local-ftdsassistant-drawer .lfa-who {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6a737b;
+    margin: 0 .25rem .2rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble {
+    max-width: 92%;
+    padding: .55rem .8rem;
+    border-radius: .875rem;
+    font-size: .9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.local-ftdsassistant-drawer .lfa-msg-user .lfa-bubble {
+    background: var(--primary, #0f6cbf);
+    color: #fff;
+    border-bottom-right-radius: .25rem;
+    white-space: pre-wrap;
+}
+
+.local-ftdsassistant-drawer .lfa-msg-assistant .lfa-bubble {
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-bottom-left-radius: .25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+
+.local-ftdsassistant-drawer .lfa-bubble > :last-child {
+    margin-bottom: 0;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble p,
+.local-ftdsassistant-drawer .lfa-bubble ul,
+.local-ftdsassistant-drawer .lfa-bubble ol {
+    margin-bottom: .5rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble ul,
+.local-ftdsassistant-drawer .lfa-bubble ol {
+    padding-left: 1.25rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble h1,
+.local-ftdsassistant-drawer .lfa-bubble h2,
+.local-ftdsassistant-drawer .lfa-bubble h3,
+.local-ftdsassistant-drawer .lfa-bubble h4 {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: .5rem 0 .35rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: .8rem;
+    margin-bottom: .5rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble th,
+.local-ftdsassistant-drawer .lfa-bubble td {
+    border: 1px solid #dee2e6;
+    padding: .25rem .45rem;
+    vertical-align: top;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble th {
+    background: #f0f3f6;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble pre,
+.local-ftdsassistant-drawer .lfa-bubble code {
+    font-size: .8rem;
+    background: #f0f3f6;
+    border-radius: .25rem;
+}
+
+.local-ftdsassistant-drawer .lfa-bubble pre {
+    padding: .5rem;
+    white-space: pre-wrap;
+}
+
+.local-ftdsassistant-drawer .lfa-status {
+    display: flex;
+    align-items: center;
+    font-size: .78rem;
+    color: #6a737b;
+    margin: .3rem .25rem 0;
+}
+
+.local-ftdsassistant-drawer .lfa-dots {
+    display: inline-flex;
+    margin-right: .45rem;
+}
+
+.local-ftdsassistant-drawer .lfa-dots span {
+    width: .35rem;
+    height: .35rem;
+    margin-right: .15rem;
+    border-radius: 50%;
+    background: var(--primary, #0f6cbf);
+    opacity: .3;
+    animation: lfa-pulse 1.2s infinite ease-in-out;
+}
+
+.local-ftdsassistant-drawer .lfa-dots span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.local-ftdsassistant-drawer .lfa-dots span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes lfa-pulse {
+    0%, 80%, 100% {
+        opacity: .25;
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+.local-ftdsassistant-drawer .lfa-error {
+    max-width: 92%;
+    margin-top: .35rem;
+    padding: .45rem .7rem;
+    font-size: .82rem;
+    border-radius: .5rem;
+    color: #8a1f13;
+    background: #fbe9e7;
+    border: 1px solid #f3c2bb;
+}
+
+.local-ftdsassistant-drawer .lfa-confirm {
+    width: 92%;
+    margin-top: .5rem;
+    padding: .75rem .85rem;
+    border-radius: .5rem;
+    background: #fff8e5;
+    border: 1px solid #f2d588;
+    border-left: 4px solid #f0ad4e;
+}
+
+.local-ftdsassistant-drawer .lfa-confirm-title {
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+}
+
+.local-ftdsassistant-drawer .lfa-confirm-message {
+    font-size: .84rem;
+    white-space: pre-wrap;
+    margin-bottom: .65rem;
+}
+
+.local-ftdsassistant-drawer .lfa-confirm-actions .btn + .btn {
+    margin-left: .4rem;
+}
+
+.local-ftdsassistant-drawer .lfa-confirm-done {
+    font-size: .8rem;
+    color: #6a737b;
+}
+
+.local-ftdsassistant-drawer .lfa-welcome {
+    color: #495057;
+    font-size: .88rem;
+    line-height: 1.5;
+    padding: .25rem .25rem 0;
+}
+
+.local-ftdsassistant-drawer .lfa-chip {
+    display: inline-block;
+    margin-top: .65rem;
+    padding: .3rem .75rem;
+    font-size: .82rem;
+    border-radius: 1rem;
+    border: 1px solid #c8d1da;
+    background: #fff;
+    color: var(--primary, #0f6cbf);
+}
+
+.local-ftdsassistant-drawer .lfa-chip:hover,
+.local-ftdsassistant-drawer .lfa-chip:focus {
+    background: #eaf2fb;
+    border-color: var(--primary, #0f6cbf);
+}
+
+.local-ftdsassistant-drawer .lfa-composer {
+    display: flex;
+    align-items: flex-end;
+    padding: .7rem .75rem;
+    border-top: 1px solid #dee2e6;
+    background: #fff;
+}
+
+.local-ftdsassistant-drawer .lfa-input {
+    resize: none;
+    min-height: 2.4rem;
+    max-height: 10rem;
+    font-size: .9rem;
+    border-radius: 1.2rem;
+    padding: .5rem .9rem;
+    margin-right: .5rem;
+}
+
+.local-ftdsassistant-drawer .lfa-send {
+    flex: 0 0 2.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.local-ftdsassistant-drawer .lfa-send .icon {
+    margin: 0;
+}
+
+.local-ftdsassistant-toggle-region .local-ftdsassistant-busy-dot {
+    position: absolute;
+    top: .7rem;
+    right: .35rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: #f0ad4e;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.local-ftdsassistant-toggle-region .local-ftdsassistant-busy-dot.hidden {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .local-ftdsassistant-drawer .lfa-dots span {
+        animation: none;
+        opacity: .6;
+    }
+}

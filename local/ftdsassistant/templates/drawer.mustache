@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+}}
+{{!
+    @template local_ftdsassistant/drawer
+
+    Right-hand drawer, built on core/drawer like the messaging drawer.
+
+    Example context (json):
+    {
+        "title": "Trợ lý Moodle",
+        "subtitle": "Trợ lý giảng viên · Open WebUI"
+    }
+}}
+{{< core/drawer}}
+    {{$drawerid}}local-ftdsassistant-drawer{{/drawerid}}
+    {{$drawerclasses}}local-ftdsassistant-drawer{{/drawerclasses}}
+    {{$drawercontent}}
+    <div class="lfa-root" data-region="lfa-root" role="complementary" aria-label="{{title}}">
+        <div class="lfa-header">
+            <div class="lfa-heading">
+                <span class="lfa-avatar" aria-hidden="true"><i class="icon fa fa-robot fa-fw"></i></span>
+                <div class="lfa-titles">
+                    <h2 class="lfa-title">{{title}}</h2>
+                    <div class="lfa-subtitle" data-region="lfa-subtitle">{{subtitle}}</div>
+                </div>
+            </div>
+            <div class="lfa-actions">
+                <button type="button" class="btn btn-icon btn-link icon-no-margin" data-action="lfa-new"
+                        title="{{#str}}newconversation, local_ftdsassistant{{/str}}"
+                        aria-label="{{#str}}newconversation, local_ftdsassistant{{/str}}">
+                    <i class="icon fa fa-pen-to-square fa-fw" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-icon btn-link icon-no-margin" data-action="lfa-close"
+                        title="{{#str}}close, local_ftdsassistant{{/str}}"
+                        aria-label="{{#str}}close, local_ftdsassistant{{/str}}">
+                    {{#pix}} e/cancel, core {{/pix}}
+                </button>
+            </div>
+        </div>
+        <div class="lfa-notice alert alert-warning hidden" data-region="lfa-notice" role="status"></div>
+        <div class="lfa-messages" data-region="lfa-messages" aria-live="polite" tabindex="0"></div>
+        <form class="lfa-composer" data-region="lfa-form" autocomplete="off">
+            <label class="sr-only" for="lfa-input">{{#str}}inputlabel, local_ftdsassistant{{/str}}</label>
+            <textarea id="lfa-input" class="form-control lfa-input" rows="1" maxlength="4000" data-region="lfa-input"
+                      placeholder="{{#str}}placeholder, local_ftdsassistant{{/str}}"></textarea>
+            <button type="submit" class="btn btn-primary lfa-send" data-action="lfa-send"
+                    title="{{#str}}send, local_ftdsassistant{{/str}}">
+                <i class="icon fa fa-paper-plane fa-fw icon-no-margin" aria-hidden="true"></i>
+                <span class="sr-only">{{#str}}send, local_ftdsassistant{{/str}}</span>
+            </button>
+        </form>
+    </div>
+    {{/drawercontent}}
+{{/core/drawer}}
