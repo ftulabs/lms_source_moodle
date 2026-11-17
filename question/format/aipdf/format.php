@@ -79,6 +79,10 @@ class qformat_aipdf extends qformat_default {
         
         $result = $xml_format->importprocess();
         
+        if ($result) {
+            \core\notification::warning('Lưu ý: Đề thi được bóc tách tự động bằng AI. Giảng viên vui lòng rà soát lại (double-check) câu hỏi, đáp án và điểm số trước khi kích hoạt bài kiểm tra.');
+        }
+        
         // Xóa file tạm
         @unlink($temp_xml_file);
         
