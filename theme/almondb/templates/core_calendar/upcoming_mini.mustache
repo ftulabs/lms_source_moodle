@@ -1,0 +1,214 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_calendar/upcoming_mini
+
+    CTAS (review 30/11): bản sao core 4.4; dòng sự kiện = ô ngày | tên + "mã khóa · giờ" | chip hạn nộp.
+
+    Calendar upcoming view for blocks.
+
+    The purpose of this template is to render the upcoming view for blocks.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Example context (json):
+    {
+    }
+}}
+<div class="card-text content calendarwrapper"{{!
+    }} id="month-upcoming-mini-{{uniqid}}"{{!
+    }} data-context-id="{{defaulteventcontext}}"{{!
+    }} data-courseid="{{courseid}}"{{!
+    }} data-categoryid="{{categoryid}}"{{!
+}}>
+    {{> core/overlay_loading}}
+    {{! CTAS: cấu trúc dòng sự kiện mới }}
+    <ul class="ctas-events list-unstyled mb-0">
+    {{#events}}
+        <li{{!
+            }} class="event ctas-event"{{!
+            }} data-eventtype-{{normalisedeventtype}}="1"{{!
+            }} data-region="event-item"{{!
+            }} data-ctas-day="{{timeusermidnight}}"{{!
+            }} data-ctas-due="{{timesort}}"{{!
+            }} data-ctas-start="{{timestart}}"{{!
+            }} data-ctas-duration="{{timeduration}}"{{!
+            }} data-ctas-module="{{modulename}}"{{!
+            }} data-ctas-type="{{eventtype}}"{{!
+        }}>
+            <div class="ctas-event-date" aria-hidden="true">
+                <span class="ctas-event-day">{{#userdate}} {{timestart}}, %d {{/userdate}}</span>
+                <span class="ctas-event-month">{{#userdate}} {{timestart}}, %b {{/userdate}}</span>
+            </div>
+            <div class="ctas-event-main">
+                <a{{!
+                    }} class="ctas-event-name"{{!
+                    }} data-type="event"{{!
+                    }} data-action="view-event"{{!
+                    }} data-event-id="{{id}}"{{!
+                    }} href="{{viewurl}}"{{!
+                    }} title="{{name}}"{{!
+                }}>
+                    <span class="ctas-event-title">{{{name}}}</span>
+                </a>
+                <div class="ctas-event-meta">
+                    {{#course.shortname}}<span class="ctas-event-course">{{{course.shortname}}}</span> &middot; {{/course.shortname}}<span class="ctas-event-time" data-region="ctas-time">{{#userdate}} {{timestart}}, {{#str}} strftimetime, core_langconfig {{/str}} {{/userdate}}</span>
+                    <span class="sr-only">{{#userdate}} {{timestart}}, {{#str}} strftimedaydate, core_langconfig {{/str}} {{/userdate}}</span>
+                </div>
+            </div>
+            <span class="ctas-event-chip" data-region="ctas-chip" hidden></span>
+        </li>
+    {{/events}}
+    </ul>
+    {{^events}}
+        {{#str}}noupcomingevents, calendar{{/str}}
+    {{/events}}
+</div>
+{{#js}}
+require([
+    'jquery',
+    'core_calendar/selectors',
+    'core_calendar/events',
+], function(
+    $,
+    CalendarSelectors,
+    CalendarEvents
+) {
+    var root = $('#month-upcoming-mini-{{uniqid}}');
+
+    $('body').on(CalendarEvents.filterChanged, function(e, data) {
+        M.util.js_pending("month-upcoming-mini-{{uniqid}}-filterChanged");
+
+        // A filter value has been changed.
+        // Find all matching cells in the popover data, and hide them.
+        var target = $("#month-upcoming-mini-{{uniqid}}").find(CalendarSelectors.eventType[data.type]);
+
+        var transitionPromise = $.Deferred();
+        if (data.hidden) {
+            transitionPromise.then(function() {
+                return target.slideUp('fast').promise();
+            });
+        } else {
+            transitionPromise.then(function() {
+                return target.slideDown('fast').promise();
+            });
+        }
+
+        transitionPromise.then(function() {
+            M.util.js_complete("month-upcoming-mini-{{uniqid}}-filterChanged");
+
+            return;
+        });
+
+        transitionPromise.resolve();
+    });
+});
+{{/js}}
+{{#js}}
+{{! CTAS (review 30/11): chip hạn nộp, giờ kết thúc, nhóm theo ngày, link "View calendar" }}
+require(['core/user_date'], function(UserDate) {
+    var root = document.getElementById('month-upcoming-mini-{{uniqid}}');
+    if (!root) {
+        return;
+    }
+    var labels = {
+        today: {{#quote}}{{#str}} ctasduetoday, theme_almondb {{/str}}{{/quote}},
+        tomorrow: {{#quote}}{{#str}} ctasduetomorrow, theme_almondb {{/str}}{{/quote}},
+        days: {{#quote}}{{#str}} ctasdueindays, theme_almondb, __N__ {{/str}}{{/quote}},
+        overdue: {{#quote}}{{#str}} ctasoverdue, theme_almondb {{/str}}{{/quote}}
+    };
+    var dueTypes = ['due', 'close', 'gradingdue', 'expectcompletionon'];
+    var now = Date.now() / 1000;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var prevDay = null;
+    var ends = [];
+    root.querySelectorAll('.ctas-event').forEach(function(li) {
+        // Nhóm theo ngày: sự kiện cùng ngày với dòng trước → ẩn ô ngày lặp lại.
+        var day = li.getAttribute('data-ctas-day');
+        if (day && day === prevDay) {
+            li.classList.add('ctas-event-sameday');
+        }
+        prevDay = day;
+        // Giờ kết thúc (theo múi giờ người dùng, qua core/user_date).
+        var start = parseInt(li.getAttribute('data-ctas-start'), 10);
+        var dur = parseInt(li.getAttribute('data-ctas-duration'), 10);
+        if (dur > 0) {
+            ends.push({li: li, request: {timestamp: start + dur, format: {{#quote}}{{#str}} strftimetime, core_langconfig {{/str}}{{/quote}} } });
+        }
+        // Chip: chỉ sự kiện có hạn nộp của hoạt động (assignment, quiz…).
+        var type = li.getAttribute('data-ctas-type');
+        if (!li.getAttribute('data-ctas-module') || dueTypes.indexOf(type) === -1) {
+            return;
+        }
+        var due = parseInt(li.getAttribute('data-ctas-due'), 10);
+        var chip = li.querySelector('[data-region="ctas-chip"]');
+        var d = new Date(due * 1000);
+        d.setHours(0, 0, 0, 0);
+        var days = Math.round((d - today) / 86400000);
+        var text = '';
+        var cls = 'ctas-chip-soon';
+        if (due < now) {
+            text = labels.overdue;
+            cls = 'ctas-chip-overdue';
+        } else if (days === 0) {
+            text = labels.today;
+        } else if (days === 1) {
+            text = labels.tomorrow;
+        } else if (days <= 3) {
+            text = labels.days.replace('__N__', days);
+        }
+        if (text) {
+            chip.textContent = text;
+            chip.classList.add(cls);
+            chip.hidden = false;
+        }
+    });
+    if (ends.length) {
+        UserDate.get(ends.map(function(e) {
+            return e.request;
+        })).then(function(strings) {
+            strings.forEach(function(s, i) {
+                var t = ends[i].li.querySelector('[data-region="ctas-time"]');
+                t.textContent = t.textContent.trim() + ' \u2013 ' + s.trim();
+            });
+            return strings;
+        }).catch(function() {
+            return null;
+        });
+    }
+    // "Go to calendar…" (chân khối, block_calendar_upcoming) → "View calendar" căn phải ở tiêu đề khối.
+    var block = root.closest('.block_calendar_upcoming');
+    if (block && !block.querySelector('.ctas-viewcal')) {
+        var link = block.querySelector('.footer a, .card-footer a');
+        var title = block.querySelector('.card-title, h5, h3');
+        if (link && title) {
+            var a = document.createElement('a');
+            a.href = link.href;
+            a.className = 'ctas-viewcal';
+            a.textContent = {{#quote}}{{#str}} ctasviewcalendar, theme_almondb {{/str}}{{/quote}};
+            title.classList.add('ctas-block-title');
+            title.appendChild(a);
+            block.classList.add('ctas-has-viewcal');
+        }
+    }
+});
+{{/js}}

@@ -1,0 +1,32 @@
+// CTAS: quy tắc chung toàn site (Giai đoạn 2): focus bàn phím, chuyển động.
+
+a,
+button,
+.btn,
+input,
+select,
+textarea,
+summary,
+[tabindex] {
+    &:focus-visible {
+        outline: 2px solid var(--lms-focus);
+        outline-offset: 2px;
+    }
+}
+
+a,
+.btn {
+    transition: color $ctas-duration ease, background-color $ctas-duration ease,
+        border-color $ctas-duration ease, box-shadow $ctas-duration ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

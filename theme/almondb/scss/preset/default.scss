@@ -1,3 +1,4 @@
+@import "ctas/tokens"; // CTAS: biến thiết kế dự án (xem scss/ctas/)
 // Bootstrap variables
 $white:    #fff !default;
 $gray-100: #f8f9fa !default;
@@ -208,3 +209,4 @@ $hydarklight : rgba($hynavbar, .1) !default;
 
 // Import Almond theme CSS
 @import "almondb-main";
+@import "ctas/ctas"; // CTAS: quy tắc dự án, ghi đè almondb (xem scss/ctas/)

@@ -42,6 +42,8 @@
 <body {{{ bodyattributes }}}>
 
 {{> core/local/toast/wrapper}}
+{{! CTAS (G2): banner thông báo (top-of-body của trang chủ nằm trong modal ẩn) }}
+{{{ output.ctas_announcement }}}
 <!-- Start Header Area -->
     {{#frontpagenavchoice2}}
          {{> theme_almondb/frontpage/header2}}

@@ -633,3 +633,69 @@ $string['coursesection'] = 'Course Sections';
 
 // Deprecated since Moodle 4.0.
 $string['totop'] = 'Go to top';
+
+// CTAS (G2): dark/light mode toggle and announcement banner.
+$string['ctasmodetodark'] = 'Switch to dark mode';
+$string['ctasmodetolight'] = 'Switch to light mode';
+$string['ctasannounce'] = 'Announcement';
+$string['ctasannounce_desc'] = 'A banner at the top of every page. Users can close it; it shows again when you change its content.';
+$string['ctasannounceenabled'] = 'Show announcement';
+$string['ctasannounceenabled_desc'] = 'Turn the announcement banner on or off.';
+$string['ctasannouncelevel'] = 'Level';
+$string['ctasannouncelevel_desc'] = 'Important adds a warning icon and the label "Important".';
+$string['ctasannouncelevelinfo'] = 'Information';
+$string['ctasannouncelevelimportant'] = 'Important';
+$string['ctasannouncetext'] = 'Message';
+$string['ctasannouncetext_desc'] = 'Keep it short: one or two sentences. Also used as the image description when an image is set.';
+$string['ctasannounceimagedesktop'] = 'Image (desktop)';
+$string['ctasannounceimagedesktop_desc'] = 'Optional. Shown instead of the message text.';
+$string['ctasannounceimagemobile'] = 'Image (mobile)';
+$string['ctasannounceimagemobile_desc'] = 'Optional. Shown on screens narrower than 768px. If empty, the desktop image is used.';
+$string['ctasannouncelinkurl'] = 'Link URL';
+$string['ctasannouncelinkurl_desc'] = 'Optional. Where the link (or the image) goes.';
+$string['ctasannouncelinktext'] = 'Link text';
+$string['ctasannouncelinktext_desc'] = 'Optional. Defaults to "Learn more".';
+$string['ctasannouncelinkdefault'] = 'Learn more';
+$string['ctasannounceimportant'] = 'Important:';
+$string['ctasannounceclose'] = 'Close announcement';
+$string['ctasannounceregion'] = 'Announcement';
+
+// CTAS (review 30/11): Teachers block filter.
+$string['block08hideusers'] = 'Hide these usernames';
+$string['block08hideusersdesc'] = 'Accounts left out of the Teachers block, one username per line (for example system or demo accounts). Site administrators are always hidden.';
+
+// CTAS (review 30/11): Upcoming events / Timeline status chips.
+$string['ctasduetoday'] = 'Due today';
+$string['ctasduetomorrow'] = 'Due tomorrow';
+$string['ctasdueindays'] = 'Due in {$a} days';
+$string['ctasoverdue'] = 'Overdue';
+$string['ctasviewcalendar'] = 'View calendar';
+
+// CTAS (01/12): Available courses card (block07 design 4).
+$string['ctasparticipants'] = 'Participants: {$a}';
+
+// CTAS (01/12): navbar search + landing page under the home page hero.
+$string['ctassearchcourses'] = 'Search courses';
+$string['ctaslandingabouttitle'] = 'About CTAS LMS';
+$string['ctaslandingabouttext'] = 'CTAS LMS is the learning management system of the College of Technology and Applied Sciences, Foreign Trade University. It brings teaching and learning into one place: lecturers publish course materials, assignments and announcements, and students follow their courses, submit work and receive feedback. The platform also runs secure online quizzes and exams, and grades programming assignments automatically in C, C++, Java, Python and SQL.';
+$string['ctaslandingphotoalt'] = 'Lecturers and staff of the College of Technology and Applied Sciences at a faculty seminar';
+$string['ctaslandingfeaturestitle'] = 'What you can do';
+$string['ctaslandingf1title'] = 'Automated code grading';
+$string['ctaslandingf1text'] = 'Programming answers are tested and graded instantly, with feedback on every test case.';
+$string['ctaslandingf2title'] = 'Secure online exams';
+$string['ctaslandingf2text'] = 'Timed quizzes and exams with Safe Exam Browser support.';
+$string['ctaslandingf3title'] = 'Course materials anytime';
+$string['ctaslandingf3text'] = 'Slides, readings and recordings available on any device, day or night.';
+$string['ctaslandingf4title'] = 'AI assistant for teachers';
+$string['ctaslandingf4text'] = 'Helps lecturers browse and set up course templates faster.';
+$string['ctaslandingctatitle'] = 'Ready to start learning?';
+$string['ctaslandingctatext'] = 'Sign in with your FTU email to see your courses.';
+$string['ctaslandinglogin'] = 'Log in with FTU email';
+$string['ctaslandingdashboard'] = 'Go to Dashboard';
+
+// CTAS (01/12): course search page.
+$string['ctassearchresult'] = '{$a->count} result for “{$a->search}”';
+$string['ctassearchresults'] = '{$a->count} results for “{$a->search}”';
+$string['ctassearchnone'] = 'No courses match “{$a}”';
+$string['ctassearchhint'] = 'Try a course code like TIN313';
+$string['ctassearchclear'] = 'Clear search';

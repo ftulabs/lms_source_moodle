@@ -1,0 +1,591 @@
+// CTAS (G3): trang khóa học + mục lục khóa học (course index) ở dark mode.
+
+#page-header .page-header-headings h1 {
+    font-size: $ctas-page-title-size;
+    font-weight: $ctas-page-title-weight;
+}
+
+.course-section .section-item {
+    background-color: var(--lms-surface);
+}
+
+.activity-item {
+    background-color: transparent;
+    border-radius: 0;
+}
+
+[data-theme="dark"] .activity-item.hiddenactivity {
+    background-color: var(--lms-surface-2);
+}
+
+.activity-item.hiddenactivity,
+.editing .activity-item:hover,
+.editing .activity-item.selected {
+    .activityiconcontainer,
+    .badge {
+        mix-blend-mode: normal;
+    }
+}
+
+.activity-item.hiddenactivity {
+    .activityiconcontainer {
+        opacity: .6;
+    }
+
+    .badge {
+        background-color: var(--lms-surface-2) !important;
+        color: var(--lms-text-muted) !important;
+        font-weight: 400;
+    }
+}
+
+.course-section .section-item,
+.course-content .activity {
+    border-color: var(--lms-border);
+}
+
+.course-section .sectionname > a,
+.course-section .sectionname {
+    color: var(--lms-text);
+}
+
+[data-theme="dark"] {
+    .course-content .course-section .course-section-header {
+        background-color: var(--lms-surface-2);
+    }
+
+    .btn.btn-icon.icons-collapse-expand {
+        background-color: var(--lms-surface);
+        color: var(--lms-link);
+    }
+
+    .course-section .section-item {
+        border-color: transparent;
+        background-color: var(--lms-surface);
+    }
+}
+
+.courseindex .courseindex-item {
+    .courseindex-link,
+    .courseindex-chevron {
+        color: var(--lms-text-muted);
+    }
+
+    &:hover .courseindex-link,
+    .courseindex-link:hover,
+    .courseindex-link:focus {
+        color: var(--lms-text);
+    }
+
+    &.active {
+        background-color: var(--lms-surface-2);
+    }
+}
+
+.courseindex .courseindex-section-title .courseindex-link {
+    color: var(--lms-text);
+}
+
+.courseindex .courseindex-item.pageitem {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+    box-shadow: inset 3px 0 0 var(--lms-primary);
+
+    a,
+    .courseindex-link,
+    .courseindex-chevron {
+        color: var(--lms-text);
+        font-weight: 600;
+    }
+
+    &:hover {
+        background-color: var(--lms-surface-2);
+    }
+}
+
+.course-card {
+    .coursename {
+        color: var(--lms-text);
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            color: var(--lms-link);
+            text-decoration: underline;
+        }
+    }
+
+    .categoryname,
+    .text-muted {
+        color: var(--lms-text-muted) !important;
+    }
+}
+
+.block .block-cards span.categoryname,
+.block .block-cards .btn-link {
+    color: var(--lms-text-muted);
+}
+
+[data-course-id] {
+    .card-img-top,
+    .list-image,
+    .summary-image {
+        &[style*="data:image/svg"] {
+            background-image: none !important;
+            background-color: lms-tint(nth($ctas-cover-tokens, 1), 35%);
+        }
+    }
+}
+
+@for $i from 0 to length($ctas-cover-tokens) {
+    [data-ctas-cover="#{$i}"] {
+        .card-img-top,
+        .list-image,
+        .summary-image {
+            &[style*="data:image/svg"] {
+                background-color: lms-tint(nth($ctas-cover-tokens, $i + 1), 35%);
+            }
+        }
+    }
+}
+
+.que .info {
+    background-color: var(--lms-surface-2);
+    border-color: var(--lms-border);
+    color: var(--lms-text);
+    border-radius: $ctas-radius-sm;
+
+    > div a {
+        color: var(--lms-link);
+    }
+}
+
+.que .formulation {
+    background-color: lms-tint(primary, 8%);
+    border-color: lms-tint(primary, 24%);
+    color: var(--lms-text);
+    border-radius: $ctas-radius-md;
+
+    .qtext,
+    .answer,
+    .answer label,
+    .answer .flex-fill {
+        color: var(--lms-text);
+    }
+}
+
+.courseindex .courseindex-item.pageitem {
+    &:hover,
+    &:focus,
+    &:focus-within {
+        color: var(--lms-text);
+
+        a,
+        .courseindex-link,
+        .courseindex-chevron {
+            color: var(--lms-text);
+        }
+    }
+}
+
+.courseindex .courseindex-link.text-truncate {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+}
+
+.drawer,
+.courseindex {
+    scrollbar-color: var(--lms-border-strong) transparent;
+}
+
+.resourcelinkdetails {
+    color: var(--lms-text-muted);
+}
+
+.activity-item .activity-afterlink {
+    border-top: 0;
+}
+
+.activity-item .activitybadge.badge-none {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text-muted);
+    font-weight: 400;
+    font-size: .75rem;
+    letter-spacing: .02em;
+}
+
+#page-my-courses #topofscroll {
+    margin-top: 0;
+}
+
+.card-img-top[style*="data:image/svg"] {
+    height: $ctas-cover-h;
+}
+
+@media (max-width: 575.98px) {
+    .card-img-top[style*="data:image/svg"] {
+        height: $ctas-cover-h-sm;
+    }
+}
+
+.ctas-event {
+    display: flex;
+    align-items: flex-start;
+    gap: $ctas-sp-12;
+    padding: $ctas-sp-12 0;
+    border-bottom: 1px solid var(--lms-border);
+
+    &:last-child {
+        border-bottom: 0;
+    }
+}
+
+.ctas-event-date {
+    flex: 0 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: var(--lms-radius-control);
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+    line-height: 1.1;
+}
+
+.ctas-event-day {
+    font-variant-numeric: tabular-nums;
+    font-size: $ctas-fs-18;
+    font-weight: 600;
+}
+
+.ctas-event-month {
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--lms-text-muted);
+}
+
+.ctas-event-sameday {
+    padding-top: 0;
+
+    .ctas-event-date {
+        visibility: hidden;
+        min-height: 0;
+    }
+}
+
+.ctas-event-main,
+.ctas-tl-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ctas-event-name {
+    display: flex;
+    align-items: center;
+    gap: $ctas-sp-8;
+    color: var(--lms-text);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        color: var(--lms-link);
+        text-decoration: underline;
+    }
+}
+
+.ctas-event-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ctas-event-meta {
+    margin-top: 2px;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+}
+
+.ctas-event-course {
+    font-size: .8125rem;
+}
+
+.ctas-event-chip {
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 2px $ctas-sp-8;
+    border-radius: var(--lms-radius-chip);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.ctas-chip-soon {
+    background-color: var(--lms-amber);
+    color: var(--lms-on-amber);
+}
+
+.ctas-chip-overdue {
+    background-color: var(--lms-danger);
+    color: var(--lms-on-primary);
+}
+
+.ctas-tl-item {
+    border-bottom: 1px solid var(--lms-border) !important;
+}
+
+.ctas-tl-row {
+    gap: $ctas-sp-12;
+}
+
+.block_calendar_upcoming {
+    .ctas-block-title {
+        display: flex !important;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $ctas-sp-12;
+        width: 100%;
+    }
+
+    .ctas-viewcal {
+        font-size: $ctas-fs-14;
+        font-weight: 500;
+        color: var(--lms-link);
+    }
+
+    &.ctas-has-viewcal .footer {
+        display: none;
+    }
+}
+
+[data-theme="dark"] .ctas-chip-overdue {
+    color: var(--lms-on-amber);
+}
+
+.block_myoverview [data-region="filter"] .searchbar,
+.block_timeline .searchbar {
+    position: relative;
+
+    &::before {
+        content: "search";
+        position: absolute;
+        left: $ctas-sp-12;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+        font-family: $ctas-font-icon;
+        font-size: $ctas-icon-size;
+        font-weight: $ctas-icon-weight;
+        line-height: 1;
+        letter-spacing: normal;
+        font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+        color: var(--lms-text-muted);
+        pointer-events: none;
+    }
+
+    .form-control {
+        padding-left: $ctas-sp-12 + 28px;
+    }
+}
+
+.ctas-search {
+    max-width: 880px;
+}
+
+.ctas-search-form {
+    display: flex;
+    gap: $ctas-sp-8;
+}
+
+.ctas-search-field {
+    position: relative;
+    flex: 1 1 auto;
+
+    .form-control {
+        height: $ctas-tap-min;
+        padding-right: $ctas-tap-min;
+        border-color: var(--lms-border-strong);
+        border-radius: var(--lms-radius-control);
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
+    }
+}
+
+.ctas-search-clear {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: $ctas-tap-min;
+    height: $ctas-tap-min;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--lms-text-muted);
+    border-radius: var(--lms-radius-control);
+
+    &:hover {
+        color: var(--lms-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--lms-focus);
+        outline-offset: -4px;
+    }
+}
+
+.ctas-search-submit {
+    flex: 0 0 auto;
+    width: $ctas-tap-min;
+    height: $ctas-tap-min;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: var(--lms-radius-control);
+
+    .ctas-ms-glyph {
+        color: var(--lms-on-primary);
+    }
+}
+
+.ctas-search-summary {
+    margin: $ctas-sp-16 0 $ctas-sp-12;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+}
+
+.ctas-search-list {
+    display: flex;
+    flex-direction: column;
+    gap: $ctas-sp-12;
+    margin: 0 0 $ctas-sp-16;
+    padding: 0;
+    list-style: none;
+}
+
+.ctas-search-card {
+    display: flex;
+    align-items: flex-start;
+    gap: $ctas-sp-16;
+    padding: $ctas-sp-16;
+    background-color: var(--lms-surface);
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius-card);
+}
+
+[data-theme="dark"] .ctas-search-card {
+    border-color: transparent;
+}
+
+.ctas-search-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ctas-search-name {
+    margin: 0;
+    font-size: $ctas-fs-16;
+    font-weight: 600;
+    line-height: 1.4;
+
+    a {
+        color: var(--lms-text);
+
+        &:hover,
+        &:focus {
+            color: var(--lms-link);
+            text-decoration: underline;
+        }
+    }
+}
+
+.ctas-search-meta {
+    margin: $ctas-sp-4 0 0;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+}
+
+.ctas-search-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: $ctas-sp-8 0 0;
+    font-size: $ctas-fs-14;
+    line-height: 1.6;
+    color: var(--lms-text);
+}
+
+.ctas-search-icons {
+    flex: 0 0 auto;
+    display: flex;
+    gap: $ctas-sp-4;
+
+    .icon {
+        margin: 0;
+        color: var(--lms-text-muted);
+    }
+}
+
+mark.ctas-hit {
+    padding: 0 1px;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--lms-amber) 30%, var(--lms-surface));
+    color: inherit;
+}
+
+[data-theme="dark"] mark.ctas-hit {
+    background-color: color-mix(in srgb, var(--lms-amber) 22%, var(--lms-surface));
+}
+
+.ctas-search-empty {
+    margin-top: $ctas-sp-24;
+    padding: $ctas-sp-32 $ctas-sp-16;
+    text-align: center;
+    background-color: var(--lms-surface);
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius-card);
+
+    .ctas-ms-glyph {
+        width: $ctas-fs-40;
+        height: $ctas-fs-40;
+        font-size: $ctas-fs-40;
+        color: var(--lms-text-muted);
+    }
+}
+
+[data-theme="dark"] .ctas-search-empty {
+    border-color: transparent;
+}
+
+.ctas-search-empty-title {
+    margin: $ctas-sp-12 0 $ctas-sp-4;
+    font-weight: 600;
+    color: var(--lms-text);
+}
+
+.ctas-search-empty-hint {
+    margin: 0;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+}

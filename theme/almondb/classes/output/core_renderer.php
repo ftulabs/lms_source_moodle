@@ -59,4 +59,75 @@ class core_renderer extends \core_renderer {
         }
         return $firstview;
     }
+
+    // CTAS (G2): dark/light mode + announcement banner. Logic in ctas_ui.php; remove these methods to revert.
+
+    /**
+     * CTAS: add data-theme to <html> when the user saved a mode (no flash, works without JS).
+     *
+     * @return string
+     */
+    public function htmlattributes() {
+        $mode = ctas_ui::mode();
+        return parent::htmlattributes() . ($mode ? ' data-theme="' . $mode . '"' : '');
+    }
+
+    /**
+     * CTAS: early inline script that sets the mode before the page is painted.
+     *
+     * @return string
+     */
+    public function standard_head_html() {
+        return ctas_ui::head_script() . ctas_ui::ui_script() . parent::standard_head_html();
+    }
+
+    /**
+     * CTAS: search button + dark/light toggle after the plugin icons (notifications, messages, assistant).
+     *
+     * @return string
+     */
+    public function navbar_plugin_output() {
+        return parent::navbar_plugin_output() . ctas_ui::search_html($this) . ctas_ui::toggle_html($this); // CTAS 01/12: + search
+    }
+
+    /**
+     * CTAS: announcement banner at the top of the body (site home prints it from frontpage.mustache,
+     * because almondb puts the top-of-body output of site home inside a hidden modal).
+     *
+     * @return string
+     */
+    public function standard_top_of_body_html() {
+        $banner = $this->page->pagelayout === 'frontpage' ? '' : ctas_ui::announcement_html($this);
+        return $banner . parent::standard_top_of_body_html();
+    }
+
+    /**
+     * CTAS: announcement banner for templates (site home).
+     *
+     * @return string
+     */
+    public function ctas_announcement() {
+        return ctas_ui::announcement_html($this);
+    }
+
+    /**
+     * CTAS (01/12): landing sections under the home page hero (frontpage/frontpage_1.mustache).
+     *
+     * @return string
+     */
+    public function ctas_landing() {
+        return ctas_ui::landing_html($this);
+    }
+
+    /**
+     * CTAS (01/12): course search page heading "Search courses" instead of the site name.
+     *
+     * @return string
+     */
+    public function header() {
+        if ($this->page->pagetype === 'course-search') {
+            $this->page->set_heading(get_string('searchcourses'));
+        }
+        return parent::header();
+    }
 }

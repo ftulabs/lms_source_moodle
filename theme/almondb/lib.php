@@ -170,6 +170,24 @@ function theme_almondb_theme_url() {
     return $themeurl;
 }
 
+// CTAS (G2): user preference for dark/light mode, settable from JS (templates/ctas/theme_toggle.mustache).
+/**
+ * User preferences of theme_almondb.
+ *
+ * @return array
+ */
+function theme_almondb_user_preferences(): array {
+    return [
+        'theme_almondb_mode' => [
+            'type' => PARAM_ALPHA,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => 'auto',
+            'choices' => ['auto', 'light', 'dark'],
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+        ],
+    ];
+}
+
 require('lib/slideshow.php');
 require('lib/frontpage_settings.php');
 require('lib/frontpage_block.php');

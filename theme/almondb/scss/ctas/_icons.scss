@@ -1,0 +1,201 @@
+// CTAS: icon Material Symbols (mọi icon ngoài khóa học); icon hoạt động giữ gốc Moodle.
+
+$ctas-ms-icons: (
+    search,
+    notifications,
+    chat,
+    chevron_right,
+    chevron_left,
+    expand_more,
+    arrow_right,
+    arrow_drop_down,
+    more_vert,
+    more_horiz,
+    list,
+    edit,
+    settings,
+    delete,
+    visibility,
+    visibility_off,
+    zoom_in,
+    swap_vert,
+    open_with,
+    add,
+    remove,
+    add_box,
+    content_copy,
+    replay,
+    refresh,
+    check,
+    check_circle,
+    check_box_outline_blank,
+    info,
+    warning,
+    help,
+    lock,
+    lock_open,
+    thumb_up,
+    block,
+    radio_button_unchecked,
+    radio_button_checked,
+    star,
+    flag,
+    person,
+    group,
+    account_circle,
+    admin_panel_settings,
+    mail,
+    newspaper,
+    rss_feed,
+    mood,
+    calendar_today,
+    event_available,
+    schedule,
+    school,
+    category,
+    home,
+    dashboard,
+    folder,
+    description,
+    table_chart,
+    bar_chart,
+    show_chart,
+    filter_list,
+    arrow_upward,
+    arrow_downward,
+    arrow_back,
+    arrow_forward,
+    unfold_more,
+    download,
+    upload,
+    archive,
+    unarchive,
+    print,
+    open_in_new,
+    done_all,
+    close,
+    send,
+    quiz,
+    menu_book,
+    error,
+    emergency,
+    mic_off,
+    cancel,
+    circle,
+    link,
+    pageview,
+    groups,
+    group_off,
+    progress_activity,
+    functions,
+    key,
+    sports_soccer,
+    eco,
+    restaurant,
+    lightbulb,
+    sentiment_satisfied,
+    favorite,
+    flight,
+    keyboard_arrow_up,
+);
+
+.icon.ctas-ms {
+    font-family: $ctas-font-icon !important;
+    font-weight: $ctas-icon-weight !important;
+    font-style: normal;
+    font-size: $ctas-icon-size;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" $ctas-icon-weight, "GRAD" 0, "opsz" 20;
+    width: auto;
+    min-width: $ctas-icon-size;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+@each $ligature in $ctas-ms-icons {
+    .icon.ctas-ms-#{$ligature}::before {
+        content: "#{$ligature}";
+    }
+}
+
+.icon.ctas-ms.ctas-ms-fill {
+    font-variation-settings: "FILL" 1, "wght" $ctas-icon-weight, "GRAD" 0, "opsz" 20;
+}
+
+.ctas-ms-glyph {
+    font-family: $ctas-font-icon;
+    font-weight: $ctas-icon-weight;
+    font-style: normal;
+    font-size: $ctas-icon-size;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    display: inline-block;
+    width: $ctas-icon-size;
+    overflow: hidden;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" $ctas-icon-weight, "GRAD" 0, "opsz" 20;
+    vertical-align: middle;
+}
+
+// ---------- Icon hoạt động: icon gốc Moodle 4.4 + almondb như staging (Mi quyết 01/12) ----------
+@each $type, $value in $activity-icon-colors {
+    .activityiconcontainer.#{$type}:not(.isbranded) {
+        .activityicon,
+        .icon {
+            &:not(.nofilter) {
+                filter: $value saturate($ctas-icon-light-sat);
+            }
+        }
+    }
+
+    [data-theme="dark"] .activityiconcontainer.#{$type}:not(.isbranded) {
+        .activityicon,
+        .icon {
+            &:not(.nofilter) {
+                filter: $value saturate($ctas-icon-dark-sat) brightness($ctas-icon-dark-lift);
+            }
+        }
+    }
+}
+
+[data-theme="dark"] .activityiconcontainer:not(.isbranded) img.activityicon:not(.nofilter) {
+    background-color: rgba($hythemecolor, $ctas-icon-dark-tile);
+}
+
+#local-ftdsassistant-toggle i.icon.fa-robot {
+    @extend .icon.ctas-ms;
+}
+#local-ftdsassistant-toggle i.icon.fa-robot::before { content: "smart_toy"; }
+
+.cellmenubtn i.icon.fa-ellipsis-h,
+.coursemenubtn i.icon.fa-ellipsis-v,
+[data-hider="expand"] i.icon.fa-plus {
+    @extend .icon.ctas-ms;
+}
+.cellmenubtn i.icon.fa-ellipsis-h::before { content: "more_horiz"; }
+.coursemenubtn i.icon.fa-ellipsis-v::before { content: "more_vert"; }
+[data-hider="expand"] i.icon.fa-plus::before { content: "add"; }
+
+.btn-group > .btn-icon > i.fa.fa-ellipsis-v.text-dark,
+.block-add i.fa.fa-plus,
+i.fa.fa-angle-up.scrollUp {
+    @extend .icon.ctas-ms;
+}
+.btn-group > .btn-icon > i.fa.fa-ellipsis-v.text-dark::before { content: "more_vert"; }
+.block-add i.fa.fa-plus::before { content: "add"; }
+i.fa.fa-angle-up.scrollUp::before { content: "keyboard_arrow_up"; }
+i.fa.fa-angle-up.scrollUp {
+    width: 40px;
+    height: 40px;
+    font-size: $ctas-fs-24;
+}

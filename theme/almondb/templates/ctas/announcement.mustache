@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_almondb/ctas/announcement
+
+    CTAS (G2): announcement banner (theme settings › Announcement); dismissal stored by id in localStorage.
+
+    Example context (json):
+    {
+        "id": "a1b2c3d4e5f6",
+        "storagekey": "ctas-announce-dismissed",
+        "important": true,
+        "text": "<p>Midterm exams start on 15 December.</p>",
+        "hasimage": false,
+        "imagedesktop": "",
+        "imagemobile": "",
+        "imagealt": "Midterm exams start on 15 December.",
+        "linkurl": "https://example.com",
+        "linktext": "Learn more"
+    }
+}}
+<div class="ctas-announce{{#important}} ctas-announce-important{{/important}}" role="region"
+    aria-label="{{#str}}ctasannounceregion, theme_almondb{{/str}}" data-region="ctas-announce" data-id="{{id}}">
+    <div class="ctas-announce-inner">
+        <span class="ctas-ms-glyph" aria-hidden="true">{{#important}}error{{/important}}{{^important}}campaign{{/important}}</span>
+        <div class="ctas-announce-body">
+            {{#hasimage}}
+                <div class="ctas-announce-image">
+                    {{#linkurl}}<a href="{{linkurl}}">{{/linkurl}}
+                    <picture>
+                        {{#imagemobile}}<source media="(max-width: 767.98px)" srcset="{{imagemobile}}">{{/imagemobile}}
+                        <img src="{{imagedesktop}}" alt="{{imagealt}}">
+                    </picture>
+                    {{#linkurl}}</a>{{/linkurl}}
+                </div>
+            {{/hasimage}}
+            {{^hasimage}}
+                {{#important}}<span class="ctas-announce-label">{{#str}}ctasannounceimportant, theme_almondb{{/str}}</span>{{/important}}
+                <div class="ctas-announce-text">{{{text}}}</div>
+                {{#linkurl}} <a class="ctas-announce-link" href="{{linkurl}}">{{linktext}}</a>{{/linkurl}}
+            {{/hasimage}}
+        </div>
+        <button type="button" class="ctas-announce-close" data-action="ctas-announce-close"
+            aria-label="{{#str}}ctasannounceclose, theme_almondb{{/str}}" title="{{#str}}ctasannounceclose, theme_almondb{{/str}}">
+            <span class="ctas-ms-glyph" aria-hidden="true">close</span>
+        </button>
+    </div>
+</div>
+<script>
+// CTAS: đo chiều cao banner ngay khi có HTML (trước khi vẽ) để dời navbar/nội dung xuống, không nháy.
+(function() {
+    var banner = document.currentScript && document.currentScript.previousElementSibling;
+    var root = document.documentElement;
+    if (!banner) {
+        return;
+    }
+    var sync = function() {
+        var shown = !banner.hidden && !root.classList.contains('ctas-announce-dismissed');
+        root.classList.toggle('ctas-has-announce', shown);
+        root.style.setProperty('--ctas-announce-h', shown ? banner.offsetHeight + 'px' : '0px');
+    };
+    sync();
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    banner.ctasSync = sync;
+})();
+</script>
+{{#js}}
+(function() {
+    document.querySelectorAll('[data-action="ctas-announce-close"]').forEach(function(b) {
+        b.addEventListener('click', function() {
+            var banner = b.closest('[data-region="ctas-announce"]');
+            if (!banner) {
+                return;
+            }
+            banner.hidden = true;
+            if (banner.ctasSync) {
+                banner.ctasSync();
+            }
+            try {
+                localStorage.setItem('{{storagekey}}', banner.getAttribute('data-id'));
+            } catch (e) {
+                // Storage blocked: the banner comes back on the next page.
+            }
+        });
+    });
+})();
+{{/js}}

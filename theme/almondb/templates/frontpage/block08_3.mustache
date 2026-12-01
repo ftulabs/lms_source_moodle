@@ -31,7 +31,9 @@
       <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
         <div class="card h-100">
           <a href="{{userURL}}">
-            <img src="{{userpictureURL}}" class="card-img-top" alt="...">
+            {{! CTAS (review 30/11): không có ảnh → chữ viết tắt }}
+            {{#ctashaspicture}}<img src="{{userpictureURL}}" class="card-img-top" alt="">{{/ctashaspicture}}
+            {{^ctashaspicture}}<span class="ctas-avatar-initials" aria-hidden="true">{{ctasinitials}}</span>{{/ctashaspicture}}
           </a>  
           <div class="card-body">
             <h6 class="card-title hytext">{{teachername}}</h6>

@@ -1,0 +1,118 @@
+// CTAS: footer 4 cột (block20) — dùng chung cho trang chủ và trang trong
+
+#block20 > footer,
+#block20 .copyright-area.black-bg {
+    background: var(--lms-nav) !important;
+    border-top: 1px solid var(--lms-border);
+    border-bottom: 0;
+}
+
+#block20 {
+    color: var(--lms-text-muted);
+
+    .footer-dec p,
+    .address-line,
+    .address-line p {
+        color: var(--lms-text-muted);
+        font-size: $ctas-fs-14;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .footer-site-name,
+    .widget-title h6 {
+        color: var(--lms-text);
+    }
+
+    .footer-site-name {
+        font-size: $font-size-base;
+        letter-spacing: 1px;
+        padding-bottom: .5rem;
+        border-bottom: 2px solid var(--lms-primary);
+    }
+
+    .widget-title.footer-header-underline {
+        border-bottom-color: var(--lms-primary) !important;
+    }
+
+    .footer-menu li a,
+    .address-line a,
+    .address-line p a,
+    .footer-dec a {
+        color: var(--lms-text-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--lms-link);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--lms-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    .copyright-area,
+    .copyright-area p {
+        color: var(--lms-text-muted);
+    }
+}
+
+@media (min-width: 768px) {
+    #page.drawers #block20 {
+        margin-left: -3rem;
+        margin-right: -3rem;
+    }
+    #page.drawers.show-drawer-left #block20 {
+        margin-left: -1rem;
+    }
+    #page.drawers.show-drawer-right #block20 {
+        margin-right: -1rem;
+    }
+}
+
+#block20 .footer-menu li a[href="#"] {
+    color: var(--lms-text-muted);
+    text-decoration: none;
+    cursor: default;
+    pointer-events: none;
+
+    p {
+        margin-bottom: 0;
+        color: inherit;
+    }
+}
+
+#block20 .social-links {
+    ul {
+        display: flex;
+        justify-content: center;
+        gap: $ctas-sp-8;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: $ctas-tap-min;
+        min-height: $ctas-tap-min;
+        color: var(--lms-text-muted);
+        font-size: $ctas-icon-size;
+
+        &:hover {
+            color: var(--lms-link);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--lms-focus);
+            outline-offset: 2px;
+        }
+    }
+}
+
+#block20 .social-links li {
+    background: var(--lms-surface-2);
+}

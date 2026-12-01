@@ -1,0 +1,92 @@
+// CTAS (G3): sổ điểm (grader report) và bảng điểm ở dark mode.
+
+.path-grade-report-grader .gradeparent {
+    tr .cell,
+    .floater .cell {
+        background-color: var(--lms-surface);
+        border-color: var(--lms-border);
+        color: var(--lms-text);
+    }
+
+    tr.heading .cell,
+    tr.avg .cell,
+    .cell.category,
+    tr .user.cell,
+    tr.lastrow th,
+    tr.lastrow td {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+}
+
+.path-grade-report-user .user-grade.generaltable {
+    .levelodd { background-color: var(--lms-surface-2); }
+    .leveleven { background-color: var(--lms-surface); }
+}
+
+#page-mod-quiz-report {
+    .highlight,
+    .gradedattempt,
+    .gradedattempt td,
+    .gradedattempt th {
+        background-color: lms-tint(announce, 14%);
+        color: var(--lms-text);
+    }
+}
+
+.path-mod-assign .gradingtable {
+    tr.unselectedrow td {
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+    }
+
+    tr.selectedrow td {
+        background-color: lms-tint(primary, 14%);
+        color: var(--lms-text);
+    }
+}
+
+.path-mod-assign {
+    td.submissionstatus,
+    div.submissionstatus,
+    td.submissionreopened,
+    div.submissionreopened,
+    td.submissionnotgraded,
+    div.submissionnotgraded {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    td.submissionstatussubmitted,
+    div.submissionstatussubmitted,
+    td.submissiongraded,
+    div.submissiongraded,
+    td.earlysubmission,
+    div.earlysubmission {
+        background-color: lms-tint(success, 16%);
+        color: var(--lms-text);
+    }
+
+    td.submissionstatusdraft,
+    div.submissionstatusdraft,
+    td.submissionlocked,
+    div.submissionlocked {
+        background-color: lms-tint(amber, 20%);
+        color: var(--lms-text);
+    }
+
+    td.latesubmission,
+    div.latesubmission,
+    td.gradingreminder,
+    div.gradingreminder {
+        background-color: lms-tint(danger, 16%);
+        color: var(--lms-text);
+    }
+
+    a:link.submissionstatus,
+    a:link.submissionstatusdraft,
+    a:link.submissionstatussubmitted,
+    a:link.latesubmission {
+        color: var(--lms-text);
+    }
+}

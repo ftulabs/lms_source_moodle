@@ -53,7 +53,8 @@ $THEME->yuicssmodules = [];
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->requiredblocks = '';
 $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
-$THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
+// CTAS: icon map riêng để thay 3 icon core bằng Material Symbols (gốc: \core\output\icon_system::FONTAWESOME).
+$THEME->iconsystem = '\\theme_almondb\\output\\icon_system_fontawesome';
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 // By default, all boost theme do not need their titles displayed.

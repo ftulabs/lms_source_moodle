@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_timeline/event-list-item
+
+    CTAS (review 30/11): bản sao core 4.4; dòng = tên | "mã khóa · giờ" | chip (01/12 bỏ icon).
+
+    This template renders an event list item for the timeline block.
+
+    Example context (json):
+    {
+        "name": "Assignment 1 is due",
+        "activityname": "Assignment",
+        "activitystr": "Assignment is due",
+        "courseview": true,
+        "url": "https://www.google.com",
+        "timesort": 1490320388,
+        "course": {
+            "fullnamedisplay": "Course 1"
+        },
+        "action": {
+            "name": "Submit assignment",
+            "url": "https://www.google.com",
+            "itemcount": 1,
+            "showitemcount": true,
+            "actionable": true
+        },
+        "icon": {
+            "key": "icon",
+            "component": "mod_assign",
+            "alttext": "Assignment icon",
+            "iconurl": "#"
+        },
+        "overdue": false,
+        "purpose": "assessment"
+    }
+}}
+<div class="list-group-item timeline-event-list-item ctas-tl-item flex-column py-2 border-0 {{#courseview}}px-0{{/courseview}}{{^courseview}}px-2{{/courseview}}"
+        data-region="event-list-item" data-ctas-due="{{timesort}}" {{#overdue}}data-ctas-overdue="1"{{/overdue}}>
+    <div class="d-flex align-items-start ctas-tl-row">
+        <div class="ctas-tl-main">
+            <a class="ctas-event-name" href="{{url}}"
+                    title="{{name}}"
+                    aria-label='{{#cleanstr}} ariaeventlistitem, block_timeline, { "name": {{#quote}}{{{activityname}}}{{/quote}}, "course": {{#quote}}{{{course.fullnamedisplay}}}{{/quote}}, "date": "{{#userdate}} {{timesort}}, {{#str}} strftimedatetime, core_langconfig {{/str}} {{/userdate}}" } {{/cleanstr}}'>
+                <span class="ctas-event-title">{{{activityname}}}</span>
+            </a>
+            <div class="ctas-event-meta">
+                {{^courseview}}{{#course.shortname}}<span class="ctas-event-course">{{{course.shortname}}}</span> &middot; {{/course.shortname}}{{/courseview}}{{#courseview}}{{activitystr}} &middot; {{/courseview}}<span>{{#userdate}} {{timesort}}, {{#str}} strftimetime, core_langconfig {{/str}} {{/userdate}}</span>
+            </div>
+        </div>
+        {{#overdue}}<span class="ctas-event-chip ctas-chip-overdue">{{#str}} overdue, block_timeline {{/str}}</span>{{/overdue}}
+        {{^overdue}}<span class="ctas-event-chip" data-region="ctas-chip" hidden></span>{{/overdue}}
+        {{#action.actionable}}
+        <div class="timeline-action-button ml-2">
+            <a class="list-group-item-action btn btn-outline-secondary btn-sm text-nowrap"
+                href="{{action.url}}"
+                aria-label="{{action.name}}"
+                title="{{action.name}}">
+            {{{action.name}}}
+            {{#action.showitemcount}}
+            <span class="badge bg-secondary text-dark">{{action.itemcount}}</span>
+            {{/action.showitemcount}}
+            </a>
+        </div>
+        {{/action.actionable}}
+    </div>
+</div>

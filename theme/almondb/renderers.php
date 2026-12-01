@@ -68,6 +68,19 @@ class theme_almondb_core_course_renderer extends core_course_renderer {
      * @param core_course_list_element $course
      * @return string
      */
+    /**
+     * CTAS (01/12): course search page redesign; logic in output/ctas_ui.php.
+     *
+     * @param array $searchcriteria
+     * @return string
+     */
+    public function search_courses($searchcriteria) {
+        if (array_diff(array_keys(array_filter((array) $searchcriteria)), ['search'])) {
+            return parent::search_courses($searchcriteria);
+        }
+        return \theme_almondb\output\ctas_ui::course_search_html($this, (array) $searchcriteria);
+    }
+
     protected function course_overview_files(core_course_list_element $course): string {
         global $CFG;
         $contentimages = $contentfiles = '';

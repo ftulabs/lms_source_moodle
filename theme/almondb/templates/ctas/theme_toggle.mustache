@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_almondb/ctas/theme_toggle
+
+    CTAS (G2): navbar light/dark toggle; saved in localStorage + user preference theme_almondb_mode.
+
+    Example context (json):
+    {
+        "canstore": true,
+        "pref": "theme_almondb_mode",
+        "storagekey": "ctas-theme-mode"
+    }
+}}
+<div class="d-flex align-items-center ctas-mode-toggle-region">
+    <button type="button" class="ctas-mode-toggle" data-action="ctas-mode-toggle"
+        aria-pressed="false"
+        aria-label="{{#str}}ctasmodetodark, theme_almondb{{/str}}"
+        title="{{#str}}ctasmodetodark, theme_almondb{{/str}}"
+        data-label-dark="{{#str}}ctasmodetodark, theme_almondb{{/str}}"
+        data-label-light="{{#str}}ctasmodetolight, theme_almondb{{/str}}">
+        <span class="ctas-ms-glyph ctas-mode-icon-dark" aria-hidden="true">dark_mode</span>
+        <span class="ctas-ms-glyph ctas-mode-icon-light" aria-hidden="true">light_mode</span>
+    </button>
+</div>
+{{#js}}
+(function() {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-action="ctas-mode-toggle"]');
+    var sync = function() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        buttons.forEach(function(b) {
+            var label = dark ? b.getAttribute('data-label-light') : b.getAttribute('data-label-dark');
+            b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            b.setAttribute('aria-label', label);
+            b.setAttribute('title', label);
+        });
+    };
+    sync();
+    buttons.forEach(function(b) {
+        if (b.dataset.ctasBound) {
+            return;
+        }
+        b.dataset.ctasBound = '1';
+        b.addEventListener('click', function() {
+            var mode = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', mode);
+            sync();
+            try {
+                localStorage.setItem('{{storagekey}}', mode);
+            } catch (e) {
+                // Private mode / storage blocked: the choice only lasts for this page.
+            }
+            {{#canstore}}
+            require(['core_user/repository'], function(Repository) {
+                Repository.setUserPreference('{{pref}}', mode);
+            });
+            {{/canstore}}
+        });
+    });
+})();
+{{/js}}

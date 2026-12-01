@@ -1,0 +1,115 @@
+// CTAS: navbar — mục đang chọn, nút sáng/tối, search, icon 25px.
+
+body .header-area,
+body .dashboard-header-area {
+    border-top: 0;
+}
+
+body .navbar.fixed-top,
+body .header-area .navbar,
+body .navbar.navbar-light {
+    background-color: var(--lms-nav) !important;
+    border-bottom: 1px solid var(--lms-border);
+    box-shadow: none;
+}
+
+body .navbar-light {
+    .nav-link,
+    .navbar-brand,
+    .langbutton,
+    .usermenu .login a,
+    .popover-region-toggle,
+    .dropdown-toggle::after {
+        color: var(--lms-text-muted) !important;
+    }
+
+    .primary-navigation .nav-link,
+    .navbar-nav .nav-link {
+        font-weight: 500;
+    }
+
+    .nav-link.active,
+    .nav-link[aria-current="true"] {
+        color: var(--lms-text) !important;
+        font-weight: 600;
+        border-bottom: 3px solid var(--lms-primary) !important;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus,
+    .langbutton:hover,
+    .langbutton:focus,
+    .popover-region-toggle:hover {
+        color: var(--lms-text) !important;
+    }
+
+    .nav-link:focus-visible {
+        outline: 2px solid var(--lms-focus);
+        outline-offset: -2px;
+    }
+}
+
+body .navbar-dark {
+    .nav-link.active,
+    .nav-link[aria-current="true"] {
+        color: $ctas-white !important;
+        border-bottom: 2px solid $ctas-white !important;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus,
+    .langbutton:hover,
+    .langbutton:focus {
+        color: $ctas-on-dark-muted !important;
+    }
+
+    .nav-link:focus-visible {
+        outline: 2px solid $ctas-white;
+        outline-offset: -2px;
+    }
+}
+
+.ctas-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $ctas-tap-min;
+    min-height: $ctas-tap-min;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: $lms-radius-control;
+    color: var(--lms-text-muted);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--lms-text);
+        background-color: var(--lms-surface-2);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--lms-focus);
+        outline-offset: -2px;
+    }
+
+    .ctas-mode-icon-light { display: none; }
+}
+
+[data-theme="dark"] .ctas-mode-toggle {
+    .ctas-mode-icon-dark { display: none; }
+    .ctas-mode-icon-light { display: inline-block; }
+}
+
+#usernavigation {
+    .popover-region-toggle .icon.ctas-ms,
+    #local-ftdsassistant-toggle i.icon.fa-robot,
+    .ctas-mode-toggle .ctas-ms-glyph {
+        font-size: $ctas-nav-icon-size;
+        min-width: $ctas-nav-icon-size;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        font-variation-settings: "FILL" 0, "wght" $ctas-icon-weight, "GRAD" 0, "opsz" 24;
+    }
+}

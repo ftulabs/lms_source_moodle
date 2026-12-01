@@ -1,0 +1,626 @@
+// CTAS (G2): nối bảng màu LMS (--lms-*, khai báo ở _tokens.scss) vào Bootstrap 4.6 / Boost / almondb.
+
+// Pha màu nhẹ một token với bề mặt (dùng cho alert, ô đánh dấu, mục đang chọn). Khai báo ở đầu file: Sass chỉ nhận hàm đã khai báo trước chỗ dùng. unquote: để scssphp xuất nguyên color-mix().
+@function lms-tint($token, $pct) {
+    @return unquote("color-mix(in srgb, var(--lms-#{$token}) #{$pct}, var(--lms-surface))");
+}
+
+body,
+#page,
+#page-wrapper,
+#topofscroll,
+.main-inner,
+#page.drawers .main-inner,
+#region-main {
+
+    background-color: var(--lms-bg);
+    color: var(--lms-text);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--lms-text);
+}
+
+.text-muted,
+.dimmed_text,
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--lms-text-muted) !important;
+}
+
+hr,
+.border,
+.border-top,
+.border-bottom,
+.border-left,
+.border-right {
+    border-color: var(--lms-border) !important;
+}
+
+a {
+    color: var(--lms-link);
+
+    &:hover {
+        color: var(--lms-link);
+    }
+}
+
+#region-main {
+    p a,
+    li > a,
+    td a,
+    .no-overflow :not(th) > a {
+        &:not(.btn):not(.nav-link):not(.dropdown-item):not(.aalink):not(.list-group-item):not(.page-link):not([href*="/user/view.php"]) {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+    }
+}
+
+.drawer,
+.drawer .drawerheader {
+    background-color: var(--lms-nav) !important;
+    color: var(--lms-text);
+}
+
+.bg-white {
+    background-color: var(--lms-surface) !important;
+}
+
+.bg-light {
+    background-color: var(--lms-surface-2) !important;
+}
+
+.card,
+.block.card,
+.list-group-item,
+.dropdown-menu,
+.modal-content,
+.popover,
+.popover-body,
+.toast {
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    border-color: var(--lms-border);
+}
+
+.card {
+    border-radius: var(--lms-radius-card);
+}
+
+[data-theme="dark"] .card {
+    border-color: transparent;
+}
+
+.card-header,
+.card-footer,
+.modal-header,
+.modal-footer,
+.popover-header {
+    background-color: transparent;
+    border-color: var(--lms-border);
+    color: var(--lms-text);
+}
+
+.dropdown-item {
+    color: var(--lms-text);
+
+    &:hover,
+    &:focus {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    &.active,
+    &:active {
+        background-color: var(--lms-primary);
+        color: var(--lms-on-primary);
+    }
+}
+
+.dropdown-divider {
+    border-color: var(--lms-border);
+}
+
+.close {
+    color: var(--lms-text);
+    text-shadow: none;
+}
+
+.table,
+.generaltable {
+    color: var(--lms-text);
+
+    th,
+    td,
+    thead th {
+        border-color: var(--lms-border);
+    }
+}
+
+.table-striped tbody tr:nth-of-type(odd),
+.generaltable tbody tr:nth-of-type(odd) {
+    background-color: var(--lms-surface-2);
+}
+
+.table-hover tbody tr:hover,
+.generaltable.table-hover tbody tr:hover {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+}
+
+.form-control,
+.custom-select,
+.custom-file-label,
+.input-group-text {
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    border-color: var(--lms-border-strong);
+    border-radius: var(--lms-radius-control);
+
+    &:focus {
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+        border-color: var(--lms-focus);
+        box-shadow: 0 0 0 1px var(--lms-focus);
+    }
+
+    &::placeholder {
+        color: var(--lms-text-muted);
+    }
+}
+
+.input-group-text {
+    background-color: var(--lms-surface-2);
+}
+
+.btn-primary {
+    background-color: var(--lms-primary);
+    border-color: var(--lms-primary);
+    color: var(--lms-on-primary);
+
+    &:hover,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+        background-color: var(--lms-primary);
+        border-color: var(--lms-primary);
+        color: var(--lms-on-primary);
+        filter: brightness(.92);
+    }
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+    background-color: transparent;
+    border-color: var(--lms-border-strong);
+    color: var(--lms-text);
+
+    &:hover,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+        background-color: var(--lms-surface-2);
+        border-color: var(--lms-border-strong);
+        color: var(--lms-text);
+    }
+}
+
+.btn-link {
+    color: var(--lms-link);
+}
+
+.btn {
+    border-radius: var(--lms-radius-control);
+}
+
+.badge {
+    border-radius: var(--lms-radius-chip);
+}
+
+.badge-secondary,
+.badge-light {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+}
+
+.badge-primary {
+    background-color: var(--lms-primary);
+    color: var(--lms-on-primary);
+}
+
+.badge-warning,
+.badge-new {
+    background-color: var(--lms-amber);
+    color: var(--lms-on-amber);
+}
+
+.text-success { color: var(--lms-success) !important; }
+.text-warning { color: var(--lms-warning) !important; }
+.text-danger  { color: var(--lms-danger) !important; }
+
+.alert {
+    border-radius: var(--lms-radius-control);
+}
+
+.progress {
+    background-color: var(--lms-surface-2);
+}
+
+.progress-bar {
+    background-color: var(--lms-progress-2);
+}
+
+.page-link {
+    background-color: var(--lms-surface);
+    border-color: var(--lms-border);
+    color: var(--lms-link);
+}
+
+.page-item.active .page-link {
+    background-color: lms-tint(primary, 12%);
+    border-color: lms-tint(primary, 35%);
+    color: var(--lms-primary);
+}
+
+.page-item.disabled .page-link {
+    background-color: var(--lms-surface);
+    border-color: var(--lms-border);
+    color: var(--lms-text-muted);
+}
+
+.nav-tabs {
+    border-color: var(--lms-border);
+
+    .nav-link.active {
+        background-color: var(--lms-surface);
+        border-color: var(--lms-border) var(--lms-border) var(--lms-surface);
+        color: var(--lms-text);
+    }
+}
+
+#page-site-index {
+    #block07,
+    #block08,
+    .frontpage-section,
+    #frontpage-available-course-list,
+    #frontpage-course-list {
+        background-color: var(--lms-bg);
+        color: var(--lms-text);
+    }
+}
+
+body .hybtn {
+    background-color: var(--lms-primary);
+    border-color: var(--lms-primary);
+    color: var(--lms-on-primary);
+    border-radius: var(--lms-radius-control);
+
+    &:hover,
+    &:focus {
+        background-color: transparent;
+        border-color: var(--lms-primary);
+        color: var(--lms-link);
+    }
+}
+
+.login-container {
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+}
+
+#page-login-index {
+    #page,
+    #region-main {
+        background-color: transparent;
+    }
+}
+
+.login-divider,
+.login-container hr {
+    border-color: var(--lms-border) !important;
+}
+
+[data-theme="dark"] .navbar-light .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .navbar-light .navbar-toggler,
+[data-theme="dark"] .navbar-light .btn.drawertoggle {
+    color: var(--lms-text);
+}
+
+.btn:not([class*="btn-"]) {
+    color: var(--lms-text);
+}
+
+body label {
+    color: var(--lms-text);
+}
+
+.secondary-navigation .navigation,
+.moremenu .nav-tabs {
+    background-color: var(--lms-bg);
+}
+
+.secondary-navigation .nav-link,
+.moremenu .nav-link {
+    color: var(--lms-text-muted);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.secondary-navigation .nav-link:hover,
+.secondary-navigation .nav-link:focus,
+.moremenu .nav-link:hover,
+.moremenu .nav-link:focus {
+    color: var(--lms-text);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.secondary-navigation .nav-link.active,
+.moremenu .nav-link.active,
+.moremenu .nav-tabs .nav-link.active {
+    color: var(--lms-text);
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom: 3px solid var(--lms-primary);
+}
+
+.popover-region-container,
+.popover-region-footer-container {
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    border-color: var(--lms-border);
+}
+
+.popover-region-header-container,
+.popover-region-footer-container {
+    border-color: var(--lms-border);
+}
+
+.content-item-container:hover,
+.content-item-container.selected {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+}
+
+[data-theme="dark"] .content-item-container.unread {
+    background-color: var(--lms-violet-soft);
+}
+
+.message-app {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+
+    .header-container,
+    .footer-container {
+        border-color: var(--lms-border) !important;
+    }
+}
+
+[data-theme="dark"] .message-app {
+    background-color: var(--lms-nav);
+
+    .message.received {
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+
+        .time { color: var(--lms-text-muted); }
+        .tail { border-bottom-color: var(--lms-surface); }
+    }
+
+    .message.send {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+
+        .time { color: var(--lms-text-muted); }
+        .tail { border-bottom-color: var(--lms-surface-2); }
+    }
+}
+
+@media (max-width: 767.98px) {
+    #page-message-index .message-app.main {
+        height: auto;
+
+        > .container-fluid > .row {
+            flex-wrap: wrap;
+            height: auto !important;
+        }
+
+        .conversationcontainer,
+        .conversationcontainer + .col-8 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .conversationcontainer {
+            max-height: $ctas-msg-list-h-sm;
+            overflow-y: auto;
+
+            > .border-right {
+                border-right: 0 !important;
+                border-bottom: 1px solid var(--lms-border);
+            }
+        }
+
+        .conversationcontainer + .col-8 {
+            min-height: 400px;
+        }
+    }
+}
+
+.message-drawer .closewidget [data-action="closedrawer"] {
+    color: var(--lms-text-muted) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $ctas-tap-min;
+    min-height: $ctas-tap-min;
+
+    &:hover,
+    &:focus {
+        color: var(--lms-text) !important;
+    }
+}
+
+[data-theme="dark"] .message-app img.rounded-circle {
+    &[src*="u%2Ff"],
+    &[src*="/u/f"] {
+        opacity: .55;
+    }
+}
+
+.message-app .list-group-item.list-group-item-action {
+    &.active,
+    &:active,
+    &[aria-current="true"] {
+        background-color: lms-tint(primary, 12%);
+        border-color: var(--lms-border);
+        color: var(--lms-primary);
+
+        .text-muted,
+        .last-message,
+        .small {
+            color: var(--lms-text-muted) !important;
+        }
+    }
+}
+
+.popover-region-notifications .popover-region-container:has(.all-notifications:empty):not(:has(.loading)) {
+    height: auto;
+
+    .popover-region-content-container {
+        height: auto;
+    }
+}
+
+.popover-region .empty-message {
+    color: var(--lms-text-muted);
+    font-weight: 400;
+    padding: $ctas-sp-16;
+}
+
+.generaltable tbody tr:nth-of-type(even),
+.generaltable thead .sticky-column {
+    background-color: var(--lms-surface);
+}
+
+.local-ftdsassistant-drawer {
+    @include lms-custom-properties($lms-light);
+    color-scheme: light;
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+}
+
+.drawer-toggles .drawer-toggler .btn {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+}
+
+@include media-breakpoint-down(sm) {
+    #page.drawers .main-inner {
+        padding-left: $ctas-sp-16;
+        padding-right: $ctas-sp-16;
+        margin-bottom: $ctas-sp-48 + $ctas-sp-24;
+    }
+
+    .drawer-toggles .drawer-toggler .btn {
+        padding: 10px 12px;
+        border: 1px solid var(--lms-border);
+        box-shadow: $ctas-shadow-1;
+    }
+}
+
+body .scrollUp {
+    background-color: var(--lms-surface-2);
+    border: 1px solid var(--lms-border);
+    color: var(--lms-text);
+}
+
+.path-mod .activity-header:not(:empty) {
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    border-radius: var(--lms-radius-card);
+}
+
+@each $variant, $token in (info: announce, success: success, warning: warning, danger: danger) {
+    .alert-#{$variant} {
+        background-color: lms-tint($token, 14%);
+        border-color: lms-tint($token, 45%);
+        border-left: 4px solid var(--lms-#{$token});
+        color: var(--lms-text);
+
+        .alert-link,
+        a:not(.btn) {
+            color: var(--lms-link);
+        }
+
+        hr {
+            border-top-color: lms-tint($token, 45%);
+        }
+    }
+}
+
+.simplesearchform .btn-submit {
+    background-color: var(--lms-surface-2);
+    border-color: var(--lms-border-strong);
+    color: var(--lms-text-muted);
+
+    &:hover,
+    &:focus {
+        color: var(--lms-text);
+    }
+}
+
+.collapsible-actions .collapseexpand,
+.collapsible-actions a {
+    background-color: transparent;
+    color: var(--lms-link);
+}
+
+.breadcrumb-item a {
+    color: var(--lms-text-muted);
+
+    &:hover,
+    &:focus {
+        color: var(--lms-link);
+        text-decoration: underline;
+    }
+}
+
+.breadcrumb-item.active,
+.breadcrumb-item:last-child,
+.breadcrumb-item:last-child a {
+    color: var(--lms-text);
+}
+
+#region-main .generaltable {
+    th a:not(.btn),
+    td a[href*="/user/view.php"],
+    td a[href*="/user/profile.php"] {
+        color: var(--lms-text);
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            color: var(--lms-link);
+            text-decoration: underline;
+        }
+    }
+
+    td a[href*="/user/view.php"],
+    td a[href*="/user/profile.php"] {
+        font-weight: 500;
+    }
+}
+
+.initialbar .page-item:not(.active) .page-link {
+    background-color: transparent;
+    color: var(--lms-text-muted);
+
+    &:hover,
+    &:focus {
+        color: var(--lms-text);
+        background-color: var(--lms-surface-2);
+    }
+}

@@ -297,13 +297,19 @@ function theme_almondb_frontpageblock07() {
     $templatecontext['block07priceshow'] = $theme->settings->block07priceshow;
     if (!empty($allcourses)) {
         foreach ($allcourses as $id => $course) {
-            $templatecontext['block07'][$j]['fullname'] = format_string($course->fullname);
-            $templatecontext['block07'][$j]['shortname'] = format_string($course->shortname);
+            $templatecontext['block07'][$j]['fullname'] = format_string($course->fullname, true,
+                ['context' => context_course::instance($id), 'escape' => false]); // CTAS: tránh escape 2 lần (&amp;)
+            $templatecontext['block07'][$j]['shortname'] = format_string($course->shortname, true,
+                ['context' => context_course::instance($id), 'escape' => false]); // CTAS: tránh escape 2 lần (&amp;)
             $templatecontext['block07'][$j]['summary'] = format_string($course->summary);
-            $templatecontext['block07'][$j]['update'] = gmdate("M d,Y", $course->timemodified);
-            $templatecontext['block07'][$j]['categoryName'] = format_string($course->categoryName);
+            // CTAS (01/12): mô tả chữ thuần cho block07_4.
+            $templatecontext['block07'][$j]['ctassummary'] = trim(content_to_text($course->summary, FORMAT_HTML));
+            $templatecontext['block07'][$j]['update'] = gmdate("M j, Y", $course->timemodified); // CTAS: "Nov 28,2026" → "Nov 28, 2026"
+            $templatecontext['block07'][$j]['categoryName'] = format_string($course->categoryName, true,
+                ['context' => context_course::instance($id), 'escape' => false]); // CTAS: tránh escape 2 lần (&amp;)
             $templatecontext['block07'][$j]['courselink'] = "course/view.php?id=".$id;
             $templatecontext['block07'][$j]['categorylink'] = "course/index.php?categoryid=".$course->categoryId;
+            $templatecontext['block07'][$j]['ctascover'] = $course->categoryId % 6; // CTAS (01/12): màu bìa theo danh mục
             $templatecontext['block07'][$j]['imgurl'] = almondb_get_course_image($id);
             $enrol = $DB->get_records_sql($sql, ['courseid' => $id]);
             if (empty($enrol)) {
@@ -373,8 +379,13 @@ function theme_almondb_frontpageblock08() {
         $coursecount = 0;
         $studentscount = 0;
         foreach ($roleassignments as $roleassignment) {
+            // CTAS (review 30/11): bỏ tài khoản hệ thống (site admin + setting block08hideusers).
+            $ctasuser = $DB->get_record('user', ['id' => $roleassignment->userid, 'deleted' => 0]);
+            if (!$ctasuser || \theme_almondb\output\ctas_ui::block08_hidden($ctasuser)) {
+                continue;
+            }
             $templatecontext['block08'][$j]['showdescription'] = $theme->settings->block08description;
-            if ($user = $DB->get_record('user', ['id' => $roleassignment->userid])) {
+            if ($user = $ctasuser) {
                 $user->imagealt = "teacher";
                 $templatecontext['block08'][$j]['teachername'] = format_string($user->firstname." ".$user->lastname);
                 $templatecontext['block08'][$j]['description'] = format_text($user->description);
@@ -386,6 +397,9 @@ function theme_almondb_frontpageblock08() {
                 $userpicture->size = 512;
                 $url = $userpicture->get_url($PAGE)->out(false);
                 $templatecontext['block08'][$j]['userpictureURL'] = $url;
+                // CTAS (review 30/11): không có ảnh → template hiện chữ viết tắt thay cho hình người mặc định.
+                $templatecontext['block08'][$j]['ctashaspicture'] = !empty($user->picture);
+                $templatecontext['block08'][$j]['ctasinitials'] = \theme_almondb\output\ctas_ui::initials($user);
             }
             $templatecontext['block08total'] = $theme->settings->block08total;
             if (!empty($templatecontext['block08total'])) {

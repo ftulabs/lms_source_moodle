@@ -1,0 +1,148 @@
+// CTAS (G2): banner thông báo trên cùng trang.
+
+:root {
+    --ctas-announce-h: 0px;
+}
+
+html.ctas-has-announce {
+    body {
+        padding-top: var(--ctas-announce-h);
+    }
+
+    .fixed-top,
+    .drawer-toggles .drawer-toggler {
+        margin-top: var(--ctas-announce-h);
+    }
+
+    @include media-breakpoint-up(lg) {
+        .drawer-left,
+        .drawer-right,
+        .hasstickyfooter .drawer-left,
+        .hasstickyfooter .drawer-right,
+        [data-region="right-hand-drawer"].drawer {
+            margin-top: var(--ctas-announce-h);
+            max-height: calc(100vh - #{$navbar-height} - var(--ctas-announce-h));
+        }
+    }
+}
+
+.ctas-announce {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1031;
+    background-color: var(--lms-announce-bg);
+    color: var(--lms-on-announce);
+    font-size: $ctas-fs-14;
+    line-height: 1.5;
+
+    a {
+        color: var(--lms-on-announce);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    a:focus-visible,
+    .ctas-announce-close:focus-visible {
+        outline: 2px solid var(--lms-on-announce);
+        outline-offset: 2px;
+    }
+}
+
+.ctas-announce-dismissed .ctas-announce,
+.ctas-announce[hidden] {
+    display: none !important;
+}
+
+.ctas-announce-inner {
+    display: flex;
+    align-items: center;
+    gap: $ctas-sp-12;
+    max-width: $ctas-container-xl;
+    margin: 0 auto;
+    padding: $ctas-sp-8 $ctas-sp-16;
+    min-height: $ctas-tap-min;
+}
+
+.ctas-announce-inner > .ctas-ms-glyph {
+    flex: 0 0 auto;
+}
+
+.ctas-announce-body {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.ctas-announce-text,
+.ctas-announce-text p {
+    display: inline;
+}
+
+.ctas-announce-label {
+    font-weight: 700;
+    margin-right: $ctas-sp-8;
+}
+
+.ctas-announce-link {
+    white-space: nowrap;
+}
+
+.ctas-announce-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+.ctas-announce-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $ctas-tap-min;
+    min-height: $ctas-tap-min;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: $lms-radius-control;
+    color: var(--lms-on-announce);
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(map-get($lms-light, "on-announce"), .12);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ctas-announce-inner {
+        align-items: flex-start;
+        padding: $ctas-sp-8 $ctas-sp-12;
+    }
+
+    .ctas-announce-link {
+        display: inline-block;
+        margin-top: 4px;
+    }
+}
+
+[data-theme="dark"] .ctas-announce {
+    box-shadow: inset 4px 0 0 var(--lms-announce);
+    border-bottom: 1px solid var(--lms-border);
+
+    .ctas-announce-inner > .ctas-ms-glyph,
+    .ctas-announce-label {
+        color: var(--lms-announce);
+    }
+
+    .ctas-announce-close:hover,
+    .ctas-announce-close:focus {
+        background-color: var(--lms-surface-2);
+    }
+}

@@ -1,0 +1,215 @@
+// CTAS: biến thiết kế. Màu: lms-theme-tokens.md (G2). Cỡ chữ, khoảng cách, hero: ux-review.md.
+
+// ================= THƯƠNG HIỆU: HERO (giữ navy, ngoài bảng màu LMS) =================
+$ctas-navy:            #123057;
+$ctas-primary:         #193c69;
+$ctas-primary-hover:   #173E70;
+$ctas-white:           #FFFFFF;
+$ctas-on-dark-muted:   #C9D3E0;
+
+// ================= BẢNG MÀU LMS — light + dark (G2) =================
+$lms-light: (
+    "bg":            #F4F5F7,
+    "nav":           #FFFFFF,
+    "surface":       #FFFFFF,
+    "surface-2":     #EEF0F3,
+    "border":        #E3E5EA,
+    "border-strong": #8A8D96,
+    "text":          #111114,
+    "text-muted":    #5E6068,
+    "primary":       #2F5BE0,
+    "on-primary":    #FFFFFF,
+    "link":          #2F5BE0,
+    "focus":         #2F5BE0,
+    "violet":        #6B21E8,
+    "violet-soft":   #F1EAFE,
+    "amber":         #F5B83D,
+    "on-amber":      #2A1E00,
+    "amber-text":    #8A5A00,
+    "amber-icon":    #B07408,
+    "announce":      #e5bc42,
+    "announce-bg":   #e5bc42,
+    "on-announce":   #0D1518,
+    "success":       #0B7A5A,
+    "warning":       #A04A06,
+    "danger":        #C8283B,
+    "progress-1":    #0E9B76,
+    "progress-2":    #6B21E8,
+    "progress-3":    #B07408,
+);
+$lms-dark: (
+    "bg":            #161618,
+    "nav":           #0B0B0C,
+    "surface":       #1F1F23,
+    "surface-2":     #2A2A30,
+    "border":        #2E2E35,
+    "border-strong": #6B6B75,
+    "text":          #EDEDEE,
+    "text-muted":    #A0A0A8,
+    "primary":       #9DB2F0,
+    "on-primary":    #161618,
+    "link":          #9DB2F0,
+    "focus":         #9DB2F0,
+    "violet":        #A78BFA,
+    "violet-soft":   #2D2640,
+    "amber":         #F5B83D,
+    "on-amber":      #2A1E00,
+    "amber-text":    #F5B83D,
+    "amber-icon":    #F5B83D,
+    "announce":      #e5bc42,
+    "announce-bg":   #433B29,
+    "on-announce":   #EDEDEE,
+    "success":       #34D399,
+    "warning":       #FB923C,
+    "danger":        #F87171,
+    "progress-1":    #12B48A,
+    "progress-2":    #8B5CF6,
+    "progress-3":    #F5B83D,
+);
+
+$ctas-cover-tokens: (primary, violet, progress-1, amber-icon, announce, danger);
+
+$lms-radius-card:    14px;
+$lms-radius-inner:   10px;
+$lms-radius-control:  8px;
+$lms-radius-chip:     6px;
+
+@mixin lms-custom-properties($map) {
+    @each $name, $value in $map {
+        --lms-#{$name}: #{$value};
+    }
+}
+:root,
+[data-theme="light"] {
+    @include lms-custom-properties($lms-light);
+    --lms-radius-card: #{$lms-radius-card};
+    --lms-radius-inner: #{$lms-radius-inner};
+    --lms-radius-control: #{$lms-radius-control};
+    --lms-radius-chip: #{$lms-radius-chip};
+    color-scheme: light;
+}
+[data-theme="dark"] {
+    @include lms-custom-properties($lms-dark);
+    color-scheme: dark;
+}
+
+$ctas-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+$ctas-hero-title-font:   "Inter", "Segoe UI", Roboto, sans-serif;
+$ctas-hero-title-weight: 700;
+$ctas-hero-title-size:    2.5rem;
+$ctas-hero-title-size-md: 2rem;
+
+$ctas-hero-lead-font:    $ctas-font-sans;
+$ctas-hero-lead-weight:  400;
+
+$ctas-hero-eyebrow-transform: uppercase;
+$ctas-hero-title-transform:   uppercase;
+$ctas-hero-lead-transform:    none;
+
+$ctas-black:          #090909;
+$ctas-hero-bg-corner: $ctas-black;
+$ctas-hero-bg-base:   $ctas-navy;
+$ctas-hero-bg-at:     left top;
+$ctas-hero-bg-spread: 60%;
+$ctas-hero-bg: radial-gradient(ellipse at $ctas-hero-bg-at, $ctas-hero-bg-corner 0%, $ctas-hero-bg-base $ctas-hero-bg-spread);
+
+$ctas-fs-14: .875rem;
+$ctas-fs-16: 1rem;
+$ctas-fs-18: 1.125rem;
+$ctas-fs-20: 1.25rem;
+$ctas-fs-24: 1.5rem;
+$ctas-fs-32: 2rem;
+$ctas-fs-28: 1.75rem;
+$ctas-fs-40: 2.5rem;
+$ctas-fs-48: 3rem;
+$ctas-fs-52: 3.25rem;
+$ctas-fw-heading: 600;
+$ctas-page-title-size:   1.875rem;
+$ctas-page-title-weight: 700;
+
+$ctas-sp-4:  4px;
+$ctas-sp-8:  8px;
+$ctas-sp-12: 12px;
+$ctas-sp-16: 16px;
+$ctas-sp-24: 24px;
+$ctas-sp-32: 32px;
+$ctas-sp-48: 48px;
+
+$ctas-radius-sm: 6px;
+$ctas-radius-md: 8px;
+$ctas-shadow-1:  0 1px 2px rgba(map-get($lms-light, "text"), .06);
+$ctas-duration:  180ms;
+
+$drawer-left-width: 320px;
+
+$ctas-cover-h-sm:   96px;
+$ctas-cover-h:      112px;
+$ctas-avatar-sm:    64px;
+$ctas-msg-list-h-sm: 45vh;
+
+$ctas-navbar-h:       76px;
+
+$ctas-hero-h:         500px;
+$ctas-hero-h-md:      440px;
+$ctas-hero-text-w:    600px;
+$ctas-hero-text-w-md: 480px;
+$ctas-hero-img-share: 48%;
+$ctas-hero-img-opacity: .8;
+$ctas-hero-fade:      45%;
+$ctas-hero-img-h-sm:  220px;
+$ctas-hero-img-pos:   center 70%;
+$ctas-hero-img-zoom:  1.1;
+$ctas-hero-img-focus: 50% 62%;
+$ctas-hero-pad-sm:    32px;
+$ctas-btn-pad-sm:     10px 20px;
+$ctas-container-xl:   1110px;
+$ctas-container-lg:   930px;
+
+// ================= GHI ĐÈ BOOTSTRAP — ẢNH HƯỞNG TOÀN SITE (bản light; dark đi qua var() ở _palette.scss) =================
+$font-family-sans-serif: $ctas-font-sans;
+$font-size-base:         .9375rem;
+$primary:                map-get($lms-light, "primary");
+$secondary:              map-get($lms-light, "text-muted");
+$success:                map-get($lms-light, "success");
+$warning:                map-get($lms-light, "warning");
+$danger:                 map-get($lms-light, "danger");
+$body-bg:                map-get($lms-light, "bg");
+$body-color:             map-get($lms-light, "text");
+$text-muted:             map-get($lms-light, "text-muted");
+$border-color:           map-get($lms-light, "border");
+$link-color:             map-get($lms-light, "link");
+$headings-font-weight:   $ctas-fw-heading;
+$headings-color:         map-get($lms-light, "text");
+$h1-font-size:           2rem;
+$h2-font-size:           1.5rem;
+$h3-font-size:           1.25rem;
+$h4-font-size:           1.125rem;
+$h5-font-size:           1rem;
+$h6-font-size:           .875rem;
+$border-radius:          $lms-radius-control;
+$border-radius-sm:       $lms-radius-chip;
+$border-radius-lg:       $lms-radius-inner;
+$card-border-radius:     $lms-radius-card;
+$card-border-color:      map-get($lms-light, "border");
+$box-shadow-sm:          $ctas-shadow-1;
+
+$ctas-radius-pill:        999px;
+$ctas-primary-tint:       #E8EEF6;
+$ctas-hero-btn-ink:       #0F2A4F;
+$ctas-hero-btn-h:         48px;
+$ctas-hero-btn-pad-x:     28px;
+$ctas-hero-btn-gap:       12px;
+$ctas-hero-btn-border:    1.5px;
+$ctas-hero-btn-shift:     4px;
+$ctas-hero-tone:          "dark";
+
+$ctas-font-icon:    "Material Symbols Rounded";
+$ctas-icon-size:    1.25rem;
+$ctas-nav-icon-size: 1.5625rem;
+$ctas-icon-weight:  400;
+$ctas-icon-light-sat: 1.25;
+$ctas-icon-dark-sat:  .45;
+$ctas-icon-dark-lift: 1.45;
+$ctas-icon-dark-tile:  .18;
+$ctas-tap-min:      44px;

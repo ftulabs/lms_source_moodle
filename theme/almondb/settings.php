@@ -37,4 +37,5 @@ if ($ADMIN->fulltree) {
     require('settings/almondbpage.php');
     require('settings/slideshow.php');
     require('settings/frontpage_block.php');
+    require('settings/ctas_announcement.php'); // CTAS (G2): banner thông báo
 }

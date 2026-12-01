@@ -100,6 +100,12 @@ $description = get_string('block08headerdesc', 'theme_almondb');
 $default = get_string('block08headerdefault', 'theme_almondb');
 $setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
 $page->add($setting);
+// CTAS (review 30/11): ẩn tài khoản hệ thống khỏi khối Teachers (site admin luôn bị ẩn).
+$name = 'theme_almondb/block08hideusers';
+$title = get_string('block08hideusers', 'theme_almondb');
+$description = get_string('block08hideusersdesc', 'theme_almondb');
+$setting = new admin_setting_configtextarea($name, $title, $description, 'demo.teacher', PARAM_RAW, '30', '3');
+$page->add($setting);
 // Block 08 caption text.
 $name = 'theme_almondb/block08caption';
 $title = get_string('block08caption', 'theme_almondb');

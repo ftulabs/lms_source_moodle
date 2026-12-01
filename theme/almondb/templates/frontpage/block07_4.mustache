@@ -18,7 +18,8 @@
     <div class="row"> 
         {{#block07}}
         <div class="col-md-4 col-lg-3 col-sm-12 mb-4">
-            <div class="card h-100" >
+            {{! CTAS (01/12): màu bìa theo danh mục }}
+            <div class="card h-100" data-ctas-cover="{{ctascover}}">
                 <div class="single-course" style = "background-image: url({{imgurl}});">
                 {{#block07priceshow}}
                     <div class="enrol">
@@ -34,8 +35,12 @@
                         {{#block07shortname}}{{shortname}}{{/block07shortname}}
                         {{#block07fullname}}{{fullname}}{{/block07fullname}}</a>
                     </h6>
+                    {{! CTAS (01/12): mô tả ≤ 2 dòng }}
+                    {{#ctassummary}}<p class="ctas-course-summary">{{ctassummary}}</p>{{/ctassummary}}
                 </div>
                 <div class="card-footer bg-white">
+                    {{! CTAS (01/12): số người tham gia }}
+                    <small class="hytext ctas-course-meta">{{#pix}} i/users, core {{/pix}}{{#str}} ctasparticipants, theme_almondb, {{studentscount}} {{/str}}</small>
                     <small class="hytext">Updated {{update}}</small>
                 </div>
             </div>
