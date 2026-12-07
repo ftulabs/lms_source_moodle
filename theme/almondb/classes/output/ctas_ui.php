@@ -360,4 +360,29 @@ class ctas_ui {
         $last = \core_text::substr(trim((string) $user->lastname), 0, 1);
         return \core_text::strtoupper($first . $last);
     }
+
+    /**
+     * CTAS 07/12: page heading chosen by the theme, or null to keep Moodle's (the course name).
+     *
+     * The only place that decides the big page title; core_renderer::header() just applies it.
+     * - Assessment activities (pink icon: quiz, assignment, workshop): the activity name,
+     *   on every page of the activity (start, attempt, summary, review, submission...).
+     *   Core sets the course name there and the theme hides the activity title (config.php notitle),
+     *   so the activity name was shown nowhere while taking a quiz.
+     * - Course search: "Search courses" instead of the site name (01/12).
+     * To revert one rule, delete its block.
+     *
+     * @param \moodle_page $page
+     * @return string|null
+     */
+    public static function page_heading(\moodle_page $page): ?string {
+        if ($page->pagetype === 'course-search') {
+            return get_string('searchcourses');
+        }
+        $cm = $page->cm;
+        if ($cm && plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE) === MOD_PURPOSE_ASSESSMENT) {
+            return $cm->get_formatted_name();
+        }
+        return null;
+    }
 }

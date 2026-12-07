@@ -120,13 +120,14 @@ class core_renderer extends \core_renderer {
     }
 
     /**
-     * CTAS (01/12): course search page heading "Search courses" instead of the site name.
+     * CTAS: page heading from ctas_ui::page_heading() (course search, assessment activities).
      *
      * @return string
      */
     public function header() {
-        if ($this->page->pagetype === 'course-search') {
-            $this->page->set_heading(get_string('searchcourses'));
+        $heading = ctas_ui::page_heading($this->page);
+        if ($heading !== null) {
+            $this->page->set_heading($heading);
         }
         return parent::header();
     }
