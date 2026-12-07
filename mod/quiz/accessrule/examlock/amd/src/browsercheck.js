@@ -221,6 +221,7 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
     }
 
     function setup(questions) {
+        var checks = [];
         questions.forEach(function(q) {
             var que = questionNode(q.slot);
             if (!que) {
@@ -240,7 +241,9 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
             var box = make('div', 'examlock-runbox');
             if (check) {
                 // The server Check would run hidden tests on Jobe; examples run here instead.
-                check.style.display = 'none';
+                // It is hidden only once the in-browser runner has started (see below), so a
+                // student whose browser cannot run Pyodide still has a working Check.
+                checks.push(check);
                 check.parentNode.insertBefore(button, check);
                 var controls = check.closest('.im-controls') || check.parentNode;
                 controls.parentNode.insertBefore(box, controls.nextSibling);
@@ -256,8 +259,14 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         if (questions.length) {
             // Start Python in the background so the first run is quick.
             setTimeout(function() {
-                warmUp().catch(function() {
-                    // Shown when the student runs examples.
+                warmUp().then(function() {
+                    checks.forEach(function(check) {
+                        check.style.display = 'none';
+                    });
+                    return null;
+                }).catch(function() {
+                    // Runner failed: CodeRunner's own Check stays visible; the error is shown
+                    // when the student runs examples.
                 });
             }, 1500);
         }

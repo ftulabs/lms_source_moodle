@@ -54,6 +54,11 @@ class enroll_users extends external_api {
 
         $course = $DB->get_record('course', ['id' => $courseid], '*', MUST_EXIST);
         $role = $DB->get_record('role', ['shortname' => $params['roleshortname']], '*', MUST_EXIST);
+        // Only roles the caller may assign in this course (as core's enrol_manual_enrol_users does);
+        // otherwise an editing teacher could enrol anyone, themselves included, as manager.
+        if (!array_key_exists($role->id, get_assignable_roles(\context_course::instance($courseid), ROLENAME_SHORT))) {
+            throw new \moodle_exception('nopermissions', 'error', '', "assign role {$role->shortname}");
+        }
 
         // Find the manual enrol instance for the course
         $manual = enrol_get_plugin('manual');

@@ -460,9 +460,36 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         return normalise(parts.join('\n'));
     }
 
+    // Text the student copied or cut inside this page. A cut removes the text from the page,
+    // so without this, moving code around in the editor (cut, then paste) was blocked.
+    var copiedHere = [];
+
+    function rememberCopy() {
+        var t = '';
+        try {
+            var ed = document.activeElement && document.activeElement.closest &&
+                document.activeElement.closest('.ace_editor');
+            if (ed && ed.env && ed.env.editor) {
+                t = ed.env.editor.getCopyText();
+            }
+        } catch (err) {
+            // Not an Ace editor we can read.
+        }
+        if (!t && window.getSelection) {
+            t = String(window.getSelection());
+        }
+        t = normalise(t);
+        if (t.length > SHORT_PASTE) {
+            copiedHere.push(t);
+            if (copiedHere.length > 20) {
+                copiedHere.shift();
+            }
+        }
+    }
+
     function allowedTransfer(text) {
         var t = normalise(text);
-        return t.length <= SHORT_PASTE || pageText().indexOf(t) !== -1;
+        return t.length <= SHORT_PASTE || copiedHere.indexOf(t) !== -1 || pageText().indexOf(t) !== -1;
     }
 
     function onPaste(e) {
@@ -824,6 +851,8 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         });
         window.addEventListener('keydown', onKeyDown, true);
         window.addEventListener('contextmenu', onContextMenu, true);
+        window.addEventListener('copy', rememberCopy, true);
+        window.addEventListener('cut', rememberCopy, true);
         window.addEventListener('paste', onPaste, true);
         window.addEventListener('drop', onDrop, true);
         watchDiagnostics();

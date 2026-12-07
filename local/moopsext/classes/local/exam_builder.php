@@ -75,6 +75,9 @@ class exam_builder {
             $password = $spec['password'] !== '' ? $spec['password'] : exam_rules::random_password();
             $log = exam_rules::apply($quiz->id, $password, (string)$spec['quitpassword'], (bool)$spec['seb'],
                 (bool)($spec['browserexam'] ?? true));
+            if (!($i === 0 && $spec['targetquizid'])) {
+                set_coursemodule_visible($cmid, 1);
+            }
             $results[] = [
                 'quizid' => (int)$quiz->id, 'cmid' => $cmid, 'name' => $quiz->name,
                 'questions' => count($questions), 'password' => $password, 'log' => implode('; ', $log),
@@ -133,7 +136,9 @@ class exam_builder {
         $mod->attempts = 1;
         $mod->grade = 10;
         $mod->password = $mod->quizpassword = '';
-        $mod->visible = 1;
+        // Created hidden: it has no password yet. build() shows it once exam_rules::apply has
+        // set the password and the browser rules, so a failure part-way never leaves an open exam.
+        $mod->visible = 0;
         $mod->visibleoncoursepage = 1;
         $mod->completion = 0;
         $mod->completionview = 0;
