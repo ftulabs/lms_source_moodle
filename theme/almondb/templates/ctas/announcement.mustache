@@ -17,7 +17,7 @@
 {{!
     @template theme_almondb/ctas/announcement
 
-    CTAS (G2): announcement banner (theme settings › Announcement); dismissal stored by id in localStorage.
+    CTAS (G2): announcement banner (theme settings › Announcement); dismissal stored by id in a cookie.
 
     Example context (json):
     {
@@ -92,7 +92,7 @@
                 banner.ctasSync();
             }
             try {
-                localStorage.setItem('{{storagekey}}', banner.getAttribute('data-id'));
+                document.cookie = '{{storagekey}}=' + encodeURIComponent(banner.getAttribute('data-id')) + '; path=/; max-age=31536000; SameSite=Lax';
             } catch (e) {
                 // Storage blocked: the banner comes back on the next page.
             }

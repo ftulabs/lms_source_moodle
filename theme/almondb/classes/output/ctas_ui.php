@@ -30,23 +30,31 @@ class ctas_ui {
     /** @var string User preference holding the chosen mode. */
     const PREF_MODE = 'theme_almondb_mode';
 
-    /** @var string localStorage key for the mode (guests, and to avoid a flash before the preference loads). */
-    const STORAGE_MODE = 'ctas-theme-mode';
+    // Cookies, not localStorage: Moodle's core/storagewrapper clears the whole of localStorage
+    // whenever its sUserLogintime marker changes (every guest page load), which erased the
+    // guest's mode and the dismissed banner and made the theme flip back on the next page.
 
-    /** @var string localStorage key holding the id of the dismissed announcement. */
-    const STORAGE_ANNOUNCE = 'ctas-announce-dismissed';
+    /** @var string Cookie holding the mode (guests, and to avoid a flash before the preference loads). */
+    const STORAGE_MODE = 'ctas_theme_mode';
+
+    /** @var string Cookie holding the id of the dismissed announcement. */
+    const STORAGE_ANNOUNCE = 'ctas_announce_dismissed';
 
     /** @var string[] Layouts without a full navbar: no toggle there. */
     const NO_TOGGLE_LAYOUTS = ['embedded', 'popup', 'print', 'secure', 'maintenance', 'redirect', 'frametop'];
 
     /**
-     * Mode chosen by the current user: 'light', 'dark' or '' (follow the device / localStorage).
+     * Mode chosen by the current user: 'light', 'dark' or '' (follow the device).
      *
      * @return string
      */
     public static function mode(): string {
-        if (!isloggedin() || isguestuser() || during_initial_install()) {
+        if (during_initial_install()) {
             return '';
+        }
+        if (!isloggedin() || isguestuser()) {
+            $mode = $_COOKIE[self::STORAGE_MODE] ?? '';
+            return in_array($mode, ['light', 'dark'], true) ? $mode : '';
         }
         $mode = get_user_preferences(self::PREF_MODE, '');
         return in_array($mode, ['light', 'dark'], true) ? $mode : '';
@@ -62,8 +70,10 @@ class ctas_ui {
         $announcekey = json_encode(self::STORAGE_ANNOUNCE);
         $announceid = json_encode(self::announcement_id());
         $js = "(function(){var d=document.documentElement,m=d.getAttribute('data-theme');" .
-            "try{if(!m){m=localStorage.getItem($modekey);}" .
-            "var a=$announceid;if(a&&localStorage.getItem($announcekey)===a){d.classList.add('ctas-announce-dismissed');}" .
+            "function c(k){var r=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));" .
+            "return r?decodeURIComponent(r[1]):null;}" .
+            "try{if(!m){m=c($modekey);}" .
+            "var a=$announceid;if(a&&c($announcekey)===a){d.classList.add('ctas-announce-dismissed');}" .
             "}catch(e){}" .
             "if(m!=='light'&&m!=='dark'){m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}" .
             "d.setAttribute('data-theme',m);})();";

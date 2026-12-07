@@ -17,7 +17,7 @@
 {{!
     @template theme_almondb/ctas/theme_toggle
 
-    CTAS (G2): navbar light/dark toggle; saved in localStorage + user preference theme_almondb_mode.
+    CTAS (G2): navbar light/dark toggle; saved in a cookie + user preference theme_almondb_mode.
 
     Example context (json):
     {
@@ -61,7 +61,7 @@
             root.setAttribute('data-theme', mode);
             sync();
             try {
-                localStorage.setItem('{{storagekey}}', mode);
+                document.cookie = '{{storagekey}}=' + encodeURIComponent(mode) + '; path=/; max-age=31536000; SameSite=Lax';
             } catch (e) {
                 // Private mode / storage blocked: the choice only lasts for this page.
             }
