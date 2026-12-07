@@ -272,7 +272,7 @@ body#page-site-index {
 
         &:hover,
         &:focus {
-            color: var(--lms-link);
+            color: var(--lms-primary);
             text-decoration: underline !important;
         }
     }
@@ -285,7 +285,7 @@ body#page-site-index {
 
     .hytext a:hover,
     .hytext a:focus {
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 }
 
@@ -405,7 +405,7 @@ body#page-site-index {
 
         &:hover,
         &:focus {
-            color: var(--lms-link);
+            color: var(--lms-primary);
             text-decoration: underline;
         }
     }

@@ -43,11 +43,11 @@
         text-decoration: none;
 
         &:hover {
-            color: var(--lms-link);
+            color: var(--lms-primary);
         }
 
         &:focus-visible {
-            outline: 2px solid var(--lms-focus);
+            outline: 2px solid var(--lms-primary);
             outline-offset: 2px;
         }
     }
@@ -103,11 +103,11 @@
         font-size: $ctas-icon-size;
 
         &:hover {
-            color: var(--lms-link);
+            color: var(--lms-primary);
         }
 
         &:focus-visible {
-            outline: 2px solid var(--lms-focus);
+            outline: 2px solid var(--lms-primary);
             outline-offset: 2px;
         }
     }

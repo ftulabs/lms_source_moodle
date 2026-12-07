@@ -32,13 +32,16 @@ html.ctas-has-announce {
     left: 0;
     right: 0;
     z-index: 1031;
-    background-color: var(--lms-announce-bg);
-    color: var(--lms-on-announce);
+    // Banner dùng màu amber (gộp 3 màu announce cũ, Mi chọn 07/12). Dark đổi 2 biến này ở cuối file.
+    --ctas-announce-bg: var(--lms-amber);
+    --ctas-on-announce: var(--lms-on-amber);
+    background-color: var(--ctas-announce-bg);
+    color: var(--ctas-on-announce);
     font-size: $ctas-fs-14;
     line-height: 1.5;
 
     a {
-        color: var(--lms-on-announce);
+        color: var(--ctas-on-announce);
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
@@ -46,7 +49,7 @@ html.ctas-has-announce {
 
     a:focus-visible,
     .ctas-announce-close:focus-visible {
-        outline: 2px solid var(--lms-on-announce);
+        outline: 2px solid var(--ctas-on-announce);
         outline-offset: 2px;
     }
 }
@@ -112,11 +115,11 @@ html.ctas-has-announce {
     background: transparent;
     border: 0;
     border-radius: $lms-radius-control;
-    color: var(--lms-on-announce);
+    color: var(--ctas-on-announce);
     cursor: pointer;
 
     &:hover {
-        background-color: rgba(map-get($lms-light, "on-announce"), .12);
+        background-color: rgba(map-get($lms-light, "on-amber"), .12);
     }
 }
 
@@ -133,12 +136,14 @@ html.ctas-has-announce {
 }
 
 [data-theme="dark"] .ctas-announce {
-    box-shadow: inset 4px 0 0 var(--lms-announce);
+    --ctas-announce-bg: #{lms-tint(amber, 20%)};
+    --ctas-on-announce: var(--lms-text);
+    box-shadow: inset 4px 0 0 var(--lms-amber);
     border-bottom: 1px solid var(--lms-border);
 
     .ctas-announce-inner > .ctas-ms-glyph,
     .ctas-announce-label {
-        color: var(--lms-announce);
+        color: var(--lms-amber);
     }
 
     .ctas-announce-close:hover,

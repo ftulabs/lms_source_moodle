@@ -56,7 +56,7 @@
 
     .btn.btn-icon.icons-collapse-expand {
         background-color: var(--lms-surface);
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 
     .course-section .section-item {
@@ -110,7 +110,7 @@
 
         &:hover,
         &:focus {
-            color: var(--lms-link);
+            color: var(--lms-primary);
             text-decoration: underline;
         }
     }
@@ -156,7 +156,7 @@
     border-radius: $ctas-radius-sm;
 
     > div a {
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 }
 
@@ -172,6 +172,17 @@
     .answer .flex-fill {
         color: var(--lms-text);
     }
+}
+
+// CTAS 07/12: images in quiz questions fit the screen on PC and phone (mentor). Revert: delete this block.
+.que .qtext img,
+.que .answer img {
+    display: block;                    // own line: question text above, image below
+    width: auto;                       // ignore the width/height written in the HTML, keep the ratio
+    height: auto;
+    max-width: 100%;                   // never wider than the question box
+    max-height: $ctas-quiz-img-max-h;  // image + answers visible without scrolling
+    margin: $ctas-sp-8 0;
 }
 
 .courseindex .courseindex-item.pageitem {
@@ -296,7 +307,7 @@
 
     &:hover,
     &:focus {
-        color: var(--lms-link);
+        color: var(--lms-primary);
         text-decoration: underline;
     }
 }
@@ -362,7 +373,7 @@
     .ctas-viewcal {
         font-size: $ctas-fs-14;
         font-weight: 500;
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 
     &.ctas-has-viewcal .footer {
@@ -448,7 +459,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--lms-focus);
+        outline: 2px solid var(--lms-primary);
         outline-offset: -4px;
     }
 }
@@ -513,7 +524,7 @@
 
         &:hover,
         &:focus {
-            color: var(--lms-link);
+            color: var(--lms-primary);
             text-decoration: underline;
         }
     }

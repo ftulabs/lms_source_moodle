@@ -9,7 +9,7 @@ textarea,
 summary,
 [tabindex] {
     &:focus-visible {
-        outline: 2px solid var(--lms-focus);
+        outline: 2px solid var(--lms-primary);
         outline-offset: 2px;
     }
 }

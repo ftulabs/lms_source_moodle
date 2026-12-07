@@ -7,7 +7,7 @@ $ctas-primary-hover:   #173E70;
 $ctas-white:           #FFFFFF;
 $ctas-on-dark-muted:   #C9D3E0;
 
-// ================= BẢNG MÀU LMS — light + dark (G2) =================
+// ================= BẢNG MÀU LMS — light + dark (G2, rút gọn 07/12: 15 biến) =================
 $lms-light: (
     "bg":            #F4F5F7,
     "nav":           #FFFFFF,
@@ -19,23 +19,11 @@ $lms-light: (
     "text-muted":    #5E6068,
     "primary":       #2F5BE0,
     "on-primary":    #FFFFFF,
-    "link":          #2F5BE0,
-    "focus":         #2F5BE0,
-    "violet":        #6B21E8,
-    "violet-soft":   #F1EAFE,
     "amber":         #F5B83D,
     "on-amber":      #2A1E00,
-    "amber-text":    #8A5A00,
-    "amber-icon":    #B07408,
-    "announce":      #e5bc42,
-    "announce-bg":   #e5bc42,
-    "on-announce":   #0D1518,
     "success":       #0B7A5A,
     "warning":       #A04A06,
     "danger":        #C8283B,
-    "progress-1":    #0E9B76,
-    "progress-2":    #6B21E8,
-    "progress-3":    #B07408,
 );
 $lms-dark: (
     "bg":            #161618,
@@ -48,26 +36,32 @@ $lms-dark: (
     "text-muted":    #A0A0A8,
     "primary":       #9DB2F0,
     "on-primary":    #161618,
-    "link":          #9DB2F0,
-    "focus":         #9DB2F0,
-    "violet":        #A78BFA,
-    "violet-soft":   #2D2640,
     "amber":         #F5B83D,
     "on-amber":      #2A1E00,
-    "amber-text":    #F5B83D,
-    "amber-icon":    #F5B83D,
-    "announce":      #e5bc42,
-    "announce-bg":   #433B29,
-    "on-announce":   #EDEDEE,
     "success":       #34D399,
     "warning":       #FB923C,
     "danger":        #F87171,
-    "progress-1":    #12B48A,
-    "progress-2":    #8B5CF6,
-    "progress-3":    #F5B83D,
 );
 
-$ctas-cover-tokens: (primary, violet, progress-1, amber-icon, announce, danger);
+// Ảnh bìa khóa học không có ảnh: 6 màu TRANG TRÍ riêng (Mi chọn 07/12, không thuộc bảng màu giao diện).
+// Giữ đúng giá trị cũ (primary, violet, progress-1, amber-icon, announce, danger của bảng màu G2).
+$lms-cover-light: (
+    "cover-1": #2F5BE0,
+    "cover-2": #6B21E8,
+    "cover-3": #0E9B76,
+    "cover-4": #B07408,
+    "cover-5": #e5bc42,
+    "cover-6": #C8283B,
+);
+$lms-cover-dark: (
+    "cover-1": #9DB2F0,
+    "cover-2": #A78BFA,
+    "cover-3": #12B48A,
+    "cover-4": #F5B83D,
+    "cover-5": #e5bc42,
+    "cover-6": #F87171,
+);
+$ctas-cover-tokens: (cover-1, cover-2, cover-3, cover-4, cover-5, cover-6);
 
 $lms-radius-card:    14px;
 $lms-radius-inner:   10px;
@@ -82,6 +76,7 @@ $lms-radius-chip:     6px;
 :root,
 [data-theme="light"] {
     @include lms-custom-properties($lms-light);
+    @include lms-custom-properties($lms-cover-light);
     --lms-radius-card: #{$lms-radius-card};
     --lms-radius-inner: #{$lms-radius-inner};
     --lms-radius-control: #{$lms-radius-control};
@@ -90,6 +85,7 @@ $lms-radius-chip:     6px;
 }
 [data-theme="dark"] {
     @include lms-custom-properties($lms-dark);
+    @include lms-custom-properties($lms-cover-dark);
     color-scheme: dark;
 }
 
@@ -136,6 +132,9 @@ $ctas-sp-24: 24px;
 $ctas-sp-32: 32px;
 $ctas-sp-48: 48px;
 
+// Quiz: tallest an image in a question may be (07/12), so the answers stay on screen.
+$ctas-quiz-img-max-h: 55vh;
+
 $ctas-radius-sm: 6px;
 $ctas-radius-md: 8px;
 $ctas-shadow-1:  0 1px 2px rgba(map-get($lms-light, "text"), .06);
@@ -178,7 +177,7 @@ $body-bg:                map-get($lms-light, "bg");
 $body-color:             map-get($lms-light, "text");
 $text-muted:             map-get($lms-light, "text-muted");
 $border-color:           map-get($lms-light, "border");
-$link-color:             map-get($lms-light, "link");
+$link-color:             map-get($lms-light, "primary");
 $headings-font-weight:   $ctas-fw-heading;
 $headings-color:         map-get($lms-light, "text");
 $h1-font-size:           2rem;
