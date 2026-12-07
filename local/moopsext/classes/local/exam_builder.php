@@ -45,7 +45,7 @@ class exam_builder {
 
     /**
      * Create (or fill) one quiz per paper. $spec keys: courseid, kind, name, timelimit (min),
-     * timeopen (ts|0), password, quitpassword, seb, targetquizid. Returns per-paper results.
+     * timeopen (ts|0), password, quitpassword, seb, browserexam, targetquizid. Returns per-paper results.
      */
     public static function build(array $spec, array $papers): array {
         global $DB;
@@ -73,7 +73,8 @@ class exam_builder {
             $quiz = $DB->get_record('quiz', ['id' => $quiz->id], '*', MUST_EXIST);
             quiz_grade_item_update($quiz);
             $password = $spec['password'] !== '' ? $spec['password'] : exam_rules::random_password();
-            $log = exam_rules::apply($quiz->id, $password, (string)$spec['quitpassword'], (bool)$spec['seb']);
+            $log = exam_rules::apply($quiz->id, $password, (string)$spec['quitpassword'], (bool)$spec['seb'],
+                (bool)($spec['browserexam'] ?? true));
             $results[] = [
                 'quizid' => (int)$quiz->id, 'cmid' => $cmid, 'name' => $quiz->name,
                 'questions' => count($questions), 'password' => $password, 'log' => implode('; ', $log),

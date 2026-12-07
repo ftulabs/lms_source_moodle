@@ -173,6 +173,8 @@ class conversation {
         return [
             'id' => (int)$turn->id,
             'prompt' => (string)$turn->prompt,
+            'files' => array_map(fn(array $f) => ['name' => (string)$f['name'], 'type' => (string)$f['type']],
+                attachments::of_turn($turn)),
             'html' => self::render_markdown((string)($turn->response ?? '')),
             'status' => (string)$turn->status,
             'statustext' => (string)($turn->statustext ?? ''),
@@ -193,6 +195,10 @@ class conversation {
         return new \core_external\external_single_structure([
             'id' => $v(PARAM_INT, 'Turn id'),
             'prompt' => $v(PARAM_RAW, 'User message, plain text (render with textContent)'),
+            'files' => new \core_external\external_multiple_structure(new \core_external\external_single_structure([
+                'name' => $v(PARAM_FILE, 'Attached file name'),
+                'type' => $v(PARAM_ALPHA, 'file or image'),
+            ]), 'Files attached to the message', VALUE_DEFAULT, []),
             'html' => $v(PARAM_RAW, 'Assistant answer rendered from markdown and sanitised by HTML Purifier'),
             'status' => $v(PARAM_ALPHA, 'queued, running, confirm, done or error'),
             'statustext' => $v(PARAM_TEXT, 'Live tool/progress status'),

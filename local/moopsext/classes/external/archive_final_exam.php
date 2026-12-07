@@ -33,6 +33,7 @@ class archive_final_exam extends external_api {
             'approvername' => new external_value(PARAM_TEXT, 'Approver name on the paper', VALUE_DEFAULT, ''),
             'khoahoc' => new external_value(PARAM_TEXT, '"Khóa" line on the paper', VALUE_DEFAULT, ''),
             'dryrun' => new external_value(PARAM_BOOL, '1 = preview, 0 = archive', VALUE_DEFAULT, true),
+            'kind' => new external_value(PARAM_ALPHA, 'final | midterm', VALUE_DEFAULT, 'final'),
         ]);
     }
 
@@ -45,15 +46,16 @@ class archive_final_exam extends external_api {
     }
 
     public static function execute($requesteremail, $courseid, $papers = [], $drivefolder = '', $approvername = '',
-            $khoahoc = '', $dryrun = true): array {
+            $khoahoc = '', $dryrun = true, $kind = 'final'): array {
         global $DB;
         $p = self::validate_parameters(self::execute_parameters(), compact('requesteremail', 'courseid', 'papers',
-            'drivefolder', 'approvername', 'khoahoc', 'dryrun'));
+            'drivefolder', 'approvername', 'khoahoc', 'dryrun', 'kind'));
         [$teacher, $course] = ws::teacher_course($p['requesteremail'], $p['courseid']);
 
         $groups = array_values(array_filter(array_map(fn($x) => $x['quizids'], $p['papers'])));
+        $kind = $p['kind'] === 'midterm' ? 'midterm' : 'final';
         if (!$groups) {
-            $section = exam_builder::exam_section($course->id, 'final');
+            $section = exam_builder::exam_section($course->id, $kind);
             foreach (exam_builder::section_quizzes($course->id, $section) as $q) {
                 if ($q->slots > 0 && !\local_moopsext\local\exam_rules::is_mock($q->name)) {
                     $groups[] = [(int)$q->id];
@@ -61,11 +63,14 @@ class archive_final_exam extends external_api {
             }
         }
         if (!$groups) {
-            throw requester::error('No final exam quiz with questions found in this course.');
+            throw requester::error("No {$kind} exam quiz with questions found in this course.");
         }
         $all = [];
         foreach ($groups as $g) {
-            $all = array_merge($all, ws::final_quizzes($course->id, $g));
+            if (ws::exam_kind($course->id, $g) !== $kind) {
+                throw requester::error("Paper " . implode('+', $g) . " is not in the {$kind} section.");
+            }
+            $all = array_merge($all, array_map('intval', $g));
         }
         [$insql, $params] = $DB->get_in_or_equal($all);
         $students = $DB->count_records_sql("SELECT COUNT(DISTINCT userid) FROM {quiz_attempts}
@@ -83,6 +88,9 @@ class archive_final_exam extends external_api {
         } else {
             [$term, $class, $exists] = drive_archive::target($course);
         }
+        if ($kind === 'midterm') {
+            $class .= '/Giữa kỳ';
+        }
         $names = array_map(fn($g) => implode(' + ', array_map(fn($id) => $DB->get_field('quiz', 'name', ['id' => $id]), $g)),
             $groups);
         $summary = sprintf("%s: %d paper(s) [%s] as .docx (đề + đáp án) and answer files of %d student(s) -> Drive \"%s/%s\" (%s).",
@@ -95,9 +103,10 @@ class archive_final_exam extends external_api {
         if (!$p['dryrun']) {
             clone_jobs::assert_quota((int)$teacher->id);
             $jobid = clone_jobs::create((int)$teacher->id, 0, $course->shortname, [
-                'fullname' => "Lưu trữ đề thi cuối kỳ {$course->shortname}",
+                'fullname' => "Lưu trữ đề thi " . ($kind === 'midterm' ? 'giữa kỳ' : 'cuối kỳ') . " {$course->shortname}",
                 'courseid' => $course->id, 'papers' => $groups, 'termfolder' => $term, 'classfolder' => $class,
-                'header' => array_filter(['approvername' => $p['approvername'], 'khoahoc' => $p['khoahoc']]),
+                'header' => array_filter(['approvername' => $p['approvername'], 'khoahoc' => $p['khoahoc'],
+                    'examtitle' => $kind === 'midterm' ? ws::MIDTERM_TITLE : '']),
             ], clone_jobs::TYPE_ARCHIVE);
             $task = new \local_moopsext\task\archive_final_exam();
             $task->set_custom_data(['jobid' => $jobid]);

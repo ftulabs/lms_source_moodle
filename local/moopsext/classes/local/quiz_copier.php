@@ -115,6 +115,13 @@ class quiz_copier {
                 $seb->timecreated = $seb->timemodified = time();
                 $DB->insert_record('quizaccess_seb_quizsettings', $seb);
             }
+            // Browser exam (quizaccess_examlock) travels with the quiz.
+            if ($DB->get_manager()->table_exists('quizaccess_examlock')
+                    && ($lock = $DB->get_record('quizaccess_examlock', ['quizid' => $quiz->id]))) {
+                unset($lock->id);
+                $lock->quizid = $new->id;
+                $DB->insert_record('quizaccess_examlock', $lock);
+            }
 
             $new = $DB->get_record('quiz', ['id' => $new->id], '*', MUST_EXIST);
             $new->cmidnumber = '';

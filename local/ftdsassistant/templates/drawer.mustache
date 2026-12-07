@@ -45,7 +45,14 @@
         </div>
         <div class="lfa-notice alert alert-warning hidden" data-region="lfa-notice" role="status"></div>
         <div class="lfa-messages" data-region="lfa-messages" aria-live="polite" tabindex="0"></div>
+        <div class="lfa-attachments hidden" data-region="lfa-attachments"></div>
         <form class="lfa-composer" data-region="lfa-form" autocomplete="off">
+            <input type="file" class="hidden" data-region="lfa-file" multiple tabindex="-1" aria-hidden="true">
+            <button type="button" class="btn btn-icon btn-link lfa-attach" data-action="lfa-attach"
+                    title="{{#str}}attach, local_ftdsassistant{{/str}}"
+                    aria-label="{{#str}}attach, local_ftdsassistant{{/str}}">
+                <i class="icon fa fa-paperclip fa-fw icon-no-margin" aria-hidden="true"></i>
+            </button>
             <label class="sr-only" for="lfa-input">{{#str}}inputlabel, local_ftdsassistant{{/str}}</label>
             <textarea id="lfa-input" class="form-control lfa-input" rows="1" maxlength="4000" data-region="lfa-input"
                       placeholder="{{#str}}placeholder, local_ftdsassistant{{/str}}"></textarea>

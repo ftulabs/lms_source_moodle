@@ -135,6 +135,7 @@ class exam_content {
             'approvername' => (string)get_config('local_moopsext', 'approvername'),
             'yeucau' => '',
             'tailieu' => false,
+            'examtitle' => 'ĐỀ THI KẾT THÚC HỌC PHẦN',
         ];
         foreach ($o as $k => $v) {
             if (array_key_exists($k, $default) && $v !== '' && $v !== null) {

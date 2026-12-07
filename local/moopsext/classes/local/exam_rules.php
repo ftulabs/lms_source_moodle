@@ -40,7 +40,8 @@ class exam_rules {
      * Apply every rule to one quiz. Passwords: keep the existing exam password unless one is
      * given; generate one if the quiz has none. Returns log lines (never the passwords).
      */
-    public static function apply(int $quizid, string $password = '', string $quitpassword = '', bool $seb = true): array {
+    public static function apply(int $quizid, string $password = '', string $quitpassword = '', bool $seb = false,
+            bool $browserexam = true): array {
         global $DB;
         $during = 0x10000;
         $after = 0x1000 | 0x100 | 0x10;
@@ -75,12 +76,18 @@ class exam_rules {
         $DB->set_field('quiz_sections', 'shufflequestions', 1, ['quizid' => $quizid]);
 
         $sebstate = 'off';
+        $browserstate = 'off';
         if ($seb) {
             self::enable_seb($quizid, (int)$cm->id, $quitpassword !== '' ? $quitpassword : self::random_password());
+            self::set_browser_exam($quizid, false);
             $sebstate = 'on';
+        } else if ($browserexam) {
+            $browserstate = self::set_browser_exam($quizid, true) ? 'on' : 'unavailable (quizaccess_examlock not installed)';
+            self::disable_seb($quizid);
         }
         return ["'{$quiz->name}': 1 attempt, deferred feedback, review set, shuffle on, password set, "
-            . "{$ncoding} coding question(s) on the 10-free-checks regime, SEB {$sebstate}"];
+            . "{$ncoding} coding question(s) on the 10-free-checks regime, SEB {$sebstate}, "
+            . "browser exam {$browserstate}"];
     }
 
     /** Current question ids of a quiz, in slot order. */
@@ -112,7 +119,57 @@ class exam_rules {
         return $n;
     }
 
-    private static function enable_seb(int $quizid, int $cmid, string $quitpassword): void {
+    /**
+     * Browser exam (quizaccess_examlock): no-install monitoring (fullscreen, departures, room view)
+     * plus CodeRunner "Check" run in the student's browser on the example tests only. Hidden tests
+     * are graded once on Jobe at submit, so Jobe does no work during the exam.
+     * Turning it on also puts all questions on one page (page changes leave fullscreen).
+     *
+     * @return bool false if quizaccess_examlock is not installed
+     */
+    public static function set_browser_exam(int $quizid, bool $on): bool {
+        global $DB;
+        if (!$DB->get_manager()->table_exists('quizaccess_examlock')) {
+            return false;
+        }
+        $existing = $DB->get_record('quizaccess_examlock', ['quizid' => $quizid]);
+        if (!$on) {
+            if ($existing) {
+                $DB->delete_records('quizaccess_examlock', ['quizid' => $quizid]);
+            }
+            return true;
+        }
+        $record = (object)['quizid' => $quizid, 'enabled' => 1, 'browsercheck' => 1];
+        if ($existing) {
+            $record->id = $existing->id;
+            $DB->update_record('quizaccess_examlock', $record);
+        } else {
+            $DB->insert_record('quizaccess_examlock', $record);
+        }
+        if ((int)$DB->get_field('quiz', 'questionsperpage', ['id' => $quizid]) !== 0) {
+            $DB->set_field('quiz', 'questionsperpage', 0, ['id' => $quizid]);
+            quiz_repaginate_questions($quizid, 0);
+        }
+        return true;
+    }
+
+    /** Whether the browser exam is on for a quiz. */
+    public static function browser_exam_on(int $quizid): bool {
+        global $DB;
+        return $DB->get_manager()->table_exists('quizaccess_examlock')
+            && $DB->record_exists('quizaccess_examlock', ['quizid' => $quizid, 'enabled' => 1]);
+    }
+
+    /** Switch SEB off if it is configured. */
+    public static function disable_seb(int $quizid): void {
+        $rec = \quizaccess_seb\seb_quiz_settings::get_record(['quizid' => $quizid]);
+        if ($rec && (int)$rec->get('requiresafeexambrowser') !== \quizaccess_seb\settings_provider::USE_SEB_NO) {
+            $rec->set('requiresafeexambrowser', \quizaccess_seb\settings_provider::USE_SEB_NO);
+            $rec->save();
+        }
+    }
+
+    public static function enable_seb(int $quizid, int $cmid, string $quitpassword): void {
         $settings = (object)[
             'quizid' => $quizid, 'cmid' => $cmid, 'templateid' => 0,
             'requiresafeexambrowser' => \quizaccess_seb\settings_provider::USE_SEB_CONFIG_MANUALLY,

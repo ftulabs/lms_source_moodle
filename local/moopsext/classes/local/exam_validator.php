@@ -56,7 +56,7 @@ class exam_validator {
         return abs($pos - 1.0) < 0.001 ? [true, count($answers) . ' options'] : [false, "correct options sum to {$pos}, not 1"];
     }
 
-    private static function check_coderunner(int $qid): array {
+    public static function check_coderunner(int $qid, string $refoverride = ''): array {
         global $DB;
         $opts = $DB->get_record('question_coderunner_options', ['questionid' => $qid]);
         $tests = $DB->get_records('question_coderunner_tests', ['questionid' => $qid]);
@@ -71,7 +71,7 @@ class exam_validator {
         if (strpos((string)$opts->penaltyregime, '0, 0, 0, 0, 0, 0, 0, 0, 0, 10') !== 0) {
             $problems[] = "penalty regime '{$opts->penaltyregime}'";
         }
-        $ref = trim((string)$opts->answer);
+        $ref = trim($refoverride !== '' ? $refoverride : (string)$opts->answer);
         if ($ref === '') {
             $detail = count($tests) . " tests ({$hidden} hidden); no reference answer stored, Jobe check skipped";
             return [!$problems, $problems ? implode(', ', $problems) : $detail];

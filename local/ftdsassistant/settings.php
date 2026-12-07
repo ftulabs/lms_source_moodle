@@ -31,7 +31,7 @@ if ($hassiteconfig) {
         $settings->add(new admin_setting_configtext("$c/model",
             get_string('model', $c), get_string('model_desc', $c), 'moodle-course-assistant', PARAM_RAW_TRIMMED));
         $settings->add(new admin_setting_configtext("$c/toolids",
-            get_string('toolids', $c), get_string('toolids_desc', $c), 'moodle_course_creator', PARAM_RAW_TRIMMED));
+            get_string('toolids', $c), get_string('toolids_desc', $c), '', PARAM_RAW_TRIMMED));
         $settings->add(new admin_setting_configtext("$c/turntimeout",
             get_string('turntimeout', $c), get_string('turntimeout_desc', $c), 240, PARAM_INT));
         $settings->add(new admin_setting_configtext("$c/confirmtimeout",

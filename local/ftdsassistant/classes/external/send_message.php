@@ -13,6 +13,7 @@ use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_ftdsassistant\local\access;
+use local_ftdsassistant\local\attachments;
 use local_ftdsassistant\local\conversation;
 use local_ftdsassistant\local\credentials;
 use local_ftdsassistant\local\launcher;
@@ -37,6 +38,7 @@ class send_message extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'message' => new external_value(PARAM_RAW, 'Plain-text message for the assistant'),
+            'fileids' => new external_value(PARAM_RAW, 'Comma-separated OWUI file ids from upload.php', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -44,15 +46,21 @@ class send_message extends external_api {
      * Execute.
      *
      * @param string $message
+     * @param string $fileids
      * @return array
      */
-    public static function execute(string $message): array {
+    public static function execute(string $message, string $fileids = ''): array {
         global $DB, $USER;
-        ['message' => $message] = self::validate_parameters(self::execute_parameters(), ['message' => $message]);
+        ['message' => $message, 'fileids' => $fileids] = self::validate_parameters(self::execute_parameters(),
+            ['message' => $message, 'fileids' => $fileids]);
         access::require_admin();
         $c = 'local_ftdsassistant';
 
         $message = trim(clean_param($message, PARAM_RAW));
+        $ids = array_values(array_filter(array_map('trim', explode(',', $fileids))));
+        if ($message === '' && $ids) {
+            $message = get_string('attachedonly', $c);
+        }
         if ($message === '') {
             return ['turnid' => 0, 'error' => get_string('emptymessage', $c)];
         }
@@ -67,10 +75,17 @@ class send_message extends external_api {
             return ['turnid' => 0, 'error' => $cred['message']];
         }
 
+        try {
+            $files = $ids ? attachments::resolve($cred['token'], $ids) : [];
+        } catch (\moodle_exception $e) {
+            return ['turnid' => 0, 'error' => $e->getMessage()];
+        }
+
         $conv = conversation::current((int)$USER->id, true);
         $now = time();
         $turnid = $DB->insert_record(conversation::T_TURN, (object)[
             'convid' => $conv->id, 'userid' => $USER->id, 'prompt' => $message, 'response' => '',
+            'files' => $files ? json_encode($files, JSON_UNESCAPED_UNICODE) : null,
             'status' => 'queued', 'statustext' => get_string('connecting', $c),
             'timecreated' => $now, 'timemodified' => $now,
         ]);

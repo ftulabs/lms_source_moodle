@@ -33,7 +33,7 @@ $string['you'] = 'Bạn';
 $string['assistant'] = 'Trợ lý';
 $string['thinking'] = 'Đang xử lý…';
 $string['connecting'] = 'Đang kết nối tới Open WebUI…';
-$string['welcome'] = 'Xin chào! Đây là cùng một Trợ lý Moodle mà giảng viên dùng trong Open WebUI: xem khoá mẫu, xem trước và tạo lớp mới từ khoá mẫu. Thử hỏi: “Khoá mẫu nào có sẵn?”';
+$string['welcome'] = 'Xin chào! Đây là cùng một Trợ lý Moodle mà giảng viên dùng trong Open WebUI: xem khoá mẫu, xem trước và tạo lớp mới từ khoá mẫu. Có thể đính kèm tệp (PDF, Word, Excel, ảnh…) bằng nút kẹp giấy. Thử hỏi: “Khoá mẫu nào có sẵn?”';
 $string['example1'] = 'Khoá mẫu nào có sẵn?';
 $string['confirmheading'] = 'Cần bạn xác nhận';
 $string['confirmyes'] = 'Xác nhận';
@@ -44,6 +44,14 @@ $string['downloadfile'] = 'Tải tệp';
 $string['linkedas'] = 'Đang dùng tài khoản OWUI: {$a}';
 $string['busy'] = 'Trợ lý đang trả lời câu trước. Vui lòng đợi xong rồi gửi tiếp.';
 $string['emptymessage'] = 'Tin nhắn trống.';
+$string['attach'] = 'Đính kèm tệp';
+$string['attachedonly'] = 'Xem tệp đính kèm.';
+$string['uploading'] = 'Đang tải lên…';
+$string['removefile'] = 'Bỏ tệp';
+$string['err_upload'] = 'Không tải tệp lên được: {$a}';
+$string['err_filetoobig'] = 'Tệp quá lớn (tối đa {$a}).';
+$string['err_toomanyfiles'] = 'Tối đa {$a} tệp mỗi tin nhắn.';
+$string['err_uploading'] = 'Đợi tải tệp xong rồi gửi.';
 $string['messagetoolong'] = 'Tin nhắn quá dài (tối đa {$a} ký tự).';
 
 // Errors.
@@ -65,7 +73,7 @@ $string['err_notadmin'] = 'Chỉ quản trị viên hệ thống mới dùng đ�
 
 // Settings.
 $string['settings_heading'] = 'Kết nối Open WebUI';
-$string['settings_heading_desc'] = 'Sidebar chỉ hiện cho quản trị viên hệ thống. Mọi câu hỏi được chuyển phía máy chủ tới Open WebUI (model <code>moodle-course-assistant</code>, công cụ <code>moodle_course_creator</code>). Khoá OWUI không bao giờ được gửi xuống trình duyệt.';
+$string['settings_heading_desc'] = 'Sidebar chỉ hiện cho quản trị viên hệ thống. Mọi câu hỏi được chuyển phía máy chủ tới Open WebUI (model <code>moodle-course-assistant</code> với các công cụ của model đó). Khoá OWUI không bao giờ được gửi xuống trình duyệt.';
 $string['enabled'] = 'Bật sidebar';
 $string['enabled_desc'] = 'Hiện nút Trợ lý Moodle trên thanh điều hướng cho quản trị viên.';
 $string['owuiurl'] = 'Địa chỉ Open WebUI';
@@ -73,7 +81,7 @@ $string['owuiurl_desc'] = 'URL gốc mà máy chủ Moodle dùng để gọi OWU
 $string['model'] = 'Model OWUI';
 $string['model_desc'] = 'ID model preset trong Open WebUI.';
 $string['toolids'] = 'Tool OWUI';
-$string['toolids_desc'] = 'Danh sách tool_ids, cách nhau bởi dấu phẩy.';
+$string['toolids_desc'] = 'Tool thêm vào (cách nhau bởi dấu phẩy), ngoài các tool đã gắn với model trong OWUI. Để trống = đúng tool của model.';
 $string['turntimeout'] = 'Thời gian tối đa mỗi lượt (giây)';
 $string['turntimeout_desc'] = 'Gồm cả thời gian gọi công cụ (thường tới ~60 giây), không tính thời gian chờ xác nhận.';
 $string['confirmtimeout'] = 'Thời gian chờ xác nhận (giây)';

@@ -102,20 +102,37 @@ class turn_runner {
     private function start_completion(string $sid): void {
         global $DB;
         $model = trim((string)get_config('local_ftdsassistant', 'model')) ?: 'moodle-course-assistant';
-        $toolids = array_values(array_filter(array_map('trim',
-            explode(',', (string)(get_config('local_ftdsassistant', 'toolids') ?: 'moodle_course_creator')))));
+        $toolids = $this->tool_ids($model);
         $usermsgid = \core\uuid::generate();
         $asstmsgid = \core\uuid::generate();
 
+        // Documents attached anywhere in the conversation stay available for retrieval, as in OWUI.
+        $docs = [];
         $messages = [];
         foreach (conversation::turns((int)$this->conv->id) as $t) {
             if ((int)$t->id === (int)$this->turn->id || $t->status !== 'done') {
                 continue;
             }
+            foreach (attachments::of_turn($t) as $f) {
+                if ($f['type'] === 'file') {
+                    $docs[$f['id']] = attachments::owui_item($f);
+                }
+            }
             $messages[] = ['role' => 'user', 'content' => (string)$t->prompt];
             $messages[] = ['role' => 'assistant', 'content' => (string)$t->response];
         }
-        $messages[] = ['role' => 'user', 'content' => (string)$this->turn->prompt];
+        // OWUI rebuilds the prompt from the saved chat: the files on user_message are what the model gets
+        // (images become image_url parts, documents are attached for retrieval).
+        $current = [];
+        foreach (attachments::of_turn($this->turn) as $f) {
+            if ($f['type'] === 'image') {
+                $current[] = attachments::owui_image_item($f);
+            } else {
+                $docs[$f['id']] = $current[] = attachments::owui_item($f);
+            }
+        }
+        $prompt = (string)$this->turn->prompt;
+        $messages[] = ['role' => 'user', 'content' => $prompt];
 
         $parent = $this->conv->owuichatid ? ($this->conv->parentmsgid ?: null) : null;
         $body = [
@@ -131,13 +148,17 @@ class turn_runner {
                 'parentId' => $parent,
                 'childrenIds' => [],
                 'role' => 'user',
-                'content' => (string)$this->turn->prompt,
+                'content' => $prompt,
+                'files' => $current,
                 'timestamp' => time(),
                 'models' => [$model],
             ],
             'params' => new \stdClass(),
             'features' => new \stdClass(),
         ];
+        if ($docs) {
+            $body['files'] = array_values($docs);
+        }
         if ($this->conv->owuichatid) {
             $body['chat_id'] = $this->conv->owuichatid;
         } else {
@@ -166,6 +187,26 @@ class turn_runner {
             $DB->update_record(conversation::T_CONV, $this->conv);
         }
         logger::log("turn={$this->turn->id} completion started chat=$chatid");
+    }
+
+    /**
+     * Tools for the turn: the OWUI model's own tool list (so the sidebar has exactly the tools of the same
+     * assistant in OWUI) plus any extra ids from the plugin settings. OWUI still drops tools the user may not use.
+     *
+     * @param string $model
+     * @return string[]
+     */
+    private function tool_ids(string $model): array {
+        $ids = [];
+        $r = owui_http::request('GET', '/api/v1/models/model?id=' . rawurlencode($model), $this->token, null, 15);
+        if ($r['code'] === 200 && is_array($r['json']['meta']['toolIds'] ?? null)) {
+            $ids = $r['json']['meta']['toolIds'];
+        } else {
+            logger::log("turn={$this->turn->id} could not read tools of model $model: " . ($r['error'] ?: $r['code']));
+        }
+        $extra = explode(',', (string)get_config('local_ftdsassistant', 'toolids'));
+        return array_values(array_unique(array_filter(array_map('trim', array_merge($ids, $extra)),
+            fn($id) => is_string($id) && $id !== '')));
     }
 
     /**

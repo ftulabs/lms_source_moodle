@@ -38,6 +38,9 @@ class course_content {
         $modinfo = get_fast_modinfo($course);
         $slots = $DB->get_records_sql_menu("SELECT q.id, COUNT(s.id) FROM {quiz} q LEFT JOIN {quiz_slots} s ON s.quizid = q.id
                                              WHERE q.course = ? GROUP BY q.id", [$courseid]);
+        $quizzes = $DB->get_records('quiz', ['course' => $courseid], '', 'id, timeopen, timeclose, timelimit, attempts, grademethod');
+        $gm = [1 => 'highest', 2 => 'average', 3 => 'first', 4 => 'last'];
+        $fmt = fn(int $t): string => $t ? userdate($t, '%d/%m/%Y %H:%M', 'Asia/Ho_Chi_Minh') : 'none';
         $out = [];
         foreach ($modinfo->get_section_info_all() as $s) {
             $items = [];
@@ -49,6 +52,13 @@ class course_content {
                 $detail = '';
                 if ($cm->modname === 'quiz') {
                     $detail = (int)($slots[$cm->instance] ?? 0) . ' questions';
+                    if ($q = $quizzes[$cm->instance] ?? null) {
+                        $detail .= sprintf(', quiz id %d, open %s, close %s%s, attempts %s, limit %s, grade %s', $q->id,
+                            $fmt((int)$q->timeopen), $fmt((int)$q->timeclose),
+                            ($q->timeclose && $q->timeclose < time()) ? ' (CLOSED)' : '',
+                            $q->attempts ? (string)$q->attempts : 'unlimited',
+                            $q->timelimit ? ($q->timelimit / 60) . ' min' : 'none', $gm[(int)$q->grademethod] ?? '?');
+                    }
                 } else if (in_array($cm->modname, ['resource', 'folder'], true)) {
                     $detail = self::file_count($cm->context->id, 'mod_' . $cm->modname) . ' file(s)';
                 }

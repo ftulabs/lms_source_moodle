@@ -34,6 +34,7 @@
         <FIELD NAME="confirmdata" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON {title, message} of a pending tool confirmation"/>
         <FIELD NAME="confirmanswer" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="1 accepted, 0 declined, null pending"/>
         <FIELD NAME="errormsg" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="files" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON list of OWUI files attached to the prompt: {id, name, type, size}"/>
         <FIELD NAME="usermsgid" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
         <FIELD NAME="asstmsgid" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>

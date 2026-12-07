@@ -49,7 +49,8 @@ class archive_final_exam extends \core\task\adhoc_task {
                 $label = count($p['papers']) > 1 ? ' - Đề ' . ($i + 1) : '';
                 $header = $p['header'] + ['de' => count($p['papers']) > 1 ? (string)($i + 1) : ''];
                 $file = renderer::render('exam', exam_content::paper($quizids, $header),
-                    "Đề thi + Đáp án - {$course->shortname}{$label}.docx");
+                    (($p['header']['examtitle'] ?? '') !== '' ? 'Đề kiểm tra giữa kỳ + Đáp án' : 'Đề thi + Đáp án')
+                    . " - {$course->shortname}{$label}.docx");
                 rename($file, $dir . '/' . basename($file));
                 $log('Rendered ' . basename($file));
             }
@@ -65,7 +66,7 @@ class archive_final_exam extends \core\task\adhoc_task {
             $log("Uploaded to Drive: {$path}" . ($url ? " ({$url})" : ''));
             clone_jobs::update($jobid, ['status' => clone_jobs::DONE, 'timefinished' => time()]);
             $log('Done.');
-            self::notify($requester, "Đã lưu đề thi cuối kỳ lên Drive: {$course->shortname}",
+            self::notify($requester, "Đã lưu đề thi lên Drive: {$course->shortname}",
                 "Đề thi + đáp án và bài làm của " . count($answers) . " sinh viên đã được lưu vào:\n{$path}\n{$url}");
         } catch (\Throwable $e) {
             $log('FAILED: ' . $e->getMessage());

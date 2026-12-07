@@ -36,6 +36,8 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
     var pollTimer = null;
     var pollFailures = 0;
     var turns = {};
+    var CFG = {};
+    var pending = [];
 
     /**
      * Call one external function.
@@ -111,6 +113,92 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         return null;
     };
 
+    /**
+     * A file name chip (text only).
+     *
+     * @param {String} name
+     * @param {String} type file or image
+     * @returns {HTMLElement}
+     */
+    var fileChip = function(name, type) {
+        var chip = el('span', 'lfa-file');
+        var icon = el('i', 'icon fa fa-fw ' + (type === 'image' ? 'fa-image' : 'fa-file-lines'));
+        icon.setAttribute('aria-hidden', 'true');
+        chip.appendChild(icon);
+        chip.appendChild(el('span', 'lfa-file-name', name));
+        return chip;
+    };
+
+    var uploading = function() {
+        return pending.some(function(p) {
+            return !p.id && !p.error;
+        });
+    };
+
+    var renderPending = function() {
+        els.attachments.textContent = '';
+        pending.forEach(function(p) {
+            var chip = fileChip(p.name, p.type);
+            if (!p.id && !p.error) {
+                chip.classList.add('lfa-file-busy');
+                chip.appendChild(el('span', 'lfa-file-note', S.uploading));
+            }
+            if (p.error) {
+                chip.classList.add('lfa-file-error');
+                chip.title = p.error;
+            }
+            var x = el('button', 'btn btn-link lfa-file-remove', '×');
+            x.type = 'button';
+            x.title = S.removefile;
+            x.setAttribute('aria-label', S.removefile + ': ' + p.name);
+            x.addEventListener('click', function() {
+                pending = pending.filter(function(q) {
+                    return q !== p;
+                });
+                renderPending();
+            });
+            chip.appendChild(x);
+            els.attachments.appendChild(chip);
+        });
+        els.attachments.classList.toggle('hidden', !pending.length);
+    };
+
+    /**
+     * Upload files to the admin's OWUI account through upload.php.
+     *
+     * @param {FileList|Array} files
+     */
+    var addFiles = function(files) {
+        Array.prototype.slice.call(files || []).forEach(function(file) {
+            if (pending.length >= (CFG.maxfiles || 5)) {
+                return;
+            }
+            var p = {name: file.name || 'file', type: /^image\//.test(file.type) ? 'image' : 'file', id: '', error: ''};
+            pending.push(p);
+            var form = new FormData();
+            form.append('file', file, p.name);
+            form.append('sesskey', M.cfg.sesskey);
+            fetch(CFG.uploadurl, {method: 'POST', body: form, credentials: 'same-origin'}).then(function(r) {
+                return r.json();
+            }).then(function(res) {
+                if (res && res.id) {
+                    p.id = res.id;
+                    p.type = res.type || p.type;
+                } else {
+                    p.error = (res && (res.error || res.message)) || 'upload failed';
+                    setNotice(p.name + ': ' + p.error);
+                }
+                renderPending();
+                return null;
+            }).catch(function(ex) {
+                p.error = errorText(ex);
+                setNotice(p.name + ': ' + p.error);
+                renderPending();
+            });
+        });
+        renderPending();
+    };
+
     var renderWelcome = function() {
         var box = el('div', 'lfa-welcome');
         box.setAttribute('data-region', 'lfa-welcome');
@@ -141,6 +229,13 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         var user = el('div', 'lfa-msg lfa-msg-user');
         user.appendChild(el('div', 'lfa-who', S.you));
         user.appendChild(el('div', 'lfa-bubble', t.prompt));
+        if (t.files && t.files.length) {
+            var list = el('div', 'lfa-msg-files');
+            t.files.forEach(function(f) {
+                list.appendChild(fileChip(f.name, f.type));
+            });
+            user.appendChild(list);
+        }
         els.messages.appendChild(user);
 
         var asst = el('div', 'lfa-msg lfa-msg-assistant');
@@ -322,7 +417,14 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
 
     var send = function() {
         var text = els.input.value.trim();
-        if (!text) {
+        var ready = pending.filter(function(p) {
+            return p.id;
+        });
+        if (!text && !ready.length) {
+            return;
+        }
+        if (uploading()) {
+            setNotice(S.err_uploading);
             return;
         }
         if (activeTurn) {
@@ -330,7 +432,10 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
             return;
         }
         els.send.disabled = true;
-        call('send_message', {message: text}).then(function(res) {
+        var fileids = ready.map(function(p) {
+            return p.id;
+        }).join(',');
+        call('send_message', {message: text, fileids: fileids}).then(function(res) {
             if (!res.turnid) {
                 els.send.disabled = false;
                 setNotice(res.error);
@@ -340,7 +445,12 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
             removeWelcome();
             els.input.value = '';
             autosize();
-            renderTurn({id: res.turnid, prompt: text, html: '', status: res.error ? 'error' : 'queued',
+            var sent = ready.map(function(p) {
+                return {name: p.name, type: p.type};
+            });
+            pending = [];
+            renderPending();
+            renderTurn({id: res.turnid, prompt: text || S.attachedonly || '', files: sent, html: '', status: res.error ? 'error' : 'queued',
                 statustext: S.connecting, error: res.error, hasconfirm: false});
             scrollBottom();
             if (!res.error) {
@@ -418,13 +528,41 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
             }
             root.dataset.lfaInit = '1';
             S = config.strings || {};
+            CFG = config;
             els = {
                 messages: root.querySelector('[data-region="lfa-messages"]'),
                 notice: root.querySelector('[data-region="lfa-notice"]'),
                 form: root.querySelector('[data-region="lfa-form"]'),
                 input: root.querySelector('[data-region="lfa-input"]'),
-                send: root.querySelector('[data-action="lfa-send"]')
+                send: root.querySelector('[data-action="lfa-send"]'),
+                file: root.querySelector('[data-region="lfa-file"]'),
+                attachments: root.querySelector('[data-region="lfa-attachments"]')
             };
+            root.querySelector('[data-action="lfa-attach"]').addEventListener('click', function() {
+                els.file.click();
+            });
+            els.file.addEventListener('change', function() {
+                addFiles(els.file.files);
+                els.file.value = '';
+            });
+            els.input.addEventListener('paste', function(e) {
+                var files = e.clipboardData && e.clipboardData.files;
+                if (files && files.length) {
+                    e.preventDefault();
+                    addFiles(files);
+                }
+            });
+            root.addEventListener('dragover', function(e) {
+                if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') !== -1) {
+                    e.preventDefault();
+                }
+            });
+            root.addEventListener('drop', function(e) {
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                    e.preventDefault();
+                    addFiles(e.dataTransfer.files);
+                }
+            });
 
             document.addEventListener('click', function(e) {
                 var toggle = e.target.closest('[data-action="local-ftdsassistant-toggle"]');

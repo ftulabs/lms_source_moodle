@@ -14,6 +14,7 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_moopsext\local\ws;
 
 /**
  * Import a Moodle Question XML blob into a course's question bank,
@@ -36,6 +37,8 @@ class import_quiz_xml extends external_api {
             'timeclose'    => new external_value(PARAM_TEXT, 'Quiz close date YYYY-MM-DD HH:MM (empty = not set)', VALUE_DEFAULT, ''),
             'timelimit'    => new external_value(PARAM_INT,  'Time limit in seconds (0 = none)', VALUE_DEFAULT, 0),
             'sectionnum'   => new external_value(PARAM_INT,  'Course section number to place the quiz in', VALUE_DEFAULT, 0),
+            'requesteremail' => new external_value(PARAM_RAW_TRIMMED,
+                'Verified email of the teacher (OWUI bot): must teach the course; import runs as that teacher', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -53,7 +56,28 @@ class import_quiz_xml extends external_api {
     public static function execute(
         $courseid, $xmlcontent, $categoryname = 'Imported', $createquiz = 1,
         $quizname = '', $quizintro = '', $timeopen = '', $timeclose = '',
-        $timelimit = 0, $sectionnum = 0
+        $timelimit = 0, $sectionnum = 0, $requesteremail = ''
+    ): array {
+        global $USER;
+        $email = trim((string)$requesteremail);
+        if ($email === '') {
+            return self::do_import($courseid, $xmlcontent, $categoryname, $createquiz, $quizname, $quizintro,
+                $timeopen, $timeclose, $timelimit, $sectionnum);
+        }
+        [$teacher] = ws::teacher_course($email, (int)$courseid);
+        $bot = $USER;
+        try {
+            \core\session\manager::set_user($teacher);
+            return self::do_import($courseid, $xmlcontent, $categoryname, $createquiz, $quizname, $quizintro,
+                $timeopen, $timeclose, $timelimit, $sectionnum);
+        } finally {
+            \core\session\manager::set_user($bot);
+        }
+    }
+
+    private static function do_import(
+        $courseid, $xmlcontent, $categoryname, $createquiz, $quizname, $quizintro, $timeopen, $timeclose,
+        $timelimit, $sectionnum
     ): array {
         global $CFG, $DB, $USER;
 

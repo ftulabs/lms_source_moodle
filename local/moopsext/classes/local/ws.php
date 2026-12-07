@@ -45,6 +45,24 @@ class ws {
         return $d->getTimestamp();
     }
 
+    const MIDTERM_TITLE = 'ĐỀ KIỂM TRA GIỮA KỲ';
+
+    /** 'final' or 'midterm': every quiz must sit in that exam section of $courseid. */
+    public static function exam_kind(int $courseid, array $quizids): string {
+        foreach (['final', 'midterm'] as $kind) {
+            try {
+                $section = exam_builder::exam_section($courseid, $kind);
+            } catch (\moodle_exception $e) {
+                continue;
+            }
+            $allowed = array_map(fn($q) => (int)$q->id, exam_builder::section_quizzes($courseid, $section));
+            if (!array_diff(array_map('intval', $quizids), $allowed)) {
+                return $kind;
+            }
+        }
+        throw requester::error('All quizzes of a paper must be in the Final or all in the Midterm section of this course.');
+    }
+
     /** Quizzes must exist, belong to $courseid and sit in a Final section. */
     public static function final_quizzes(int $courseid, array $quizids): array {
         global $DB;

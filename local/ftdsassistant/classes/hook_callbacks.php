@@ -62,11 +62,13 @@ class hook_callbacks {
         $hook->add_html($html);
 
         $keys = ['you', 'assistant', 'thinking', 'connecting', 'welcome', 'example1', 'confirmheading', 'confirmyes',
-            'confirmno', 'confirmsent_yes', 'confirmsent_no', 'newconversationdone', 'busy', 'emptymessage'];
+            'confirmno', 'confirmsent_yes', 'confirmsent_no', 'newconversationdone', 'busy', 'emptymessage', 'uploading', 'removefile', 'err_uploading', 'attachedonly'];
         $strings = [];
         foreach ($keys as $k) {
             $strings[$k] = get_string($k, $c);
         }
-        $PAGE->requires->js_call_amd('local_ftdsassistant/drawer', 'init', [['strings' => $strings]]);
+        $PAGE->requires->js_call_amd('local_ftdsassistant/drawer', 'init', [['strings' => $strings,
+            'uploadurl' => (new \moodle_url('/local/ftdsassistant/upload.php'))->out(false),
+            'maxfiles' => \local_ftdsassistant\local\attachments::MAXFILES]]);
     }
 }

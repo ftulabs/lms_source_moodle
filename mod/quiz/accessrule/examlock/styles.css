@@ -1,0 +1,201 @@
+/* Student side. */
+.examlock-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #b91c1c;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+body.examlock-banner-on {
+    padding-top: 3rem;
+}
+
+.examlock-error {
+    color: #fde68a;
+}
+
+.examlock-badge {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 100001;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: #334155;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s;
+}
+
+.examlock-badge.examlock-ok {
+    background: #166534;
+}
+
+.examlock-badge.examlock-warn {
+    background: #c2410c;
+}
+
+.examlock-badge.examlock-bad {
+    background: #b91c1c;
+}
+
+.examlock-badge.examlock-offline {
+    outline: 3px dashed #facc15;
+}
+
+.examlock-savedbtn {
+    margin-left: 0.5rem;
+}
+
+.examlock-toasts {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100002;
+    width: min(36rem, calc(100% - 24px));
+}
+
+.examlock-toast {
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: #fff;
+    background: #1e3a8a;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.examlock-toast-warn {
+    background: #b45309;
+}
+
+.examlock-toast-message {
+    background: #1d4ed8;
+    font-size: 1.05rem;
+}
+
+.examlock-toast button {
+    margin-top: 0.5rem;
+}
+
+.examlock-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100003;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.examlock-modal-box {
+    width: min(50rem, calc(100% - 24px));
+    max-height: 90vh;
+    overflow: auto;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.examlock-savedtext {
+    font-family: monospace;
+}
+
+/* Supervisor side. */
+.examlock-counts {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: pre-wrap;
+}
+
+.examlock-room tr.examlock-row-away {
+    background: #fee2e2;
+}
+
+.examlock-room tr.examlock-row-nosignal {
+    background: #f1f5f9;
+}
+
+.examlock-room tr.examlock-row-submitted {
+    color: #64748b;
+}
+
+.examlock-ckpt {
+    max-height: 24rem;
+    overflow: auto;
+    padding: 0.5rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+/* In-browser "Run examples". */
+.examlock-runbtn {
+    margin-right: 0.25rem;
+}
+
+.examlock-runbox {
+    margin-top: 0.75rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.examlock-summary {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.examlock-results td {
+    vertical-align: top;
+}
+
+.examlock-results tr.examlock-pass td:first-child {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.examlock-results tr.examlock-fail td:first-child {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.examlock-results pre.examlock-pre {
+    margin: 0;
+    max-height: 18rem;
+    max-width: 38rem;
+    overflow: auto;
+    white-space: pre;
+    font-size: 0.8rem;
+}
+
+.examlock-results pre.examlock-pre.examlock-wrap {
+    min-width: 8rem;
+    max-width: 22rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.examlock-results tr.examlock-pass {
+    background: #d1fae5;
+}
+
+.examlock-results tr.examlock-fail {
+    background: #fee2e2;
+}
+
+.examlock-results td.examlock-mark {
+    font-weight: 700;
+}

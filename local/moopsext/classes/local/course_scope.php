@@ -343,6 +343,38 @@ class course_scope {
     }
 
     /**
+     * Refuse calls that cannot succeed BEFORE the teacher is asked to confirm them: Moodle's own parameter
+     * validation, plus known traps. Without this a bad write is confirmed, fails, and the assistant retries
+     * the same call (one confirmation dialog per retry).
+     */
+    public static function precheck(string $function, array $args): void {
+        $info = external_api::external_function_info($function);
+        try {
+            external_api::validate_parameters($info->parameters_desc, $args);
+        } catch (\invalid_parameter_exception $e) {
+            throw requester::error("{$function}: invalid arguments ({$e->debuginfo}). Nothing was changed; fix the "
+                . 'arguments (see search_moodle_functions for the signature) instead of retrying the same call.');
+        }
+        if ($function === 'mod_quiz_save_overrides') {
+            foreach (($args['data']['overrides'] ?? []) as $i => $o) {
+                $u = (int)($o['userid'] ?? 0);
+                $g = (int)($o['groupid'] ?? 0);
+                if (($u > 0) === ($g > 0) && empty($o['id'])) {
+                    throw requester::error("mod_quiz_save_overrides: override #{$i} must name exactly one student (userid) "
+                        . 'or one group (groupid). To change the open/close time or time limit of the WHOLE quiz use '
+                        . 'set_quiz_timing instead. Nothing was changed.');
+                }
+                foreach (['timeclose', 'timelimit'] as $k) {
+                    if (array_key_exists($k, $o) && $o[$k] !== null && (int)$o[$k] === 0) {
+                        throw requester::error("mod_quiz_save_overrides: {$k}=0 would REMOVE the {$k} for this student/"
+                            . "group. Leave {$k} out to keep the quiz's own value. Nothing was changed.");
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * Run $function as the teacher. Writes need $confirm (the assistant shows the teacher a dialog first).
      * @return array {status: preview|done, type, result (JSON), truncated}
      */
@@ -370,6 +402,7 @@ class course_scope {
                 self::guard($function, $args, $allowed, is_siteadmin($teacher->id));
             }
             $type = $cat[$function][1];
+            self::precheck($function, $args);
             if ($type !== 'read' && !$confirm) {
                 return ['status' => 'preview', 'type' => $type, 'result' => '', 'truncated' => false];
             }

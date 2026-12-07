@@ -37,7 +37,8 @@ class build_exam extends external_api {
             'timeopen' => new external_value(PARAM_RAW_TRIMMED, 'Open at "YYYY-MM-DD HH:MM" or empty', VALUE_DEFAULT, ''),
             'password' => new external_value(PARAM_RAW_TRIMMED, 'Exam password (empty = generate)', VALUE_DEFAULT, ''),
             'quitpassword' => new external_value(PARAM_RAW_TRIMMED, 'SEB quit password (empty = generate)', VALUE_DEFAULT, ''),
-            'seb' => new external_value(PARAM_BOOL, 'Require Safe Exam Browser', VALUE_DEFAULT, true),
+            'seb' => new external_value(PARAM_BOOL, 'Require Safe Exam Browser instead of the browser exam (students must install SEB)', VALUE_DEFAULT, false),
+            'browserexam' => new external_value(PARAM_BOOL, 'Browser exam (default): no install; fullscreen + departures monitored live in the exam room view; coding Check runs the example tests in the student browser, hidden tests graded once on the server at submit', VALUE_DEFAULT, true),
             'targetquizid' => new external_value(PARAM_INT, 'Empty exam quiz to fill for paper 1 (0 = new quiz)', VALUE_DEFAULT, 0),
             'seed' => new external_value(PARAM_INT, 'Draw seed from the preview (0 = new draw)', VALUE_DEFAULT, 0),
             'dryrun' => new external_value(PARAM_BOOL, '1 = preview only, 0 = create', VALUE_DEFAULT, true),
@@ -63,11 +64,11 @@ class build_exam extends external_api {
     }
 
     public static function execute($requesteremail, $courseid, $kind, $name, $parts, $papers = 1, $timelimit = 90,
-            $timeopen = '', $password = '', $quitpassword = '', $seb = true, $targetquizid = 0, $seed = 0,
-            $dryrun = true): array {
+            $timeopen = '', $password = '', $quitpassword = '', $seb = false, $browserexam = true, $targetquizid = 0,
+            $seed = 0, $dryrun = true): array {
         global $DB;
         $p = self::validate_parameters(self::execute_parameters(), compact('requesteremail', 'courseid', 'kind', 'name',
-            'parts', 'papers', 'timelimit', 'timeopen', 'password', 'quitpassword', 'seb', 'targetquizid', 'seed', 'dryrun'));
+            'parts', 'papers', 'timelimit', 'timeopen', 'password', 'quitpassword', 'seb', 'browserexam', 'targetquizid', 'seed', 'dryrun'));
         [, $course] = ws::teacher_course($p['requesteremail'], $p['courseid']);
         if (!in_array($p['kind'], ['midterm', 'final'], true)) {
             throw requester::error("kind must be 'midterm' or 'final'.");
@@ -89,9 +90,10 @@ class build_exam extends external_api {
 
         [$lines, $warnings] = self::describe($drawn);
         $total = array_sum(array_column($drawn[0], 'mark'));
-        $summary = sprintf("%s '%s' in %s: %d paper(s) x %d questions, %s marks (scaled to 10), %d min, SEB %s, 1 attempt.",
+        $mode = $p['seb'] ? 'Safe Exam Browser' : ($p['browserexam'] ? 'browser exam (no install, in-browser Check)' : 'no lockdown');
+        $summary = sprintf("%s '%s' in %s: %d paper(s) x %d questions, %s marks (scaled to 10), %d min, %s, 1 attempt.",
             $p['dryrun'] ? 'Preview' : 'Created', $p['name'], $course->shortname, $p['papers'], count($drawn[0]),
-            format_float($total, 2), $p['timelimit'], $p['seb'] ? 'on' : 'off');
+            format_float($total, 2), $p['timelimit'], $mode);
 
         $created = [];
         if (!$p['dryrun']) {
@@ -99,6 +101,7 @@ class build_exam extends external_api {
                 'courseid' => $course->id, 'kind' => $p['kind'], 'name' => trim($p['name']),
                 'timelimit' => $p['timelimit'], 'timeopen' => ws::datetime($p['timeopen']),
                 'password' => $p['password'], 'quitpassword' => $p['quitpassword'], 'seb' => $p['seb'],
+                'browserexam' => $p['browserexam'],
                 'targetquizid' => $p['targetquizid'],
             ], $drawn);
             foreach ($results as $r) {

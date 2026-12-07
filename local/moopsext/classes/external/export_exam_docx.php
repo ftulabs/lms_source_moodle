@@ -63,11 +63,14 @@ class export_exam_docx extends external_api {
         }
         $courseid = (int)$DB->get_field('quiz', 'course', ['id' => $p['quizids'][0]], MUST_EXIST);
         [, $course] = ws::teacher_course($p['requesteremail'], $courseid);
-        $quizids = ws::final_quizzes($course->id, $p['quizids']);
-        $overrides = array_intersect_key($p, array_flip($names)) + ['tailieu' => (bool)$p['tailieu']];
+        $quizids = array_map('intval', $p['quizids']);
+        $kind = ws::exam_kind($course->id, $quizids);
+        $overrides = array_intersect_key($p, array_flip($names)) + ['tailieu' => (bool)$p['tailieu']]
+            + ($kind === 'midterm' ? ['examtitle' => ws::MIDTERM_TITLE] : []);
         $content = exam_content::paper($quizids, $overrides);
         $label = $p['de'] !== '' ? " - Đề {$p['de']}" : '';
-        $file = renderer::render('exam', $content, "Đề thi + Đáp án - {$course->shortname}{$label}.docx");
+        $prefix = $kind === 'midterm' ? 'Đề kiểm tra giữa kỳ + Đáp án' : 'Đề thi + Đáp án';
+        $file = renderer::render('exam', $content, "{$prefix} - {$course->shortname}{$label}.docx");
         $theory = count(array_filter($content['items'], fn($i) => in_array($i['qtype'], ['multichoice', 'truefalse'])));
         $coding = count($content['items']) - $theory;
         $noref = count(array_filter($content['items'], fn($i) => $i['qtype'] === 'coderunner' && trim($i['reference']) === ''));
