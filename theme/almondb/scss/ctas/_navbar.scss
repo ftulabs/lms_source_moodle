@@ -44,7 +44,7 @@ body .navbar-light {
     }
 
     .nav-link:focus-visible {
-        outline: 2px solid var(--lms-focus);
+        outline: 2px solid var(--lms-primary);
         outline-offset: -2px;
     }
 }
@@ -88,7 +88,7 @@ body .navbar-dark {
     }
 
     &:focus-visible {
-        outline: 2px solid var(--lms-focus);
+        outline: 2px solid var(--lms-primary);
         outline-offset: -2px;
     }
 

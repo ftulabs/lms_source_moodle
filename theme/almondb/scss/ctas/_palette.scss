@@ -38,10 +38,10 @@ hr,
 }
 
 a {
-    color: var(--lms-link);
+    color: var(--lms-primary);
 
     &:hover {
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 }
 
@@ -161,8 +161,8 @@ a {
     &:focus {
         background-color: var(--lms-surface);
         color: var(--lms-text);
-        border-color: var(--lms-focus);
-        box-shadow: 0 0 0 1px var(--lms-focus);
+        border-color: var(--lms-primary);
+        box-shadow: 0 0 0 1px var(--lms-primary);
     }
 
     &::placeholder {
@@ -205,7 +205,7 @@ a {
 }
 
 .btn-link {
-    color: var(--lms-link);
+    color: var(--lms-primary);
 }
 
 .btn {
@@ -246,13 +246,13 @@ a {
 }
 
 .progress-bar {
-    background-color: var(--lms-progress-2);
+    background-color: var(--lms-primary);
 }
 
 .page-link {
     background-color: var(--lms-surface);
     border-color: var(--lms-border);
-    color: var(--lms-link);
+    color: var(--lms-primary);
 }
 
 .page-item.active .page-link {
@@ -298,7 +298,7 @@ body .hybtn {
     &:focus {
         background-color: transparent;
         border-color: var(--lms-primary);
-        color: var(--lms-link);
+        color: var(--lms-primary);
     }
 }
 
@@ -385,7 +385,7 @@ body label {
 }
 
 [data-theme="dark"] .content-item-container.unread {
-    background-color: var(--lms-violet-soft);
+    background-color: var(--lms-surface-2);
 }
 
 .message-app {
@@ -543,7 +543,7 @@ body .scrollUp {
     border-radius: var(--lms-radius-card);
 }
 
-@each $variant, $token in (info: announce, success: success, warning: warning, danger: danger) {
+@each $variant, $token in (info: amber, success: success, warning: warning, danger: danger) {
     .alert-#{$variant} {
         background-color: lms-tint($token, 14%);
         border-color: lms-tint($token, 45%);
@@ -552,7 +552,7 @@ body .scrollUp {
 
         .alert-link,
         a:not(.btn) {
-            color: var(--lms-link);
+            color: var(--lms-primary);
         }
 
         hr {
@@ -575,7 +575,7 @@ body .scrollUp {
 .collapsible-actions .collapseexpand,
 .collapsible-actions a {
     background-color: transparent;
-    color: var(--lms-link);
+    color: var(--lms-primary);
 }
 
 .breadcrumb-item a {
@@ -583,7 +583,7 @@ body .scrollUp {
 
     &:hover,
     &:focus {
-        color: var(--lms-link);
+        color: var(--lms-primary);
         text-decoration: underline;
     }
 }
@@ -603,7 +603,7 @@ body .scrollUp {
 
         &:hover,
         &:focus {
-            color: var(--lms-link);
+            color: var(--lms-primary);
             text-decoration: underline;
         }
     }

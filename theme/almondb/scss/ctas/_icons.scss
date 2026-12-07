@@ -99,7 +99,8 @@ $ctas-ms-icons: (
     keyboard_arrow_up,
 );
 
-.icon.ctas-ms {
+// Thuộc tính chung của icon Material Symbols. Placeholder để @extend được (Sass mới cấm @extend selector ghép như .icon.ctas-ms).
+%ctas-ms-base {
     font-family: $ctas-font-icon !important;
     font-weight: $ctas-icon-weight !important;
     font-style: normal;
@@ -116,6 +117,10 @@ $ctas-ms-icons: (
     min-width: $ctas-icon-size;
     vertical-align: middle;
     overflow: hidden;
+}
+
+.icon.ctas-ms {
+    @extend %ctas-ms-base;
 }
 
 @each $ligature in $ctas-ms-icons {
@@ -173,14 +178,14 @@ $ctas-ms-icons: (
 }
 
 #local-ftdsassistant-toggle i.icon.fa-robot {
-    @extend .icon.ctas-ms;
+    @extend %ctas-ms-base;
 }
 #local-ftdsassistant-toggle i.icon.fa-robot::before { content: "smart_toy"; }
 
 .cellmenubtn i.icon.fa-ellipsis-h,
 .coursemenubtn i.icon.fa-ellipsis-v,
 [data-hider="expand"] i.icon.fa-plus {
-    @extend .icon.ctas-ms;
+    @extend %ctas-ms-base;
 }
 .cellmenubtn i.icon.fa-ellipsis-h::before { content: "more_horiz"; }
 .coursemenubtn i.icon.fa-ellipsis-v::before { content: "more_vert"; }
@@ -189,7 +194,7 @@ $ctas-ms-icons: (
 .btn-group > .btn-icon > i.fa.fa-ellipsis-v.text-dark,
 .block-add i.fa.fa-plus,
 i.fa.fa-angle-up.scrollUp {
-    @extend .icon.ctas-ms;
+    @extend %ctas-ms-base;
 }
 .btn-group > .btn-icon > i.fa.fa-ellipsis-v.text-dark::before { content: "more_vert"; }
 .block-add i.fa.fa-plus::before { content: "add"; }
