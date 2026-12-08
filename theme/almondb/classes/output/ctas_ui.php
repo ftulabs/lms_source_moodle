@@ -81,8 +81,7 @@ class ctas_ui {
     }
 
     /**
-     * UI helpers (event delegation): course index tooltips, one popover at a time, Timeline due chips,
-     * course cover colour by category.
+     * UI helpers (event delegation): course index tooltips, one popover at a time, Timeline due chips.
      *
      * @return string
      */
@@ -92,7 +91,6 @@ class ctas_ui {
             'tomorrow' => get_string('ctasduetomorrow', 'theme_almondb'),
             'days' => get_string('ctasdueindays', 'theme_almondb', '__N__'),
         ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
-        $covers = json_encode(self::cover_map(), JSON_FORCE_OBJECT);
         $js = "(function(){function t(e){var a=e.target&&e.target.closest&&e.target.closest('.courseindex-link');" .
             "if(a&&!a.hasAttribute('title')){a.setAttribute('title',a.textContent.replace(/\\s+/g,' ').trim());}}" .
             "document.addEventListener('mouseover',t);document.addEventListener('focusin',t);" .
@@ -110,28 +108,10 @@ class ctas_ui {
             "var d=new Date(due*1000);d.setHours(0,0,0,0);var n=Math.round((d-t0)/86400000),x='';" .
             "if(n===0){x=L.today;}else if(n===1){x=L.tomorrow;}else if(n<=3){x=L.days.replace('__N__',n);}" .
             "if(x){c.textContent=x;c.classList.add('ctas-chip-soon');c.hidden=false;}});" .
-            "var C=" . $covers . ";document.querySelectorAll('[data-course-id]:not([data-ctas-cover])').forEach(function(e){" .
-            "var v=C[e.getAttribute('data-course-id')];if(v!==undefined){e.setAttribute('data-ctas-cover',v);}});}" .
+            "}" .
             "if(window.MutationObserver){new MutationObserver(chips).observe(document.documentElement,{childList:true,subtree:true});}" .
             "document.addEventListener('DOMContentLoaded',chips);})();";
         return \html_writer::script($js);
-    }
-
-    /**
-     * 01/12: course id => cover colour index (category id % 6); only on Dashboard, My courses, site home.
-     *
-     * @return array
-     */
-    protected static function cover_map(): array {
-        global $PAGE;
-        if (!isloggedin() || isguestuser() || !in_array($PAGE->pagetype, ['my-index', 'my-courses', 'site-index'], true)) {
-            return [];
-        }
-        $map = [];
-        foreach (enrol_get_my_courses('category') as $course) {
-            $map[$course->id] = $course->category % 6;
-        }
-        return $map;
     }
 
     /**
