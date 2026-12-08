@@ -657,3 +657,26 @@ mark.ctas-hit {
         color: var(--lms-text-muted);
     }
 }
+
+// CTAS 08/12: teacher chips (All courses, course boxes) readable in light and dark (Mi, screenshot 152746).
+// almondb dashboard/_course.scss paints .chip #f1f1f1 and the avatar ring white in both modes, so in dark
+// the light-blue link sat on light grey. Colours only; shape and layout stay as almondb made them.
+// Revert: delete this block.
+.coursebox .chip {
+    background-color: var(--lms-surface-2);
+    color: var(--lms-text);
+
+    a {
+        color: var(--lms-text);
+
+        &:hover,
+        &:focus {
+            color: var(--lms-primary);
+        }
+    }
+
+    img {
+        background-color: var(--lms-surface);
+        border-color: var(--lms-border) !important;
+    }
+}
