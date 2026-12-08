@@ -127,7 +127,7 @@
 }
 
 // CTAS 08/12: course lists without colour covers (Mi, screenshots 005003 + 073715).
-// Dashboard / My courses (Card, Summary, List) and All courses (course/index.php): each course is one
+// Dashboard / My courses (Card, Summary, List): each course is one
 // block, name + info, thin border; no coloured placeholder. A real image uploaded by the teacher stays.
 // Summary rows were light in dark mode: Boost blocks.scss paints .course-summaryitem with the light $body-bg
 // via ".block .block-cards .course-summaryitem" (stronger selector), so background/colour need !important.
@@ -176,112 +176,12 @@
     border: 1px solid var(--lms-border);
 }
 
-body#page-course-index,
-body#page-course-index-category {
-    .coursebox {
-        margin-bottom: $ctas-sp-12;
-        padding: $ctas-sp-16;
-        background-color: var(--lms-surface);
-        color: var(--lms-text);
-        border: 1px solid var(--lms-border);
-        border-radius: var(--lms-radius-card);
-
-        &.even {
-            background-color: var(--lms-surface);
-        }
-
-        > .info > .coursename {
-            float: none;
-            margin: 0;
-            padding-bottom: $ctas-sp-4;
-            font-size: $ctas-fs-18;
-            font-weight: 600;
-
-            a {
-                padding-left: 0;
-                background-image: none !important;
-                color: var(--lms-text);
-
-                &:hover,
-                &:focus {
-                    color: var(--lms-primary);
-                }
-            }
-        }
-
-        .content {
-            .summary {
-                float: none;
-                width: auto;
-                margin: 0;
-                padding: 0;
-                color: var(--lms-text-muted);
-            }
-
-            .courseimage {
-                border-radius: $lms-radius-inner;
-            }
-
-            // No real image: the column holds only the teacher list; give it the full width.
-            .row > .col-md-6:first-child:not(:has(.courseimage)) {
-                flex: 0 0 100%;
-                max-width: 100%;
-
-                + [class*="col-"] {
-                    flex: 0 0 100%;
-                    max-width: 100%;
-                }
-            }
-
-            .teachers {
-                margin: 0 0 $ctas-sp-4 !important;
-                padding: 0;
-                width: auto;
-                justify-content: flex-start;
-                gap: $ctas-sp-4 $ctas-sp-12;
-                list-style: none;
-            }
-        }
-
-        // Teacher chips → a plain muted line of names.
-        .chip {
-            margin: 0;
-            padding: 0;
-            height: auto;
-            line-height: inherit;
-            font-size: $ctas-fs-14;
-            font-weight: 400;
-            background-color: transparent;
-
-            img {
-                display: none;
-            }
-
-            a {
-                color: var(--lms-text-muted);
-            }
-        }
-
-        .coursecat {
-            margin-top: $ctas-sp-4;
-            font-size: $ctas-fs-14;
-            color: var(--lms-text-muted);
-
-            a {
-                color: var(--lms-text-muted);
-            }
-        }
-    }
-}
-
 [data-theme="dark"] {
     .list-group-item.course-listitem {
         border-color: var(--lms-border-strong) !important;
     }
 
-    .course-card,
-    body#page-course-index .coursebox,
-    body#page-course-index-category .coursebox {
+    .course-card {
         border-color: var(--lms-border-strong);
     }
 }
