@@ -186,31 +186,6 @@
     }
 }
 
-.que .info {
-    background-color: var(--lms-surface-2);
-    border-color: var(--lms-border);
-    color: var(--lms-text);
-    border-radius: $ctas-radius-sm;
-
-    > div a {
-        color: var(--lms-primary);
-    }
-}
-
-.que .formulation {
-    background-color: lms-tint(primary, 8%);
-    border-color: lms-tint(primary, 24%);
-    color: var(--lms-text);
-    border-radius: $ctas-radius-md;
-
-    .qtext,
-    .answer,
-    .answer label,
-    .answer .flex-fill {
-        color: var(--lms-text);
-    }
-}
-
 // CTAS 07/12: images in quiz questions fit the screen on PC and phone (mentor). Revert: delete this block.
 .que .qtext img,
 .que .answer img {
