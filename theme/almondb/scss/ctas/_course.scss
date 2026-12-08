@@ -185,6 +185,37 @@
     margin: $ctas-sp-8 0;
 }
 
+// CTAS 08/12: quiz answer choices easier to tap (phone): each row at least 44px, the whole
+// text clickable (core answers.js selects on a click on [data-region="answer-label"]).
+// Only choice questions: other types (CodeRunner editor, short answer) also have .answer > div. Revert: delete this block.
+.que.multichoice .answer > div,
+.que.truefalse .answer > div {
+    display: flex;
+    align-items: center;
+    gap: $ctas-sp-8;
+    min-height: $ctas-tap-min;
+    padding: $ctas-sp-8 $ctas-sp-12;
+    border-radius: var(--lms-radius-control);
+
+    &:hover,
+    &:has(input:checked) {
+        background-color: var(--lms-surface-2);
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+    }
+
+    [data-region="answer-label"] {
+        flex: 1;
+        cursor: pointer;
+    }
+}
+
 .courseindex .courseindex-item.pageitem {
     &:hover,
     &:focus,
@@ -599,4 +630,28 @@ mark.ctas-hit {
     margin: 0;
     font-size: $ctas-fs-14;
     color: var(--lms-text-muted);
+}
+
+// CTAS 08/12: status pills readable in light and dark, one neutral style for all of them.
+// - .availabilityinfo ("Not available unless…", "Available from…"): Boost paints it $gray-200 in both modes.
+// - Hidden badge on sections/activities: core "badge bg-secondary text-dark"; $secondary is our dark grey.
+// - Hidden badge on Dashboard/My courses cards: core "badge bg-info text-white" (Bootstrap teal).
+// Revert: delete this block.
+.availabilityinfo,
+.badge.bg-secondary.text-dark,
+.course-summaryitem .badge.bg-info,
+.course-listitem .badge.bg-info,
+.course-card .badge.bg-info {
+    background-color: var(--lms-surface-2) !important;
+    color: var(--lms-text) !important;
+    border: 1px solid var(--lms-border);
+
+    strong,
+    a:not(.btn) {
+        color: var(--lms-text);
+    }
+
+    .icon {
+        color: var(--lms-text-muted);
+    }
 }
