@@ -631,3 +631,27 @@ mark.ctas-hit {
     font-size: $ctas-fs-14;
     color: var(--lms-text-muted);
 }
+
+// CTAS 08/12: status pills readable in light and dark, one neutral style for all of them.
+// - .availabilityinfo ("Not available unless…", "Available from…"): Boost paints it $gray-200 in both modes.
+// - Hidden badge on sections/activities: core "badge bg-secondary text-dark"; $secondary is our dark grey.
+// - Hidden badge on Dashboard/My courses cards: core "badge bg-info text-white" (Bootstrap teal).
+// Revert: delete this block.
+.availabilityinfo,
+.badge.bg-secondary.text-dark,
+.course-summaryitem .badge.bg-info,
+.course-listitem .badge.bg-info,
+.course-card .badge.bg-info {
+    background-color: var(--lms-surface-2) !important;
+    color: var(--lms-text) !important;
+    border: 1px solid var(--lms-border);
+
+    strong,
+    a:not(.btn) {
+        color: var(--lms-text);
+    }
+
+    .icon {
+        color: var(--lms-text-muted);
+    }
+}
