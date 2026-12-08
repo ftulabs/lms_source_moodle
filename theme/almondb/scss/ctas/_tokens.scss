@@ -43,26 +43,6 @@ $lms-dark: (
     "danger":        #F87171,
 );
 
-// Ảnh bìa khóa học không có ảnh: 6 màu TRANG TRÍ riêng (Mi chọn 07/12, không thuộc bảng màu giao diện).
-// Giữ đúng giá trị cũ (primary, violet, progress-1, amber-icon, announce, danger của bảng màu G2).
-$lms-cover-light: (
-    "cover-1": #2F5BE0,
-    "cover-2": #6B21E8,
-    "cover-3": #0E9B76,
-    "cover-4": #B07408,
-    "cover-5": #e5bc42,
-    "cover-6": #C8283B,
-);
-$lms-cover-dark: (
-    "cover-1": #9DB2F0,
-    "cover-2": #A78BFA,
-    "cover-3": #12B48A,
-    "cover-4": #F5B83D,
-    "cover-5": #e5bc42,
-    "cover-6": #F87171,
-);
-$ctas-cover-tokens: (cover-1, cover-2, cover-3, cover-4, cover-5, cover-6);
-
 $lms-radius-card:    14px;
 $lms-radius-inner:   10px;
 $lms-radius-control:  8px;
@@ -76,7 +56,6 @@ $lms-radius-chip:     6px;
 :root,
 [data-theme="light"] {
     @include lms-custom-properties($lms-light);
-    @include lms-custom-properties($lms-cover-light);
     --lms-radius-card: #{$lms-radius-card};
     --lms-radius-inner: #{$lms-radius-inner};
     --lms-radius-control: #{$lms-radius-control};
@@ -85,7 +64,6 @@ $lms-radius-chip:     6px;
 }
 [data-theme="dark"] {
     @include lms-custom-properties($lms-dark);
-    @include lms-custom-properties($lms-cover-dark);
     color-scheme: dark;
 }
 

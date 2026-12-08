@@ -295,10 +295,9 @@ body#page-site-index {
     background-position: center;
 }
 
-@for $i from 0 to length($ctas-cover-tokens) {
-    [data-ctas-cover="#{$i}"] .single-course[style*="url()"] {
-        background-color: lms-tint(nth($ctas-cover-tokens, $i + 1), 35%);
-    }
+// CTAS 08/12: course without an image = neutral block, no colour (Mi). Revert: delete this rule.
+[class^="block07design"] .single-course[style*="url()"] {
+    background-color: var(--lms-surface-2);
 }
 
 .block07design4 {

@@ -126,26 +126,161 @@
     color: var(--lms-text-muted);
 }
 
-[data-course-id] {
-    .card-img-top,
-    .list-image,
-    .summary-image {
-        &[style*="data:image/svg"] {
-            background-image: none !important;
-            background-color: lms-tint(nth($ctas-cover-tokens, 1), 35%);
+// CTAS 08/12: course lists without colour covers (Mi, screenshots 005003 + 073715).
+// Dashboard / My courses (Card, Summary, List) and All courses (course/index.php): each course is one
+// block, name + info, thin border; no coloured placeholder. A real image uploaded by the teacher stays.
+// Summary rows were light in dark mode: Boost blocks.scss paints .course-summaryitem with the light $body-bg.
+// Revert: delete this block (the old cover colours were removed in the next commit).
+.course-card .card-img-top[style*="data:image/svg"] {
+    display: none;
+}
+
+.course-listitem .col-md-2:has(> a > [style*="data:image/svg"]) {
+    display: none;
+
+    + .col-md-9 {
+        flex: 1 1 0;
+        max-width: none;
+    }
+}
+
+.list-group-item.course-listitem {
+    margin-bottom: $ctas-sp-12;
+    padding: $ctas-sp-16 !important;
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    border: 1px solid var(--lms-border) !important;
+    border-radius: var(--lms-radius-card) !important;
+
+    .coursename {
+        color: var(--lms-text);
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            color: var(--lms-primary);
+        }
+    }
+
+    .categoryname,
+    .text-muted,
+    .summary {
+        color: var(--lms-text-muted) !important;
+    }
+}
+
+.course-card {
+    background-color: var(--lms-surface);
+    border: 1px solid var(--lms-border);
+}
+
+body#page-course-index,
+body#page-course-index-category {
+    .coursebox {
+        margin-bottom: $ctas-sp-12;
+        padding: $ctas-sp-16;
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+        border: 1px solid var(--lms-border);
+        border-radius: var(--lms-radius-card);
+
+        &.even {
+            background-color: var(--lms-surface);
+        }
+
+        > .info > .coursename {
+            float: none;
+            margin: 0;
+            padding-bottom: $ctas-sp-4;
+            font-size: $ctas-fs-18;
+            font-weight: 600;
+
+            a {
+                padding-left: 0;
+                background-image: none !important;
+                color: var(--lms-text);
+
+                &:hover,
+                &:focus {
+                    color: var(--lms-primary);
+                }
+            }
+        }
+
+        .content {
+            .summary {
+                float: none;
+                width: auto;
+                margin: 0;
+                padding: 0;
+                color: var(--lms-text-muted);
+            }
+
+            .courseimage {
+                border-radius: $lms-radius-inner;
+            }
+
+            // No real image: the column holds only the teacher list; give it the full width.
+            .row > .col-md-6:first-child:not(:has(.courseimage)) {
+                flex: 0 0 100%;
+                max-width: 100%;
+
+                + [class*="col-"] {
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                }
+            }
+
+            .teachers {
+                margin: 0 0 $ctas-sp-4 !important;
+                padding: 0;
+                width: auto;
+                justify-content: flex-start;
+                gap: $ctas-sp-4 $ctas-sp-12;
+                list-style: none;
+            }
+        }
+
+        // Teacher chips → a plain muted line of names.
+        .chip {
+            margin: 0;
+            padding: 0;
+            height: auto;
+            line-height: inherit;
+            font-size: $ctas-fs-14;
+            font-weight: 400;
+            background-color: transparent;
+
+            img {
+                display: none;
+            }
+
+            a {
+                color: var(--lms-text-muted);
+            }
+        }
+
+        .coursecat {
+            margin-top: $ctas-sp-4;
+            font-size: $ctas-fs-14;
+            color: var(--lms-text-muted);
+
+            a {
+                color: var(--lms-text-muted);
+            }
         }
     }
 }
 
-@for $i from 0 to length($ctas-cover-tokens) {
-    [data-ctas-cover="#{$i}"] {
-        .card-img-top,
-        .list-image,
-        .summary-image {
-            &[style*="data:image/svg"] {
-                background-color: lms-tint(nth($ctas-cover-tokens, $i + 1), 35%);
-            }
-        }
+[data-theme="dark"] {
+    .list-group-item.course-listitem {
+        border-color: var(--lms-border-strong) !important;
+    }
+
+    .course-card,
+    body#page-course-index .coursebox,
+    body#page-course-index-category .coursebox {
+        border-color: var(--lms-border-strong);
     }
 }
 
@@ -262,16 +397,6 @@
 
 #page-my-courses #topofscroll {
     margin-top: 0;
-}
-
-.card-img-top[style*="data:image/svg"] {
-    height: $ctas-cover-h;
-}
-
-@media (max-width: 575.98px) {
-    .card-img-top[style*="data:image/svg"] {
-        height: $ctas-cover-h-sm;
-    }
 }
 
 .ctas-event {

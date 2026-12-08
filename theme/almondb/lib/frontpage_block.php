@@ -309,7 +309,6 @@ function theme_almondb_frontpageblock07() {
                 ['context' => context_course::instance($id), 'escape' => false]); // CTAS: tránh escape 2 lần (&amp;)
             $templatecontext['block07'][$j]['courselink'] = "course/view.php?id=".$id;
             $templatecontext['block07'][$j]['categorylink'] = "course/index.php?categoryid=".$course->categoryId;
-            $templatecontext['block07'][$j]['ctascover'] = $course->categoryId % 6; // CTAS (01/12): màu bìa theo danh mục
             $templatecontext['block07'][$j]['imgurl'] = almondb_get_course_image($id);
             $enrol = $DB->get_records_sql($sql, ['courseid' => $id]);
             if (empty($enrol)) {
