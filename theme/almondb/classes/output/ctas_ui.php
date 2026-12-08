@@ -43,14 +43,24 @@ class ctas_ui {
     /** @var string[] Layouts without a full navbar: no toggle there. */
     const NO_TOGGLE_LAYOUTS = ['embedded', 'popup', 'print', 'secure', 'maintenance', 'redirect', 'frametop'];
 
+    /** @var string[] Page types that always render in light mode: quiz attempt, summary, review and question preview. */
+    const LIGHT_ONLY_PAGETYPES = ['mod-quiz-attempt', 'mod-quiz-summary', 'mod-quiz-review',
+        'question-bank-previewquestion-preview'];
+
     /**
-     * Mode chosen by the current user: 'light', 'dark' or '' (follow the device).
+     * Mode chosen by the current user: 'light', 'dark' or '' when nothing is stored (light).
+     *
+     * Exam pages always return 'light', whatever the user chose.
      *
      * @return string
      */
     public static function mode(): string {
+        global $PAGE;
         if (during_initial_install()) {
             return '';
+        }
+        if (in_array($PAGE->pagetype, self::LIGHT_ONLY_PAGETYPES, true)) {
+            return 'light';
         }
         if (!isloggedin() || isguestuser()) {
             $mode = $_COOKIE[self::STORAGE_MODE] ?? '';
@@ -75,7 +85,7 @@ class ctas_ui {
             "try{if(!m){m=c($modekey);}" .
             "var a=$announceid;if(a&&c($announcekey)===a){d.classList.add('ctas-announce-dismissed');}" .
             "}catch(e){}" .
-            "if(m!=='light'&&m!=='dark'){m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}" .
+            "if(m!=='light'&&m!=='dark'){m='light';}" .
             "d.setAttribute('data-theme',m);})();";
         return \html_writer::script($js);
     }
@@ -236,7 +246,8 @@ class ctas_ui {
      */
     public static function toggle_html(\renderer_base $output): string {
         global $PAGE;
-        if (in_array($PAGE->pagelayout, self::NO_TOGGLE_LAYOUTS, true)) {
+        if (in_array($PAGE->pagelayout, self::NO_TOGGLE_LAYOUTS, true)
+                || in_array($PAGE->pagetype, self::LIGHT_ONLY_PAGETYPES, true)) {
             return '';
         }
         $context = [
