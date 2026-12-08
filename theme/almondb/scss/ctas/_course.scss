@@ -129,14 +129,16 @@
 // CTAS 08/12: course lists without colour covers (Mi, screenshots 005003 + 073715).
 // Dashboard / My courses (Card, Summary, List) and All courses (course/index.php): each course is one
 // block, name + info, thin border; no coloured placeholder. A real image uploaded by the teacher stays.
-// Summary rows were light in dark mode: Boost blocks.scss paints .course-summaryitem with the light $body-bg.
+// Summary rows were light in dark mode: Boost blocks.scss paints .course-summaryitem with the light $body-bg
+// via ".block .block-cards .course-summaryitem" (stronger selector), so background/colour need !important.
+// The image column carries Bootstrap "d-flex" (display: flex !important), so hiding it needs !important too.
 // Revert: delete this block (the old cover colours were removed in the next commit).
 .course-card .card-img-top[style*="data:image/svg"] {
     display: none;
 }
 
 .course-listitem .col-md-2:has(> a > [style*="data:image/svg"]) {
-    display: none;
+    display: none !important;
 
     + .col-md-9 {
         flex: 1 1 0;
@@ -147,8 +149,8 @@
 .list-group-item.course-listitem {
     margin-bottom: $ctas-sp-12;
     padding: $ctas-sp-16 !important;
-    background-color: var(--lms-surface);
-    color: var(--lms-text);
+    background-color: var(--lms-surface) !important;
+    color: var(--lms-text) !important;
     border: 1px solid var(--lms-border) !important;
     border-radius: var(--lms-radius-card) !important;
 
