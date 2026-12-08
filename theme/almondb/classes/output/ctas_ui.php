@@ -134,7 +134,7 @@ class ctas_ui {
         global $PAGE;
         $image = $PAGE->theme->setting_file_url('sliderimage1', 'sliderimage1');
         $features = [];
-        foreach (['code', 'verified_user', 'menu_book', 'smart_toy'] as $i => $icon) {
+        foreach (['pull_request', 'lock_clock', 'menu_book', 'smart_toy'] as $i => $icon) {
             $n = $i + 1;
             $features[] = [
                 'icon' => $icon,

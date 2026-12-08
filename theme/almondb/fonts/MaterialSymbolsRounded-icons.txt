@@ -61,6 +61,7 @@ line
 link
 list
 lock
+lock_clock
 lock_open
 mail
 menu_book
@@ -77,6 +78,7 @@ pageview
 person
 print
 progress_activity
+pull_request
 quiz
 radio_button_checked
 radio_button_unchecked
