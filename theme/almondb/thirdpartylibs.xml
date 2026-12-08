@@ -7,4 +7,32 @@
     <version>2.4.20</version>
     <licenseversion>2020</licenseversion>
   </library>
+  <library>
+    <location>fonts/Inter-latin.woff2</location>
+    <name>Inter</name>
+    <license>OFL</license>
+    <version>4.1</version>
+    <licenseversion>1.1</licenseversion>
+  </library>
+  <library>
+    <location>fonts/Inter-latin-ext.woff2</location>
+    <name>Inter</name>
+    <license>OFL</license>
+    <version>4.1</version>
+    <licenseversion>1.1</licenseversion>
+  </library>
+  <library>
+    <location>fonts/Inter-vietnamese.woff2</location>
+    <name>Inter</name>
+    <license>OFL</license>
+    <version>4.1</version>
+    <licenseversion>1.1</licenseversion>
+  </library>
+  <library>
+    <location>fonts/MaterialSymbolsRounded.woff2</location>
+    <name>Material Symbols Rounded</name>
+    <license>Apache</license>
+    <version>v390</version>
+    <licenseversion>2.0</licenseversion>
+  </library>
 </libraries>
