@@ -592,6 +592,12 @@ body#page-site-index {
             font-size: $ctas-fs-24;
         }
 
+        // CTAS 08/12: About text a little smaller on phones (Mi). Revert: delete this rule.
+        .ctas-landing-lead {
+            font-size: $font-size-base;
+            line-height: 1.65;
+        }
+
         .ctas-landing-feature-list {
             grid-template-columns: minmax(0, 1fr);
             gap: $ctas-sp-16;
