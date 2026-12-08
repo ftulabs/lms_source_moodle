@@ -132,8 +132,8 @@ $ctas-sp-24: 24px;
 $ctas-sp-32: 32px;
 $ctas-sp-48: 48px;
 
-// Quiz: tallest an image in a question may be (07/12), so the answers stay on screen.
-$ctas-quiz-img-max-h: 55vh;
+// Quiz: tallest an image in a question may be (07/12; 40vh since 08/12 so text + image + answers fit a laptop screen).
+$ctas-quiz-img-max-h: 40vh;
 
 $ctas-radius-sm: 6px;
 $ctas-radius-md: 8px;
