@@ -155,3 +155,75 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
         height: auto;
     }
 }
+
+// --- Ngăn tin nhắn (drawer bên phải) ---
+// Chỉ áp cho drawer chứa message-app; drawer của plugin khác dùng chung lớp .drawer nên không đụng tới.
+[data-region="right-hand-drawer"].drawer:has([data-region="message-drawer"]) {
+    overflow: hidden;
+    border-left: 1px solid var(--lms-border);
+    border-radius: $lms-radius-card 0 0 $lms-radius-card;
+    box-shadow: $ctas-overlay-shadow-left;
+}
+
+.drawer .message-app {
+    // Cùng màu với nền drawer; bản dark đã đặt riêng trong _palette.scss.
+    background-color: var(--lms-nav);
+
+    .closewidget {
+        padding: $ctas-sp-8 $ctas-sp-8 0;
+
+        // .text-dark của Bootstrap dùng !important nên chữ × gần như vô hình ở dark.
+        [data-action="closedrawer"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: $lms-radius-control;
+            color: var(--lms-text-muted) !important;
+
+            &:hover,
+            &:focus {
+                background-color: var(--lms-surface-2);
+                color: var(--lms-text) !important;
+                text-decoration: none;
+            }
+        }
+    }
+
+    .header-container .border-bottom {
+        border-color: var(--lms-border) !important;
+    }
+
+    .simplesearchform .form-control {
+        border-radius: $lms-radius-control;
+    }
+
+    .section.card {
+        background-color: transparent;
+    }
+
+    .section .card-header {
+        padding: 0;
+        border-bottom: 1px solid var(--lms-border);
+    }
+
+    .section .overview-section-toggle {
+        color: var(--lms-text);
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            background-color: var(--lms-surface-2);
+        }
+    }
+
+    .footer-container [data-region="view-overview"] {
+        padding: $ctas-sp-12 $ctas-sp-16;
+        border-top: 1px solid var(--lms-border);
+
+        a {
+            font-weight: 400;
+        }
+    }
+}
