@@ -262,3 +262,52 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
     -webkit-line-clamp: none;
     line-clamp: none;
 }
+
+// --- Drawer điều hướng trên điện thoại ---
+// Chỉ chỉnh nhẹ vì phần điều hướng sẽ được dựng lại. Logo bản gọn cao 100% thanh nên rất to cạnh nút đóng.
+.drawer-primary {
+    .drawerheader {
+        padding-right: $ctas-sp-16;
+        border-bottom: 1px solid var(--lms-border);
+
+        // .h-100 của Bootstrap dùng !important.
+        .logo {
+            height: 32px !important;
+            width: auto;
+            max-width: 100%;
+            padding: 0 !important;
+        }
+    }
+
+    .drawertoggle {
+        margin-right: $ctas-sp-8;
+        border: 0;
+        background-color: transparent;
+        color: var(--lms-text-muted);
+
+        &:hover {
+            background-color: var(--lms-surface-2);
+            color: var(--lms-text);
+        }
+    }
+
+    .list-group-item {
+        padding: $ctas-sp-12 $ctas-sp-24;
+        border-color: var(--lms-border);
+        background-color: transparent;
+        color: var(--lms-text);
+        font-weight: 500;
+
+        &:hover,
+        &:focus {
+            background-color: var(--lms-surface-2);
+        }
+
+        &.active {
+            background-color: var(--lms-surface-2);
+            box-shadow: inset 3px 0 0 var(--lms-primary);
+            color: var(--lms-text);
+            font-weight: 600;
+        }
+    }
+}
