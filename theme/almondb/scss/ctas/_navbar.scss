@@ -165,3 +165,48 @@ body .header-area .navbar {
     }
 }
 
+// Điện thoại: tổng chiều rộng các mục phải nhỏ hơn màn hình, nếu không cả trang cuộn ngang.
+// Nhãn "Edit mode" đã được boost ẩn (sr-only) dưới 768px; ở đây thu nhỏ khoảng đệm,
+// bỏ vạch ngăn và co ô icon để công tắc vẫn nằm trong màn hình và vẫn bấm được.
+@include media-breakpoint-down(xs) {
+    body .navbar.fixed-top,
+    body .header-area .navbar {
+        padding-left: .5rem;
+        padding-right: .5rem;
+    }
+
+    .navbar.fixed-top .navbar-brand .ctas-logo-compact {
+        max-height: 24px;
+    }
+
+    body .navbar.fixed-top #usernavigation {
+        .nav-link,
+        .ctas-mode-toggle {
+            min-width: 0;
+            padding-left: .25rem;
+            padding-right: .25rem;
+        }
+
+        .ctas-mode-toggle {
+            min-width: 34px;
+        }
+
+        > .divider {
+            display: none;
+        }
+
+        .editmode-switch-form {
+            margin-left: .25rem;
+        }
+    }
+
+    // Mũi tên của menu người dùng bị bỏ ở đây để nhường chỗ cho logo; ảnh đại diện vẫn là nút mở menu.
+    body .navbar.fixed-top .usermenu .dropdown .dropdown-toggle {
+        padding-left: .25rem;
+        padding-right: .25rem;
+
+        &::after {
+            display: none;
+        }
+    }
+}
