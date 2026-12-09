@@ -1,0 +1,74 @@
+// In-page layout for pages other than the course page: control rows (buttons, search, selects),
+// My courses, quiz view, assignment, forum, grades overview, profile and administration.
+//
+// Everything that touches generic selectors (.btn, .form-control, .card) goes through $ctas-not-exam so
+// the exam pages keep their current look.
+
+// ============================================================================
+// Control rows: buttons, selects and search boxes that sit side by side
+// ============================================================================
+// Moodle's "tertiary navigation" row holds the action buttons of most pages (forum search and
+// "Add discussion topic", assignment "View all submissions" / "Grade", quiz "Preview quiz", ...). Boost
+// gives each item its own margin (25px under, 20px to the right, plus utility margins on some buttons) and
+// the controls have different natural heights, so they sat at different heights and gaps. One height, one
+// gap, one vertical centre.
+#{$ctas-not-exam} .tertiary-navigation {
+    padding-top: 0;
+    margin-bottom: $ctas-sp-16;
+
+    .row {
+        align-items: center;
+        gap: $ctas-control-gap;
+    }
+
+    .navitem,
+    .navitem:not(:last-child),
+    .navitem-divider:not(:last-child) {
+        align-items: center;
+        margin: 0;
+    }
+
+    // Utility margins (mr-1...) are !important, so beating them needs !important as well.
+    .btn {
+        margin-right: 0 !important;
+    }
+
+    .btn:not(.btn-sm):not(.btn-link):not(.btn-icon),
+    .custom-select,
+    .form-control {
+        height: $ctas-control-h;
+    }
+
+    .btn:not(.btn-sm):not(.btn-link):not(.btn-icon) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    // Search field + its submit button read as one control.
+    .simplesearchform .input-group {
+        flex-wrap: nowrap;
+    }
+
+    .simplesearchform .input-group-append .btn {
+        width: $ctas-control-h;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    // The help ("?") button in front of the search box.
+    > .row > .navitem > .btn-link {
+        display: inline-flex;
+        align-items: center;
+        height: $ctas-control-h;
+        margin-right: $ctas-control-gap !important;
+    }
+}
+
+// The help icon uses Bootstrap's info teal, a colour nothing else in the interface has.
+#{$ctas-not-exam} a[data-toggle="popover"] .icon.text-info {
+    color: var(--lms-text-muted) !important;
+}
+
