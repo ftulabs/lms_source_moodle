@@ -72,3 +72,33 @@
     color: var(--lms-text-muted) !important;
 }
 
+// ============================================================================
+// Quiz view page (the info page, not the attempt)
+// ============================================================================
+// "Preview quiz" is the start button; "Open exam room view" is a paragraph of its own among the rule
+// messages. Same height for both, and every paragraph on one vertical rhythm.
+#page-mod-quiz-view {
+    .quizstartbuttondiv .btn,
+    .quizinfo .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: $ctas-control-h;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    // mod_quiz centres this box; everything else on the page is left aligned.
+    .quizinfo {
+        text-align: left;
+
+        p {
+            margin: 0 0 $ctas-sp-12;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
