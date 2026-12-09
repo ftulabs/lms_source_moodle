@@ -152,7 +152,7 @@ $ctas-ms-icons: (
     vertical-align: middle;
 }
 
-// ---------- Icon hoạt động: icon gốc Moodle 4.4 + almondb như staging (Mi quyết 01/12) ----------
+// ---------- Icon hoạt động: icon gốc Moodle 4.4 + almondb như staging ----------
 @each $type, $value in $activity-icon-colors {
     .activityiconcontainer.#{$type}:not(.isbranded) {
         .activityicon,
