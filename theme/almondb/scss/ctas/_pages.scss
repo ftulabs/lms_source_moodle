@@ -340,6 +340,24 @@
 }
 
 // ============================================================================
+// Table row hover
+// ============================================================================
+// Core gives every .generaltable row a hover with Bootstrap's fixed dark text (#111114), which vanishes
+// on dark cards; the palette only covered the .table-hover variant.
+#{$ctas-not-exam} .generaltable tbody tr:hover {
+    color: var(--lms-text);
+    background-color: var(--lms-surface-2);
+
+    &.dimmed_text a:not(.menu-action) {
+        color: var(--lms-text-muted);
+    }
+
+    td.sticky-column {
+        background-color: var(--lms-surface-2);
+    }
+}
+
+// ============================================================================
 // Dialogs
 // ============================================================================
 // No dividers between the title, the text and the buttons; the spacing alone separates them.
