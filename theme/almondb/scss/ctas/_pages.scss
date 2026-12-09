@@ -102,3 +102,49 @@
     }
 }
 
+// ============================================================================
+// Assignment
+// ============================================================================
+// Attachment rows: the file name and its date used to be floated left (min-width 300px) and right, so on a
+// phone the date dropped onto its own right-aligned line. Now the date follows the name and wraps under it.
+.path-mod-assign {
+    div.fileuploadsubmission,
+    div.fileuploadsubmissiontime {
+        display: inline-block;
+        float: none;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    div.fileuploadsubmission {
+        margin-right: $ctas-sp-16;
+    }
+
+    div.fileuploadsubmissiontime {
+        font-size: $ctas-fs-14;
+        color: var(--lms-text-muted);
+    }
+
+    // The YUI tree puts each row in a table cell that never wraps.
+    .ygtvitem .ygtvhtml,
+    .ygtvitem .ygtvcontent {
+        white-space: normal;
+    }
+
+    // Grading summary, submission status and feedback tables: same container as the other cards.
+    .gradingsummarytable,
+    .submissionstatustable,
+    .feedbacktable {
+        overflow: hidden;
+        border: 1px solid var(--lms-border);
+        border-radius: var(--lms-radius-card);
+        background-color: var(--lms-surface);
+
+        table {
+            width: 100%;
+            margin: 0;
+        }
+    }
+}
+
