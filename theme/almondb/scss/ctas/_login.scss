@@ -1,0 +1,19 @@
+// CTAS: trang đăng nhập — nút đăng nhập bằng nhà cung cấp danh tính (Google...) và nút Log in cùng rộng bằng biểu mẫu.
+
+// Vendor để khối nhà cung cấp là inline-flex và mỗi nút rộng 48%, nên nút Google chỉ bằng nửa biểu mẫu.
+// Nút Log in cũng cho rộng hết cỡ để hai nút cùng một độ rộng.
+.login-container {
+    .login-identityproviders {
+        display: flex;
+        width: 100%;
+
+        a.login-identityprovider-btn {
+            width: 100%;
+            margin: 0 0 $ctas-sp-8;
+        }
+    }
+
+    .login-form-submit .btn {
+        width: 100%;
+    }
+}
