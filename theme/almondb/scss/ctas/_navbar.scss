@@ -165,6 +165,47 @@ body .header-area .navbar {
     }
 }
 
+// Icon bên phải: ô bấm bo tròn cao bằng $ctas-tap-min, canh giữa theo chiều dọc. Vòng focus bám sát ô
+// này thay vì kéo dài hết chiều cao thanh.
+body .navbar.fixed-top #usernavigation {
+    > .popover-region {
+        display: flex;
+        align-items: center;
+    }
+
+    .popover-region-toggle,
+    .ctas-mode-toggle {
+        height: $ctas-tap-min;
+        min-height: 0;
+        border-radius: $lms-radius-control;
+    }
+}
+
+body .navbar.fixed-top .usermenu .dropdown .dropdown-toggle {
+    height: auto;
+    min-height: $ctas-tap-min;
+    border-radius: $lms-radius-control;
+}
+
+// Vòng focus: bo tròn, màu nhấn, chỉ khi dùng bàn phím. Sau khi bấm chuột (mở drawer hay popover)
+// không còn khung xanh nào còn sót lại trên icon vừa bấm.
+body .navbar #usernavigation .nav-link,
+body .navbar #usernavigation .btn,
+body .navbar #usernavigation .ctas-mode-toggle,
+body .navbar .navbar-toggler {
+    &:focus:not(:focus-visible) {
+        outline: 0;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--lms-primary);
+        outline-offset: -2px;
+        border-radius: $lms-radius-control;
+        box-shadow: none;
+    }
+}
+
 // Điện thoại: tổng chiều rộng các mục phải nhỏ hơn màn hình, nếu không cả trang cuộn ngang.
 // Nhãn "Edit mode" đã được boost ẩn (sr-only) dưới 768px; ở đây thu nhỏ khoảng đệm,
 // bỏ vạch ngăn và co ô icon để công tắc vẫn nằm trong màn hình và vẫn bấm được.
