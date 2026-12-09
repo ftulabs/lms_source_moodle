@@ -248,3 +248,17 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
         background-color: var(--lms-text-muted);
     }
 }
+
+// Tên hoạt động xuống dòng đầy đủ. .text-truncate dùng !important (kèm line-clamp ở _course.scss) nên
+// vừa cắt giữa tên bằng dấu ba chấm vừa tràn sang dòng sau; ghi đè bằng !important cùng thuộc tính.
+.courseindex .courseindex-item .courseindex-link.text-truncate {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+}
