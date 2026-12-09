@@ -202,3 +202,53 @@
     }
 }
 
+// ============================================================================
+// Profile
+// ============================================================================
+// Card titles match the Preferences cards (h4.card-title: 1.125rem, 600), and "Edit profile" moves
+// into the card's title row.
+#page-user-profile .node_category {
+    .card-body {
+        position: relative;
+    }
+
+    h3.lead {
+        margin-bottom: $ctas-sp-12;
+        font-size: $ctas-fs-18;
+        font-weight: $ctas-fw-heading;
+        line-height: 1.2;
+    }
+
+    li.editprofile {
+        position: absolute;
+        top: calc(1.25rem - 5px);
+        right: 1.25rem;
+        margin: 0;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 $ctas-sp-12;
+            border: 1px solid var(--lms-border-strong);
+            border-radius: var(--lms-radius-control);
+            color: var(--lms-text);
+            font-size: .8125rem;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--lms-surface-2);
+                color: var(--lms-text);
+                text-decoration: none;
+            }
+        }
+    }
+
+    // Keep a long card title clear of the button.
+    .card-body:has(li.editprofile) h3.lead {
+        padding-right: 7rem;
+    }
+}
+
