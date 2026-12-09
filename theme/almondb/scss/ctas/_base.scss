@@ -1,5 +1,24 @@
 // CTAS: quy tắc chung toàn site (Giai đoạn 2): focus bàn phím, chuyển động.
 
+// Hằng dùng chung cho _layout, _pages, _calendar, _course.
+// Khung nội dung: cùng độ rộng với $course-content-maxwidth của preset (1280px), để trang nào cũng
+// bắt đầu ở một mép trái.
+$ctas-frame-w:    1280px;
+// Mép trái/phải của nội dung trên điện thoại (16px của palette + 4px chừa cho tab mở drawer).
+$ctas-gutter-sm:  20px;
+// Chiều cao chung cho nút, ô nhập và select nằm cạnh nhau.
+$ctas-control-h:  40px;
+// Khoảng cách chung giữa các điều khiển cùng hàng.
+$ctas-control-gap: $ctas-sp-8;
+// Bóng đổ cho thẻ: đen trung tính nên dùng được ở cả light và dark.
+$ctas-shadow-card: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 16px -10px rgba(0, 0, 0, .18);
+
+// Các trang thi (làm bài, tóm tắt, xem lại, xem trước câu hỏi) không được đổi giao diện: mọi quy tắc
+// chung (.btn, #region-main, khung trang...) trong các partial mới phải đi qua selector này.
+// :where() để selector không cộng thêm độ ưu tiên (bốn id), nếu không nó sẽ thắng mọi quy tắc khác.
+$ctas-exam-pages: ":not(#page-mod-quiz-attempt):not(#page-mod-quiz-summary):not(#page-mod-quiz-review):not(#page-question-bank-previewquestion-preview)";
+$ctas-not-exam: ":where(body" + $ctas-exam-pages + ")";
+
 a,
 button,
 .btn,

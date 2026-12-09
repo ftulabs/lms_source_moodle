@@ -1,0 +1,131 @@
+// Page frame: one left edge for the header, the content and the footer on every page type, and no
+// sideways scrolling on phones.
+//
+// Why the edges differed: Boost only caps .main-inner at the content width on "standard" layouts and
+// on pages that carry body.limitedwidth. Other layouts (incourse: forum, participants, grades...) let
+// .main-inner run the full window width, while #page-header always sits in a centred 1280px box
+// (.header-maxwidth). On top of that the footer columns used their own Bootstrap .container (1140px).
+// Here every page uses the same box, and the footer container is sized from it.
+
+// Pages that get the shared frame. Report layouts (grader, quiz results, logs) keep the full width
+// because their tables need it; the front page has its own hero layout.
+$ctas-frame-pages: ":where(body" + $ctas-exam-pages + ":not(.pagelayout-report):not(.pagelayout-frontpage))";
+
+// Boost adds 0.5rem of padding to .main-inner and 15px to the header and to div[role=main]. The footer
+// container uses the sum, so its text lines up with the page title and the content.
+$ctas-frame-inset: 23px;
+
+@include media-breakpoint-up(md) {
+    #{$ctas-frame-pages} {
+        #page.drawers .main-inner {
+            max-width: $ctas-frame-w;
+        }
+
+        // The footer bar stays full-bleed (see _footer.scss). Its padding mirrors the padding Boost puts on
+        // #page, so the container inside spans exactly the same box as .main-inner.
+        #page.drawers #block20 {
+            > footer,
+            .copyright-area.black-bg {
+                padding-left: 3rem;
+                padding-right: 3rem;
+            }
+
+            .container {
+                max-width: $ctas-frame-w;
+                padding-left: $ctas-frame-inset;
+                padding-right: $ctas-frame-inset;
+            }
+        }
+
+        #page.drawers.show-drawer-left #block20 {
+            > footer,
+            .copyright-area.black-bg {
+                padding-left: 1rem;
+            }
+        }
+
+        #page.drawers.show-drawer-right #block20 {
+            > footer,
+            .copyright-area.black-bg {
+                padding-right: 1rem;
+            }
+        }
+    }
+}
+
+// Phones: one gutter on both sides. The drawer handle (fixed to the screen edge) shrinks to a tab that
+// fits inside the gutter, so it no longer covers activity names or buttons.
+@include media-breakpoint-down(sm) {
+    #{$ctas-not-exam} {
+        #page.drawers .main-inner {
+            padding-left: $ctas-gutter-sm;
+            padding-right: $ctas-gutter-sm;
+        }
+
+        // Boost indents the intro card by 15px on each side, which no other block does on a phone.
+        #page.drawers .activity-header {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .drawer-toggles .drawer-toggler .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: $ctas-gutter-sm - 2px;
+            min-width: 0;
+            height: $ctas-tap-min;
+            padding: 0;
+
+            &:hover {
+                padding: 0;
+            }
+
+            .icon {
+                width: 12px;
+                height: 12px;
+                margin: 0;
+                font-size: 12px;
+            }
+        }
+    }
+
+    #{$ctas-frame-pages} #block20 .container {
+        padding-left: $ctas-gutter-sm;
+        padding-right: $ctas-gutter-sm;
+    }
+}
+
+// ---- No sideways scrolling on phones ----
+
+// A long file name without spaces made the grid column as wide as the name. "anywhere" (unlike
+// "break-word") also lowers the min-content width, so the 1fr column can shrink.
+.course-content {
+    .activity-name-area,
+    .activityname,
+    .activity-altcontent,
+    .sectionname,
+    .resourcelinkdetails {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.activity-item .activity-grid > * {
+    min-width: 0;
+}
+
+@include media-breakpoint-down(sm) {
+    // Boost sets overflow: visible here so the inline role editor can open its dropdown. On a phone a
+    // table wider than the screen matters more, so the table scrolls inside its own container.
+    #participantsform .no-overflow {
+        overflow-x: auto;
+    }
+
+    // Alphabet filter ("A B C ...") can be wider than the screen; let it wrap.
+    .initialbar .page-item-list,
+    .initialbar .pagination {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+}
