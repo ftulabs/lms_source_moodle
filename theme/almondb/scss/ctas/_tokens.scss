@@ -140,11 +140,17 @@ $ctas-hero-bg-base:   $ctas-hero-ink;
 $ctas-hero-bg-at:     left top;
 $ctas-hero-bg-spread: 60%;
 // Nền đen trung tính, ba vệt sáng mờ theo màu logo (đỏ, xanh lá ở đáy, xanh dương ở đỉnh). Vệt nhạt để chữ trắng vẫn đạt tương phản cao.
-$ctas-hero-bg:
-    radial-gradient(ellipse 45% 85% at -2% 115%, rgba($ctas-logo-red, .42), transparent 70%),
-    radial-gradient(ellipse 50% 80% at 30% -25%, rgba($ctas-logo-blue, .40), transparent 70%),
-    radial-gradient(ellipse 40% 80% at 36% 125%, rgba($ctas-logo-green, .32), transparent 70%),
-    radial-gradient(ellipse at $ctas-hero-bg-at, $ctas-hero-bg-corner 0%, $ctas-hero-bg-base $ctas-hero-bg-spread);
+// Các vệt sáng nằm trên hai lớp giả (::before, ::after) trôi chậm trong _frontpage.scss; nền hero chỉ còn lớp tối.
+$ctas-hero-bg-plain: radial-gradient(ellipse at $ctas-hero-bg-at, $ctas-hero-bg-corner 0%, $ctas-hero-bg-base $ctas-hero-bg-spread);
+$ctas-hero-glow-warm:
+    radial-gradient(ellipse 32% 60% at 12% 92%, rgba($ctas-logo-red, .42), transparent 70%),
+    radial-gradient(ellipse 28% 56% at 38% 98%, rgba($ctas-logo-green, .32), transparent 70%);
+$ctas-hero-glow-cool: radial-gradient(ellipse 36% 56% at 36% 10%, rgba($ctas-logo-blue, .40), transparent 70%);
+$ctas-hero-bg: $ctas-hero-glow-warm, $ctas-hero-glow-cool, $ctas-hero-bg-plain;
+
+// Landing dưới hero: thẻ nổi (bo 24px, viền trung tính) trên nền có vệt sáng trôi, theo kiểu evolution-x.org.
+$ctas-landing-card-radius: 24px;
+$ctas-landing-blob-size:   720px;
 
 $ctas-fs-14: .875rem;
 $ctas-fs-16: 1rem;

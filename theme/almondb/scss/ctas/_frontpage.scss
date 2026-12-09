@@ -1,4 +1,4 @@
-// CTAS: trang chủ — hero navy, landing (About, tính năng, nút Log in), thẻ khóa học.
+// CTAS: trang chủ — hero tối có vệt sáng trôi, landing (About, tính năng, nút Log in), thẻ khóa học.
 
 #page-site-index {
 
@@ -46,9 +46,37 @@
         align-items: center;
         margin-top: -$ctas-hero-h;
         min-height: $ctas-hero-h;
-        background: $ctas-hero-bg;
+        overflow: hidden;
+        background: $ctas-hero-bg-plain;
+
+        // Vệt sáng màu logo trôi chậm phía sau chữ, như hero của evolution-x.org.
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            right: -25%;
+            bottom: -25%;
+            left: -25%;
+            z-index: 0;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        &::before {
+            background: $ctas-hero-glow-warm;
+            animation: ctas-drift 26s ease-in-out infinite alternate;
+        }
+
+        &::after {
+            background: $ctas-hero-glow-cool;
+            transform-origin: 46% 52%;
+            animation: ctas-orbit 34s linear infinite;
+        }
 
         .hire-us-area {
+            position: relative;
+            z-index: 1;
             width: 100%;
             padding: 0;
             background: transparent !important;
@@ -219,7 +247,7 @@
         }
         #block01 {
             display: block;
-            background: $ctas-hero-bg;
+            background: $ctas-hero-bg-plain;
             margin-top: 0;
             min-height: 0;
 
@@ -435,11 +463,75 @@ body#page-site-index {
     }
 }
 
+// Landing dưới hero: mỗi phần là một thẻ nổi, phía sau có vệt sáng màu logo trôi chậm (kiểu evolution-x.org).
+// Viền và bóng giữ trung tính đen trắng; màu logo chỉ nằm ở vệt sáng nền.
+@mixin ctas-landing-card {
+    background-color: var(--lms-surface);
+    border: 1px solid var(--ctas-landing-line);
+    border-radius: $ctas-landing-card-radius;
+    box-shadow: var(--ctas-landing-shadow);
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: var(--ctas-landing-line-hover);
+        box-shadow: var(--ctas-landing-shadow-hover);
+    }
+}
+
+@mixin ctas-landing-blob($color, $alpha) {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: $ctas-landing-blob-size;
+    height: $ctas-landing-blob-size;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba($color, $alpha) 0%, rgba($color, 0) 60%);
+    opacity: var(--ctas-landing-blob-opacity);
+    mix-blend-mode: var(--ctas-landing-blob-blend);
+}
+
 .ctas-landing {
+    --ctas-landing-line: rgba(17, 17, 19, .14);
+    --ctas-landing-line-hover: rgba(17, 17, 19, .55);
+    --ctas-landing-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 18px 40px -28px rgba(0, 0, 0, .30);
+    --ctas-landing-shadow-hover: 0 1px 2px rgba(0, 0, 0, .05), 0 28px 56px -28px rgba(0, 0, 0, .38);
+    --ctas-landing-blob-opacity: .35;
+    --ctas-landing-blob-blend: normal;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: $ctas-sp-48 * 1.5 0;
     color: var(--lms-text);
+    background-color: var(--lms-bg);
+
+    &::before {
+        @include ctas-landing-blob($ctas-logo-blue, .6);
+        top: -12%;
+        left: calc(18% - #{$ctas-landing-blob-size} / 2);
+        animation: ctas-drift 24s ease-in-out infinite alternate;
+    }
+
+    &::after {
+        @include ctas-landing-blob($ctas-logo-green, .5);
+        top: 38%;
+        right: calc(10% - #{$ctas-landing-blob-size} / 2);
+        transform-origin: 40% 60%;
+        animation: ctas-orbit 30s linear infinite;
+    }
 
     section {
-        padding: $ctas-sp-48 * 1.5 0;
+        position: relative;
+        padding: $ctas-sp-16 0;
+    }
+
+    .ctas-landing-cta::before {
+        @include ctas-landing-blob($ctas-logo-red, .45);
+        top: calc(50% - #{$ctas-landing-blob-size} / 2);
+        left: calc(30% - #{$ctas-landing-blob-size} / 2);
+        animation: ctas-drift 20s ease-in-out infinite alternate-reverse;
     }
 
     .ctas-landing-title {
@@ -449,19 +541,16 @@ body#page-site-index {
         color: var(--lms-text);
     }
 
-    .ctas-landing-about {
-        background-color: var(--lms-bg);
-    }
-
     .ctas-landing-about-grid {
+        @include ctas-landing-card;
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
         gap: $ctas-sp-48;
         align-items: center;
+        padding: $ctas-sp-48;
 
         &.ctas-landing-noimage {
             grid-template-columns: minmax(0, 1fr);
-            max-width: 720px;
         }
     }
 
@@ -469,7 +558,7 @@ body#page-site-index {
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
-        border-radius: var(--lms-radius-card);
+        border-radius: $ctas-landing-card-radius - 8px;
     }
 
     .ctas-landing-lead {
@@ -480,24 +569,22 @@ body#page-site-index {
         max-width: 60ch;
     }
 
-    .ctas-landing-features {
-        background-color: var(--lms-surface-2);
+    .ctas-landing-features .ctas-landing-title {
+        margin-top: $ctas-sp-32;
     }
 
     .ctas-landing-feature-list {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: $ctas-sp-24;
-        margin: $ctas-sp-8 0 0;
+        margin: 0;
         padding: 0;
         list-style: none;
     }
 
     .ctas-landing-feature {
-        padding: $ctas-sp-24;
-        background-color: var(--lms-surface);
-        border: 1px solid var(--lms-border);
-        border-radius: var(--lms-radius-card);
+        @include ctas-landing-card;
+        padding: $ctas-sp-32 $ctas-sp-32 $ctas-sp-32 * 1.25;
     }
 
     .ctas-landing-feature-icon {
@@ -507,40 +594,38 @@ body#page-site-index {
         width: $ctas-tap-min;
         height: $ctas-tap-min;
         margin-bottom: $ctas-sp-16;
-        border-radius: var(--lms-radius-control);
-        background-color: lms-tint(primary, 12%);
-        color: var(--lms-primary);
+        border: 1px solid var(--ctas-landing-line);
+        border-radius: 12px;
+        color: var(--lms-text);
         font-size: $ctas-fs-24;
     }
 
     .ctas-landing-feature-title {
         margin: 0 0 $ctas-sp-8;
-        font-size: $ctas-fs-18;
+        font-size: $ctas-fs-20;
         font-weight: $ctas-fw-heading;
         color: var(--lms-text);
     }
 
     .ctas-landing-feature-text {
         margin: 0;
-        font-size: $ctas-fs-14;
+        font-size: $ctas-fs-16;
         line-height: 1.6;
         color: var(--lms-text-muted);
     }
 
     .ctas-landing-cta {
-        background-color: var(--lms-bg);
+        padding-top: $ctas-sp-32;
     }
 
     .ctas-landing-cta-box {
+        @include ctas-landing-card;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: $ctas-sp-24;
-        padding: $ctas-sp-32;
-        background-color: var(--lms-surface);
-        border: 1px solid var(--lms-border);
-        border-radius: var(--lms-radius-card);
+        padding: $ctas-sp-48;
 
         .ctas-landing-title {
             margin-bottom: $ctas-sp-8;
@@ -563,25 +648,86 @@ body#page-site-index {
 }
 
 [data-theme="dark"] .ctas-landing {
-    .ctas-landing-feature,
-    .ctas-landing-cta-box {
-        border-color: transparent;
+    --ctas-landing-line: rgba(255, 255, 255, .14);
+    --ctas-landing-line-hover: rgba(255, 255, 255, .55);
+    --ctas-landing-shadow: 0 24px 60px -36px rgba(0, 0, 0, .9);
+    --ctas-landing-shadow-hover: 0 32px 72px -32px rgba(0, 0, 0, .95);
+    --ctas-landing-blob-opacity: .8;
+    --ctas-landing-blob-blend: screen;
+}
+
+// Thẻ hiện dần khi cuộn tới. Dùng thuộc tính "translate" (không phải "transform") để không đè hiệu ứng nhấc thẻ khi rê chuột.
+// Trình duyệt chưa hỗ trợ animation-timeline thì thẻ hiện ngay, không có hiệu ứng.
+@supports (animation-timeline: view()) {
+    .ctas-landing {
+        .ctas-landing-about-grid,
+        .ctas-landing-title,
+        .ctas-landing-feature,
+        .ctas-landing-cta-box {
+            animation: ctas-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 60%;
+        }
+    }
+}
+
+@keyframes ctas-drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(-6%, 5%) scale(1.15);
+    }
+}
+
+@keyframes ctas-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ctas-rise {
+    from {
+        opacity: 0;
+        translate: 0 32px;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-site-index #block01::before,
+    #page-site-index #block01::after,
+    .ctas-landing::before,
+    .ctas-landing::after,
+    .ctas-landing .ctas-landing-cta::before,
+    .ctas-landing .ctas-landing-about-grid,
+    .ctas-landing .ctas-landing-title,
+    .ctas-landing .ctas-landing-feature,
+    .ctas-landing .ctas-landing-cta-box {
+        animation: none;
+    }
+
+    .ctas-landing .ctas-landing-about-grid:hover,
+    .ctas-landing .ctas-landing-feature:hover,
+    .ctas-landing .ctas-landing-cta-box:hover {
+        transform: none;
     }
 }
 
 @include media-breakpoint-down(md) {
     .ctas-landing {
-        section {
-            padding: $ctas-sp-48 0;
-        }
+        padding: $ctas-sp-48 0;
 
         .ctas-landing-about-grid {
             grid-template-columns: minmax(0, 1fr);
             gap: $ctas-sp-24;
-        }
-
-        .ctas-landing-feature-list {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: $ctas-sp-32;
         }
     }
 }
@@ -598,18 +744,21 @@ body#page-site-index {
             line-height: 1.65;
         }
 
+        .ctas-landing-about-grid,
+        .ctas-landing-feature,
+        .ctas-landing-cta-box {
+            padding: $ctas-sp-24;
+            border-radius: $ctas-landing-card-radius - 4px;
+        }
+
         .ctas-landing-feature-list {
             grid-template-columns: minmax(0, 1fr);
             gap: $ctas-sp-16;
         }
 
-        .ctas-landing-cta-box {
-            padding: $ctas-sp-24;
-
-            .ctas-landing-btn {
-                width: 100%;
-                justify-content: center;
-            }
+        .ctas-landing-cta-box .ctas-landing-btn {
+            width: 100%;
+            justify-content: center;
         }
     }
 }
