@@ -1,0 +1,113 @@
+// Calendar: header row and month navigation (the month grid is styled further down in this file).
+
+// ---- Header row: view selector, course selector, "New event" ----
+// div.header: the weekday cells of the grid (th.header) share the class.
+.maincalendar div.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $ctas-control-gap;
+    // p-1 is a !important utility; it pushed the row 4px in from the grid below.
+    padding: 0 !important;
+
+    > * {
+        margin: 0;
+    }
+
+    .btn,
+    .custom-select {
+        height: $ctas-control-h;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    [data-action="new-event-button"] {
+        float: none;
+        margin-left: auto;
+    }
+}
+
+// The grid, the navigation and the header all start at the same edge (Boost insets them to 98%).
+.maincalendar {
+    .controls,
+    .calendarmonth {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .controls {
+        margin-top: $ctas-sp-16;
+        margin-bottom: $ctas-sp-12;
+    }
+}
+
+// ---- Month navigation: [< November]  December 2026  [January >] ----
+// The three parts were floats with 25% / 50% / 25% widths, so "< November" wrapped on a phone.
+.maincalendar .calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $ctas-control-gap;
+
+    .previous,
+    .next,
+    .current {
+        float: none;
+        width: auto;
+    }
+
+    .current {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        font-size: $ctas-fs-24;
+        text-align: center;
+    }
+
+    .arrow_link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: $ctas-sp-8;
+        height: $ctas-control-h;
+        padding: 0 $ctas-sp-12;
+        border: 1px solid var(--lms-border);
+        border-radius: var(--lms-radius-control);
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+        font-weight: 600;
+        white-space: nowrap;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            border-color: var(--lms-border-strong);
+            background-color: var(--lms-surface-2);
+        }
+
+        .arrow {
+            color: var(--lms-text-muted);
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .maincalendar .calendar-controls {
+        .current {
+            font-size: $ctas-fs-16;
+        }
+
+        .arrow_link {
+            padding: 0 $ctas-sp-8;
+            gap: $ctas-sp-4;
+            font-size: $ctas-fs-14;
+        }
+    }
+}
