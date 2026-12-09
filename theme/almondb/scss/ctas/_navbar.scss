@@ -115,6 +115,23 @@ body .navbar-dark {
 }
 // --- Bố cục thanh: toàn chiều rộng, logo, thu gọn trên điện thoại ---
 
+// Luật của vendor đặt max-width: 1920px và margin: auto lên .navbar, nên trên màn 4K thanh fixed-top
+// chỉ là một dải 1920px nằm giữa, hai bên trống. Nền thanh phải phủ hết chiều rộng; chỉ nội dung bên
+// trong mới bị giới hạn, bằng padding ngang.
+body .navbar.fixed-top,
+body .header-area .navbar {
+    max-width: none;
+    margin: 0;
+}
+
+@media (min-width: 1921px) {
+    body .navbar.fixed-top,
+    body .header-area .navbar {
+        padding-left: calc((100% - 1920px) / 2 + 1rem);
+        padding-right: calc((100% - 1920px) / 2 + 1rem);
+    }
+}
+
 // Logo luôn hiện: bản gọn (logo compact) dưới xl, bản đầy đủ từ xl trở lên.
 // Cả hai ảnh cùng tỉ lệ; ảnh co lại được để thanh không bị tràn ngang trên màn hẹp.
 .navbar.fixed-top .navbar-brand {
