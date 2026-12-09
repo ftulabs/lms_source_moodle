@@ -61,9 +61,13 @@
         <span class="navbar-toggler-icon"></span>
         <span class="sr-only">{{#str}}sidepanel, core{{/str}}</span>
     </button>
-    <a href="{{{ config.homeurl }}}" class="navbar-brand d-none d-xl-flex align-items-center m-0 mr-4 p-0 aabtn">
+    <a href="{{{ config.homeurl }}}" class="navbar-brand d-flex align-items-center m-0 mr-2 mr-md-4 p-0 aabtn">
         {{# output.should_display_navbar_logo }}
-            <img src="{{output.get_logo_url}}" class="logo mr-1" alt="{{sitename}}">
+            <img src="{{output.get_logo_url}}" class="logo ctas-logo-full mr-1" alt="{{sitename}}">
+            <img src="{{output.get_compact_logo_url}}" class="logo ctas-logo-compact mr-1" alt="{{sitename}}">
+        {{/ output.should_display_navbar_logo }}
+        {{^ output.should_display_navbar_logo }}
+            {{{ sitename }}}
         {{/ output.should_display_navbar_logo }}
     </a>
     {{#primarymoremenu}}

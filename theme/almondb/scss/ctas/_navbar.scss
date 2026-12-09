@@ -113,3 +113,38 @@ body .navbar-dark {
         font-variation-settings: "FILL" 0, "wght" $ctas-icon-weight, "GRAD" 0, "opsz" 24;
     }
 }
+// --- Bố cục thanh: toàn chiều rộng, logo, thu gọn trên điện thoại ---
+
+// Logo luôn hiện: bản gọn (logo compact) dưới xl, bản đầy đủ từ xl trở lên.
+// Cả hai ảnh cùng tỉ lệ; ảnh co lại được để thanh không bị tràn ngang trên màn hẹp.
+.navbar.fixed-top .navbar-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+
+    .logo {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .ctas-logo-full {
+        display: none;
+    }
+
+    .ctas-logo-compact {
+        display: block;
+        max-height: 28px;
+    }
+}
+
+@include media-breakpoint-up(xl) {
+    .navbar.fixed-top .navbar-brand {
+        .ctas-logo-full {
+            display: block;
+        }
+
+        .ctas-logo-compact {
+            display: none;
+        }
+    }
+}
+
