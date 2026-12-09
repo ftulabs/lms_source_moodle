@@ -1,4 +1,12 @@
-// Calendar: header row and month navigation (the month grid is styled further down in this file).
+// Calendar: header row, month navigation, month grid with event pills, and the "Upcoming events" rows.
+//
+// Moodle already renders what the month view needs (a list of events per day, with the event type as
+// data-eventtype-* on each item, and a "N more" item that its script reveals). The default styling hides
+// it: events are 12px dots next to truncated text, every cell looks the same, and the grid lines are dotted.
+// Here the same markup becomes coloured pills.
+//
+// Event types take the brand colours: course blue, user green, site red, group amber, category and other
+// neutral.
 
 // ---- Header row: view selector, course selector, "New event" ----
 // div.header: the weekday cells of the grid (th.header) share the class.
@@ -109,5 +117,304 @@
             gap: $ctas-sp-4;
             font-size: $ctas-fs-14;
         }
+    }
+}
+
+// --ctas-ev is the colour of one event type; pills, dots and the upcoming-events tile read it.
+[data-eventtype-course],
+.calendar_event_course {
+    --ctas-ev: var(--lms-primary);
+}
+
+[data-eventtype-user],
+.calendar_event_user {
+    --ctas-ev: var(--lms-success);
+}
+
+[data-eventtype-site],
+.calendar_event_site {
+    --ctas-ev: var(--lms-danger);
+}
+
+[data-eventtype-group],
+.calendar_event_group {
+    --ctas-ev: var(--lms-warning);
+}
+
+[data-eventtype-category],
+[data-eventtype-other],
+.calendar_event_category,
+.calendar_event_other {
+    --ctas-ev: var(--lms-text-muted);
+}
+
+// Boost fills event backgrounds with pale hex colours (and a darker hex border on the dots). Use the type
+// colour instead, so cards, filters and dots follow the palette in light and dark.
+.calendar_event_category,
+.calendar_event_course,
+.calendar_event_site,
+.calendar_event_group,
+.calendar_event_user,
+.calendar_event_other {
+    background-color: unquote("color-mix(in srgb, var(--ctas-ev) 16%, var(--lms-surface))");
+    border-color: var(--ctas-ev);
+}
+
+// ---- Month grid: a card, weekday header, solid lines, shaded weekends ----
+#region-main .maincalendar .calendarmonth {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius-card);
+    background-color: var(--lms-surface);
+
+    th {
+        padding: $ctas-sp-8 $ctas-sp-12;
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text-muted);
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        border: 0;
+    }
+
+    // Round the corners through the corner cells; overflow: hidden on a table is unreliable.
+    thead tr:first-child th:first-child {
+        border-top-left-radius: calc(var(--lms-radius-card) - 1px);
+    }
+
+    thead tr:first-child th:last-child {
+        border-top-right-radius: calc(var(--lms-radius-card) - 1px);
+    }
+
+    tbody tr:last-child td:first-child {
+        border-bottom-left-radius: calc(var(--lms-radius-card) - 1px);
+    }
+
+    tbody tr:last-child td:last-child {
+        border-bottom-right-radius: calc(var(--lms-radius-card) - 1px);
+    }
+}
+
+// Boost's own phone rules (<= 768px) take the borders and heights off the cells; keep them out of the way.
+@media (min-width: 769px) {
+    #region-main .maincalendar .calendarmonth {
+        td.day,
+        td.dayblank {
+            padding: $ctas-sp-4;
+            border: 0;
+            border-right: 1px solid var(--lms-border);
+            border-bottom: 1px solid var(--lms-border);
+            text-align: left;
+
+            &:last-child {
+                border-right: 0;
+            }
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        // Boost fixes the cell content at 11.5em and clips it.
+        td.day > div,
+        td.dayblank > div {
+            height: 9.25rem;
+            overflow: hidden;
+        }
+
+        td.weekend {
+            background-color: unquote("color-mix(in srgb, var(--lms-surface-2) 55%, var(--lms-surface))");
+        }
+
+        td.dayblank {
+            background-color: var(--lms-surface-2);
+        }
+
+        td.clickable:hover {
+            background-color: unquote("color-mix(in srgb, var(--lms-surface-2) 80%, var(--lms-surface))");
+        }
+
+        // Today: tinted cell with a ring, plus the filled number Boost already draws.
+        td.today {
+            background-color: lms-tint(primary, 9%);
+            box-shadow: inset 0 0 0 2px var(--lms-primary);
+        }
+
+        .day-number-circle {
+            width: 28px;
+            height: 28px;
+            font-size: $ctas-fs-14;
+            font-weight: 600;
+
+            .day-number {
+                padding: 14px 2px;
+            }
+        }
+
+        td.today .day-number-circle {
+            background-color: var(--lms-primary);
+            color: var(--lms-on-primary);
+        }
+
+        td a.day {
+            color: var(--lms-text);
+            text-decoration: none;
+        }
+
+        // Event list: one pill per event.
+        [data-region="day-content"] ul {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin: $ctas-sp-4 0 0;
+        }
+
+        li[data-region="event-item"] {
+            padding: 0;
+            line-height: 1.3;
+
+            > a {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                padding: 2px $ctas-sp-8;
+                border-left: 3px solid var(--ctas-ev, var(--lms-border-strong));
+                border-radius: var(--lms-radius-chip);
+                background-color: unquote("color-mix(in srgb, var(--ctas-ev, var(--lms-text-muted)) 14%, var(--lms-surface))");
+                color: var(--lms-text);
+                font-size: .8125rem;
+                font-weight: 500;
+                text-decoration: none;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: unquote("color-mix(in srgb, var(--ctas-ev, var(--lms-text-muted)) 26%, var(--lms-surface))");
+
+                    .eventname {
+                        text-decoration: none;
+                    }
+                }
+            }
+
+            .calendar-circle {
+                display: none;
+            }
+
+            .eventname {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        // Events that began earlier and are still running: "[Name]" in plain text.
+        li.events-underway {
+            padding: 0 $ctas-sp-8;
+            color: var(--lms-text-muted);
+            font-size: .75rem;
+        }
+
+        // "N more": Moodle's script shows this item when it folds events.
+        li[data-action="view-more-events"] {
+            padding: 0 $ctas-sp-8;
+
+            a {
+                display: inline-block;
+                color: var(--lms-text-muted);
+                font-size: .75rem;
+                font-weight: 600;
+
+                &::before {
+                    content: "+";
+                }
+
+                &:hover,
+                &:focus-visible {
+                    color: var(--lms-primary);
+                }
+            }
+        }
+    }
+}
+
+// The site-wide link underline (see _palette.scss) would underline every pill and day number; the doubled
+// id lifts this rule above it without copying its long :not() chain.
+#region-main#region-main .maincalendar .calendarmonth {
+    li > a,
+    td a {
+        text-decoration: none;
+    }
+}
+
+// ---- Phone: Moodle replaces the titles with a dot under the day number ----
+// Make the day a round, tinted, button-like target and the dot a clear marker.
+@media (max-width: 768px) {
+    #region-main .maincalendar .calendarmonth {
+        td.weekend {
+            background-color: unquote("color-mix(in srgb, var(--lms-surface-2) 55%, var(--lms-surface))");
+        }
+
+        td.today {
+            background-color: lms-tint(primary, 9%);
+        }
+
+        .day-number-circle {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+
+            .day-number {
+                padding: 17px 2px;
+            }
+        }
+
+        td.today .day-number-circle {
+            background-color: var(--lms-primary);
+            color: var(--lms-on-primary);
+        }
+
+        td.hasevent .day-number-circle {
+            background-color: lms-tint(primary, 14%);
+            font-weight: 700;
+        }
+
+        td.hasevent.today .day-number-circle {
+            background-color: var(--lms-primary);
+        }
+
+        // Boost draws the dot with a 3em "." glyph; a real dot is easier to see and always centred.
+        td.hasevent .day-number::before {
+            content: "";
+            bottom: -9px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--lms-primary);
+            transform: translateX(-50%);
+        }
+
+        td a.day {
+            color: var(--lms-text);
+            text-decoration: none;
+        }
+    }
+}
+
+// ---- "Upcoming events" rows (dashboard block): date tile on the left ----
+.ctas-event {
+    border-radius: var(--lms-radius-inner);
+
+    .ctas-event-date {
+        background-color: unquote("color-mix(in srgb, var(--ctas-ev, var(--lms-text-muted)) 14%, var(--lms-surface))");
+        box-shadow: inset 3px 0 0 var(--ctas-ev, var(--lms-border-strong));
+    }
+
+    .ctas-event-day {
+        font-weight: 700;
     }
 }
