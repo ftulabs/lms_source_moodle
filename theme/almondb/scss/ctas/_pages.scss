@@ -374,4 +374,29 @@
     .modal-footer {
         padding-top: $ctas-sp-8;
     }
+
+    // Older YUI dialogues (the quiz start confirmation, for one) hardcode a white box, so they
+    // stayed white in dark mode. Give them the same surface, corners and line-free sections as
+    // the Bootstrap dialogs.
+    .moodle-dialogue-base .moodle-dialogue-wrap {
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+        border-color: var(--lms-border);
+        border-radius: var(--lms-radius-card);
+        overflow: hidden;
+    }
+
+    .moodle-dialogue-base .moodle-dialogue-wrap .moodle-dialogue-hd,
+    .moodle-dialogue-base .moodle-dialogue-wrap .moodle-dialogue-hd.yui3-widget-hd {
+        color: var(--lms-text);
+        border-bottom: 0;
+    }
+
+    .moodle-dialogue-base .closebutton {
+        color: var(--lms-text);
+    }
+
+    .moodle-dialogue-base .moodle-dialogue-bd .mform fieldset {
+        border-bottom: 0;
+    }
 }
