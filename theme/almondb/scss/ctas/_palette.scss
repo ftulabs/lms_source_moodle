@@ -113,8 +113,8 @@ a {
 
     &.active,
     &:active {
-        background-color: var(--lms-primary);
-        color: var(--lms-on-primary);
+        background-color: var(--lms-action);
+        color: var(--lms-on-action);
     }
 }
 
@@ -174,18 +174,32 @@ a {
     background-color: var(--lms-surface-2);
 }
 
+// Nút chính dùng "action" (mực đen / gần trắng), không dùng "primary" (xanh): ở dark, nền xanh nhạt trông như nút bị khoá.
 .btn-primary {
-    background-color: var(--lms-primary);
-    border-color: var(--lms-primary);
-    color: var(--lms-on-primary);
+    background-color: var(--lms-action);
+    border-color: var(--lms-action);
+    color: var(--lms-on-action);
 
     &:hover,
     &:focus,
     &:not(:disabled):not(.disabled):active {
-        background-color: var(--lms-primary);
-        border-color: var(--lms-primary);
-        color: var(--lms-on-primary);
-        filter: brightness(.92);
+        background-color: var(--lms-action-hover);
+        border-color: var(--lms-action-hover);
+        color: var(--lms-on-action);
+    }
+}
+
+.btn-outline-primary {
+    background-color: transparent;
+    border-color: var(--lms-action);
+    color: var(--lms-text);
+
+    &:hover,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+        background-color: var(--lms-action);
+        border-color: var(--lms-action);
+        color: var(--lms-on-action);
     }
 }
 
@@ -223,8 +237,8 @@ a {
 }
 
 .badge-primary {
-    background-color: var(--lms-primary);
-    color: var(--lms-on-primary);
+    background-color: var(--lms-action);
+    color: var(--lms-on-action);
 }
 
 .badge-warning,
@@ -246,7 +260,7 @@ a {
 }
 
 .progress-bar {
-    background-color: var(--lms-primary);
+    background-color: var(--lms-action);
 }
 
 .page-link {
@@ -256,9 +270,9 @@ a {
 }
 
 .page-item.active .page-link {
-    background-color: lms-tint(primary, 12%);
-    border-color: lms-tint(primary, 35%);
-    color: var(--lms-primary);
+    background-color: var(--lms-action);
+    border-color: var(--lms-action);
+    color: var(--lms-on-action);
 }
 
 .page-item.disabled .page-link {
@@ -289,16 +303,16 @@ a {
 }
 
 body .hybtn {
-    background-color: var(--lms-primary);
-    border-color: var(--lms-primary);
-    color: var(--lms-on-primary);
+    background-color: var(--lms-action);
+    border-color: var(--lms-action);
+    color: var(--lms-on-action);
     border-radius: var(--lms-radius-control);
 
     &:hover,
     &:focus {
         background-color: transparent;
-        border-color: var(--lms-primary);
-        color: var(--lms-primary);
+        border-color: var(--lms-action);
+        color: var(--lms-text);
     }
 }
 
@@ -363,7 +377,15 @@ body label {
     color: var(--lms-text);
     background-color: transparent;
     border-color: transparent;
-    border-bottom: 3px solid var(--lms-primary);
+    border-bottom: 3px solid var(--lms-text);
+}
+
+// _navbar.scss tô gạch chân mục đang chọn bằng "primary" kèm !important; đổi sang màu chữ cho hợp bảng màu đen trắng, giữ nguyên độ dày.
+body .navbar-light {
+    .nav-link.active,
+    .nav-link[aria-current="true"] {
+        border-bottom-color: var(--lms-text) !important;
+    }
 }
 
 .popover-region-container,
@@ -474,9 +496,9 @@ body label {
     &.active,
     &:active,
     &[aria-current="true"] {
-        background-color: lms-tint(primary, 12%);
+        background-color: var(--lms-surface-2);
         border-color: var(--lms-border);
-        color: var(--lms-primary);
+        color: var(--lms-text);
 
         .text-muted,
         .last-message,

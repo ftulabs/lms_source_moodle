@@ -28,11 +28,11 @@
         font-size: $font-size-base;
         letter-spacing: 1px;
         padding-bottom: .5rem;
-        border-bottom: 2px solid var(--lms-primary);
+        border-bottom: 2px solid var(--lms-text);
     }
 
     .widget-title.footer-header-underline {
-        border-bottom-color: var(--lms-primary) !important;
+        border-bottom-color: var(--lms-text) !important;
     }
 
     .footer-menu li a,

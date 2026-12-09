@@ -1,14 +1,68 @@
 // CTAS: biến thiết kế. Màu: lms-theme-tokens.md (G2). Cỡ chữ, khoảng cách, hero: ux-review.md.
 
-// ================= THƯƠNG HIỆU: HERO (giữ navy, ngoài bảng màu LMS) =================
-$ctas-navy:            #123057;
-$ctas-primary:         #193c69;
-$ctas-primary-hover:   #173E70;
-$ctas-white:           #FFFFFF;
-$ctas-on-dark-muted:   #C9D3E0;
+// ================= THƯƠNG HIỆU: dải màu của logo (đỏ -> xanh dương -> xanh lá), chỉ dùng cho nền hero trang chủ; viền và gạch chân giữ đen trắng =================
+$ctas-logo-red:   #B02323;
+$ctas-logo-blue:  #2860D0;
+$ctas-logo-cyan:  #50B0F0;
+$ctas-logo-green: #48B060;
+$lms-gradient: linear-gradient(90deg, $ctas-logo-red 0%, $ctas-logo-blue 45%, $ctas-logo-cyan 70%, $ctas-logo-green 100%);
 
-// ================= BẢNG MÀU LMS — light + dark (G2, rút gọn 07/12: 15 biến) =================
+// ================= THƯƠNG HIỆU: HERO (nền trung tính, ngoài bảng màu LMS) =================
+$ctas-hero-ink:        #141416;
+$ctas-navy:            $ctas-hero-ink; // tên cũ, giữ để các chỗ dùng ngoài file này không vỡ
+$ctas-primary:         #111113;
+$ctas-primary-hover:   #34343A;
+$ctas-white:           #FFFFFF;
+$ctas-on-dark-muted:   #C4C4C9;
+
+// ================= BẢNG MÀU LMS — light + dark =================
+// Nền, chữ, viền: trung tính (đen, trắng, xám). Xanh dương của logo chỉ còn ở "primary" (liên kết, vòng focus, mục đang chọn).
+// "action" là màu nền của nút chính: mực đen ở light, gần trắng ở dark, nên nút luôn đọc là bấm được.
 $lms-light: (
+    "bg":            #F6F6F7,
+    "nav":           #FFFFFF,
+    "surface":       #FFFFFF,
+    "surface-2":     #EEEEF0,
+    "border":        #E1E1E5,
+    "border-strong": #85858D,
+    "text":          #0F0F10,
+    "text-muted":    #5A5A61,
+    "primary":       #2F5BE0,
+    "on-primary":    #FFFFFF,
+    "action":        #111113,
+    "on-action":     #FFFFFF,
+    "action-hover":  #34343A,
+    "info":          #5A5A61,
+    "amber":         #F5B83D,
+    "on-amber":      #2A1E00,
+    "success":       #0B7A5A,
+    "warning":       #A04A06,
+    "danger":        #C8283B,
+);
+$lms-dark: (
+    "bg":            #131315,
+    "nav":           #0A0A0B,
+    "surface":       #1B1B1E,
+    "surface-2":     #26262A,
+    "border":        #34343A,
+    "border-strong": #75757D,
+    "text":          #EDEDEE,
+    "text-muted":    #A3A3AA,
+    "primary":       #7CA4FF,
+    "on-primary":    #0A0A0B,
+    "action":        #F2F2F3,
+    "on-action":     #0A0A0B,
+    "action-hover":  #D6D6DA,
+    "info":          #A3A3AA,
+    "amber":         #F5B83D,
+    "on-amber":      #2A1E00,
+    "success":       #34D399,
+    "warning":       #FB923C,
+    "danger":        #F87171,
+);
+// Trang thi (làm bài, tóm tắt, xem lại, xem trước câu hỏi) luôn ở light và phải giữ đúng như trước khi đổi bảng màu:
+// bảng này là bảng light cũ. Khoá "action", "on-action", "action-hover", "info" lấy đúng màu nút và icon trợ giúp cũ.
+$lms-light-exam: (
     "bg":            #F4F5F7,
     "nav":           #FFFFFF,
     "surface":       #FFFFFF,
@@ -19,28 +73,15 @@ $lms-light: (
     "text-muted":    #5E6068,
     "primary":       #2F5BE0,
     "on-primary":    #FFFFFF,
+    "action":        #2F5BE0,
+    "on-action":     #FFFFFF,
+    "action-hover":  #2B54CE,
+    "info":          #008196,
     "amber":         #F5B83D,
     "on-amber":      #2A1E00,
     "success":       #0B7A5A,
     "warning":       #A04A06,
     "danger":        #C8283B,
-);
-$lms-dark: (
-    "bg":            #161618,
-    "nav":           #0B0B0C,
-    "surface":       #1F1F23,
-    "surface-2":     #2A2A30,
-    "border":        #2E2E35,
-    "border-strong": #6B6B75,
-    "text":          #EDEDEE,
-    "text-muted":    #A0A0A8,
-    "primary":       #9DB2F0,
-    "on-primary":    #161618,
-    "amber":         #F5B83D,
-    "on-amber":      #2A1E00,
-    "success":       #34D399,
-    "warning":       #FB923C,
-    "danger":        #F87171,
 );
 
 $lms-radius-card:    14px;
@@ -66,6 +107,18 @@ $lms-radius-chip:     6px;
     @include lms-custom-properties($lms-dark);
     color-scheme: dark;
 }
+:root {
+    --lms-gradient: #{$lms-gradient};
+}
+// Gắn trực tiếp lên <body> để thắng giá trị kế thừa từ <html>, kể cả khi người dùng đã chọn dark.
+body#page-mod-quiz-attempt,
+body#page-mod-quiz-summary,
+body#page-mod-quiz-review,
+body#page-question-bank-previewquestion-preview {
+    @include lms-custom-properties($lms-light-exam);
+    --lms-gradient: linear-gradient(90deg, #{map-get($lms-light-exam, "primary")}, #{map-get($lms-light-exam, "primary")});
+    color-scheme: light;
+}
 
 $ctas-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -83,10 +136,15 @@ $ctas-hero-lead-transform:    none;
 
 $ctas-black:          #090909;
 $ctas-hero-bg-corner: $ctas-black;
-$ctas-hero-bg-base:   $ctas-navy;
+$ctas-hero-bg-base:   $ctas-hero-ink;
 $ctas-hero-bg-at:     left top;
 $ctas-hero-bg-spread: 60%;
-$ctas-hero-bg: radial-gradient(ellipse at $ctas-hero-bg-at, $ctas-hero-bg-corner 0%, $ctas-hero-bg-base $ctas-hero-bg-spread);
+// Nền đen trung tính, ba vệt sáng mờ theo màu logo (đỏ, xanh lá ở đáy, xanh dương ở đỉnh). Vệt nhạt để chữ trắng vẫn đạt tương phản cao.
+$ctas-hero-bg:
+    radial-gradient(ellipse 45% 85% at -2% 115%, rgba($ctas-logo-red, .42), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 30% -25%, rgba($ctas-logo-blue, .40), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 36% 125%, rgba($ctas-logo-green, .32), transparent 70%),
+    radial-gradient(ellipse at $ctas-hero-bg-at, $ctas-hero-bg-corner 0%, $ctas-hero-bg-base $ctas-hero-bg-spread);
 
 $ctas-fs-14: .875rem;
 $ctas-fs-16: 1rem;
@@ -115,7 +173,7 @@ $ctas-quiz-img-max-h: 40vh;
 
 $ctas-radius-sm: 6px;
 $ctas-radius-md: 8px;
-$ctas-shadow-1:  0 1px 2px rgba(map-get($lms-light, "text"), .06);
+$ctas-shadow-1:  0 1px 2px rgba(map-get($lms-light-exam, "text"), .06);
 $ctas-duration:  180ms;
 
 $drawer-left-width: 320px;
@@ -143,21 +201,22 @@ $ctas-btn-pad-sm:     10px 20px;
 $ctas-container-xl:   1110px;
 $ctas-container-lg:   930px;
 
-// ================= GHI ĐÈ BOOTSTRAP — ẢNH HƯỞNG TOÀN SITE (bản light; dark đi qua var() ở _palette.scss) =================
+// ================= GHI ĐÈ BOOTSTRAP — ẢNH HƯỞNG TOÀN SITE (biên dịch một lần ở bản light cũ; light mới và dark đi qua var() ở _palette.scss) =================
+// Dùng bảng light của trang thi để những chỗ Bootstrap tự tô màu mà _palette.scss không ghi đè vẫn giữ nguyên trên các trang đó.
 $font-family-sans-serif: $ctas-font-sans;
 $font-size-base:         .9375rem;
-$primary:                map-get($lms-light, "primary");
-$secondary:              map-get($lms-light, "text-muted");
-$success:                map-get($lms-light, "success");
-$warning:                map-get($lms-light, "warning");
-$danger:                 map-get($lms-light, "danger");
-$body-bg:                map-get($lms-light, "bg");
-$body-color:             map-get($lms-light, "text");
-$text-muted:             map-get($lms-light, "text-muted");
-$border-color:           map-get($lms-light, "border");
-$link-color:             map-get($lms-light, "primary");
+$primary:                map-get($lms-light-exam, "primary");
+$secondary:              map-get($lms-light-exam, "text-muted");
+$success:                map-get($lms-light-exam, "success");
+$warning:                map-get($lms-light-exam, "warning");
+$danger:                 map-get($lms-light-exam, "danger");
+$body-bg:                map-get($lms-light-exam, "bg");
+$body-color:             map-get($lms-light-exam, "text");
+$text-muted:             map-get($lms-light-exam, "text-muted");
+$border-color:           map-get($lms-light-exam, "border");
+$link-color:             map-get($lms-light-exam, "primary");
 $headings-font-weight:   $ctas-fw-heading;
-$headings-color:         map-get($lms-light, "text");
+$headings-color:         map-get($lms-light-exam, "text");
 $h1-font-size:           2rem;
 $h2-font-size:           1.5rem;
 $h3-font-size:           1.25rem;
@@ -168,12 +227,12 @@ $border-radius:          $lms-radius-control;
 $border-radius-sm:       $lms-radius-chip;
 $border-radius-lg:       $lms-radius-inner;
 $card-border-radius:     $lms-radius-card;
-$card-border-color:      map-get($lms-light, "border");
+$card-border-color:      map-get($lms-light-exam, "border");
 $box-shadow-sm:          $ctas-shadow-1;
 
 $ctas-radius-pill:        999px;
-$ctas-primary-tint:       #E8EEF6;
-$ctas-hero-btn-ink:       #0F2A4F;
+$ctas-primary-tint:       #EDEDEF;
+$ctas-hero-btn-ink:       #111113;
 $ctas-hero-btn-h:         48px;
 $ctas-hero-btn-pad-x:     28px;
 $ctas-hero-btn-gap:       12px;
