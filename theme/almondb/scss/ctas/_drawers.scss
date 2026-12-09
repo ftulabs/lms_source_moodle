@@ -1,0 +1,25 @@
+// CTAS: drawer, popover thông báo, ngăn tin nhắn, mục lục khoá học.
+// Chỉ dùng biến --lms-* và token trong _tokens.scss để bảng màu đổi một chỗ là theo.
+
+// Bóng của lớp phủ (popover, drawer). Lấy từ màu chữ của bảng light để không thêm màu mới;
+// dark vẫn dùng chung vì bóng chỉ cần tối hơn nền.
+$ctas-overlay-shadow: 0 10px 30px rgba(map-get($lms-light, "text"), .14), 0 2px 6px rgba(map-get($lms-light, "text"), .08);
+$ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), -2px 0 6px rgba(map-get($lms-light, "text"), .08);
+
+// --- Vòng focus của nút trong drawer ---
+// Chỉ hiện khi dùng bàn phím; bấm chuột để mở/đóng drawer không để lại khung xanh trên nút đóng (×).
+.drawer .drawertoggle,
+.drawer [data-action="closedrawer"],
+.drawer-toggles .drawer-toggler .btn {
+    &:focus:not(:focus-visible) {
+        outline: 0;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--lms-primary);
+        outline-offset: 2px;
+        border-radius: $lms-radius-control;
+        box-shadow: none;
+    }
+}
