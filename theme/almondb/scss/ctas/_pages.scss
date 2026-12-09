@@ -252,3 +252,89 @@
     }
 }
 
+// ============================================================================
+// Site administration
+// ============================================================================
+// Category links are plain links, underlined only on hover. The doubled id lifts the rule above the
+// site-wide link underline (see _palette.scss) without copying its long :not() chain.
+.path-admin #region-main#region-main {
+    li > a,
+    td a {
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Search box in the page header: one control with the page title's height, quiet button.
+.header-action .simplesearchform {
+    .mform {
+        padding-left: 0;
+    }
+
+    .input-group {
+        flex-wrap: nowrap;
+        width: 18rem;
+        max-width: 100%;
+        border-radius: var(--lms-radius-control);
+
+        &:focus-within {
+            box-shadow: 0 0 0 1px var(--lms-primary);
+        }
+    }
+
+    .form-control {
+        height: $ctas-control-h;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    .input-group-append .btn {
+        width: $ctas-control-h;
+        height: $ctas-control-h;
+        padding: 0;
+        border-color: var(--lms-border-strong);
+        border-left-width: 0;
+        background-color: var(--lms-surface);
+        color: var(--lms-text-muted);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--lms-surface-2);
+            color: var(--lms-text);
+            filter: none;
+        }
+    }
+}
+
+// Phones: the search box takes its own row below the title instead of squeezing it.
+@include media-breakpoint-down(sm) {
+    #page-header .d-flex.align-items-center {
+        flex-wrap: wrap;
+
+        > .mr-auto {
+            min-width: 0;
+        }
+
+        > .header-actions-container:has(.simplesearchform) {
+            flex: 1 0 100%;
+            margin-left: 0 !important;
+            margin-bottom: $ctas-sp-8;
+
+            .header-action {
+                margin-left: 0 !important;
+            }
+
+            .simplesearchform,
+            .simplesearchform form,
+            .input-group {
+                width: 100%;
+            }
+        }
+    }
+}
