@@ -646,3 +646,73 @@ body .scrollUp {
         background-color: var(--lms-surface-2);
     }
 }
+
+// ---------- Nút đăng nhập bằng nhà cung cấp ngoài (Google): .btn không có biến thể nên chữ lấy màu light cố định của Bootstrap ----------
+.login-container .login-identityproviders .login-identityprovider-btn {
+    background-color: var(--lms-surface);
+    border-color: var(--lms-border-strong);
+    color: var(--lms-text);
+
+    &:hover,
+    &:focus {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+}
+
+// ---------- Icon trợ giúp: Bootstrap tô text-info xanh ngọc, màu không có ở đâu khác trong bảng màu ----------
+.text-info,
+.icon.fa-question-circle {
+    color: var(--lms-info) !important;
+}
+
+// ---------- Lưới lịch tháng: Boost kẻ nét chấm bằng màu light cố định, ở dark thành nét trắng chói ----------
+.maincalendar .calendarmonth {
+    td,
+    th {
+        border-color: var(--lms-border);
+    }
+}
+
+// ---------- Sửa riêng cho dark: các màu light cố định của Boost mà bảng token không với tới ----------
+[data-theme="dark"] {
+    // Ảnh minh hoạ trạng thái rỗng có nền xám sáng; hạ độ sáng để không chói trên thẻ tối.
+    .empty-placeholder-image-lg,
+    [data-region="no-events-empty-message"] img,
+    [data-region="no-courses-empty-message"] img {
+        filter: brightness(.5);
+    }
+
+    .userinitials {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    // Nút "?" ở chân trang là .bg-secondary (có !important) nên phải đè cùng kiểu.
+    .btn-footer-popover {
+        background-color: var(--lms-surface-2) !important;
+        border: 1px solid var(--lms-border-strong);
+        color: var(--lms-text);
+
+        .icon {
+            color: var(--lms-text);
+        }
+    }
+
+    // Icon tệp là ảnh xám đậm; đảo sáng để thấy được trên thẻ tối, giữ nguyên sắc.
+    .fileuploadsubmission img.icon {
+        filter: invert(1) hue-rotate(180deg) opacity(.85);
+    }
+
+    .custom-select:disabled,
+    .form-control:disabled,
+    .form-control[readonly] {
+        background-color: var(--lms-surface-2);
+        border-color: var(--lms-border);
+        color: var(--lms-text-muted);
+    }
+
+    .activity-item .activity-dates {
+        color: var(--lms-text-muted);
+    }
+}
