@@ -338,3 +338,22 @@
         }
     }
 }
+
+// ============================================================================
+// Dialogs
+// ============================================================================
+// No dividers between the title, the text and the buttons; the spacing alone separates them.
+#{$ctas-not-exam} {
+    .modal-header,
+    .modal-footer {
+        border: 0;
+    }
+
+    .modal-header {
+        padding-bottom: $ctas-sp-8;
+    }
+
+    .modal-footer {
+        padding-top: $ctas-sp-8;
+    }
+}
