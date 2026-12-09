@@ -148,3 +148,57 @@
     }
 }
 
+// ============================================================================
+// Grades overview
+// ============================================================================
+#page-grade-report-overview-index {
+    [role="main"] > br {
+        display: none;
+    }
+
+    [role="main"] > h3 {
+        margin: $ctas-sp-24 0 $ctas-sp-12;
+    }
+
+    // Both tables (flexible_table and html_table) in the card container.
+    [role="main"] > .table-responsive,
+    [role="main"] > .no-overflow {
+        margin-bottom: $ctas-sp-8;
+        overflow-x: auto;
+        border: 1px solid var(--lms-border);
+        border-radius: var(--lms-radius-card);
+        background-color: var(--lms-surface);
+
+        table {
+            width: 100%;
+            margin: 0;
+        }
+    }
+
+    // "Courses I am taking" is printed inside the .no-overflow wrapper, heading included. Draw the card on the
+    // table instead, so the heading sits above it like "Courses I am teaching".
+    [role="main"] > .no-overflow {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+
+        > br {
+            display: none;
+        }
+
+        > h3 {
+            margin: $ctas-sp-24 0 $ctas-sp-12;
+        }
+
+        > table {
+            overflow: hidden;
+            border: 1px solid var(--lms-border);
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: var(--lms-radius-card);
+            background-color: var(--lms-surface);
+        }
+    }
+}
+
