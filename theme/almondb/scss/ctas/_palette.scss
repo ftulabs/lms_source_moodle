@@ -715,4 +715,16 @@ body .scrollUp {
     .activity-item .activity-dates {
         color: var(--lms-text-muted);
     }
+
+    // Bảng "Your attempts" ở trang quiz: mod/quiz/styles.css tô ô cố định #F0F0F0 / #FAFAFA nên chữ sáng gần như biến mất.
+    // Chỉ sửa ở trang xem quiz; trang xem lại bài (#page-mod-quiz-review) là trang thi, giữ nguyên.
+    #page-mod-quiz-view table.quizreviewsummary {
+        th.cell {
+            background: var(--lms-surface-2);
+        }
+
+        td.cell {
+            background: var(--lms-surface);
+        }
+    }
 }
