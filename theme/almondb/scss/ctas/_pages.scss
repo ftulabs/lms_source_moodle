@@ -421,3 +421,44 @@
         border-bottom: 0;
     }
 }
+
+// ============================================================================
+// Participants
+// ============================================================================
+// A plain search box above the filter, so a first-time user sees where to search. It writes its text
+// into a Keyword filter row (see templates/core_user/participantsfilter.mustache).
+$ctas-participants-search-w: 560px;
+
+.ctas-participants-search {
+    display: flex;
+    gap: $ctas-control-gap;
+    margin: $ctas-sp-16 0 $ctas-sp-12;
+
+    .btn {
+        flex: none;
+        height: $ctas-control-h;
+    }
+}
+
+.ctas-participants-search-field {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: $ctas-participants-search-w;
+
+    .ctas-ms-glyph {
+        position: absolute;
+        top: 50%;
+        left: $ctas-sp-12;
+        transform: translateY(-50%);
+        font-size: $ctas-fs-20;
+        color: var(--lms-text-muted);
+        pointer-events: none;
+    }
+
+    .form-control {
+        height: $ctas-control-h;
+        padding-left: $ctas-control-h;
+        border-radius: var(--lms-radius-control);
+    }
+}

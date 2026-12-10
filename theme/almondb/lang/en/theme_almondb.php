@@ -704,3 +704,5 @@ $string['ctasor'] = 'or';
 $string['ctasshowpassword'] = 'Show password';
 $string['ctashidepassword'] = 'Hide password';
 $string['ctascapslock'] = 'Caps Lock is on';
+$string['ctasparticipantsearch'] = 'Search participants';
+$string['ctasparticipantsearchhint'] = 'Search by name or email';

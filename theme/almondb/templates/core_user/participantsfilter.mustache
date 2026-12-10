@@ -1,0 +1,158 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_user/participantsfilter
+
+    Participants filter with a plain search box above it. The box is a shortcut into the filter: it
+    writes its text into a Keyword row and applies the filters, so the filter rows stay the single
+    source of truth and the keyword can be edited or removed there.
+
+    Example context (json):
+    {
+        "filtertypes": [
+            {
+                "name": "status",
+                "title": "Status",
+                "values": [
+                    {
+                        "value": 1,
+                        "title": "Active"
+                    },
+                    {
+                        "value": 0,
+                        "title": "Suspended"
+                    }
+                ]
+            }
+        ]
+    }
+}}
+<form class="ctas-participants-search" role="search" id="ctas-psearch-{{uniqid}}">
+    <label for="ctas-psearch-input-{{uniqid}}" class="sr-only">{{#str}}ctasparticipantsearch, theme_almondb{{/str}}</label>
+    <div class="ctas-participants-search-field">
+        <span class="ctas-ms-glyph" aria-hidden="true">search</span>
+        <input type="search" class="form-control" id="ctas-psearch-input-{{uniqid}}" {{!
+            }}placeholder="{{#str}}ctasparticipantsearchhint, theme_almondb{{/str}}" autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-primary">{{#str}}search{{/str}}</button>
+</form>
+{{> core/datafilter/filter }}
+
+{{#js}}
+    require(['core_user/participants_filter'], function(ParticipantsFilter) {
+        ParticipantsFilter.init('core-filter-{{uniqid}}');
+    });
+    require(['jquery'], function($) {
+        var root = document.getElementById('core-filter-{{uniqid}}');
+        var form = document.getElementById('ctas-psearch-{{uniqid}}');
+        var input = document.getElementById('ctas-psearch-input-{{uniqid}}');
+        if (!root || !form || !input) {
+            return;
+        }
+        var rowSelector = '[data-filterregion="filter"]';
+
+        // Resolves with the first element matching selector inside node, once it exists.
+        var waitFor = function(node, selector) {
+            return new Promise(function(resolve, reject) {
+                var tries = 0;
+                (function poll() {
+                    var found = node.querySelector(selector);
+                    if (found) {
+                        resolve(found);
+                    } else if (++tries > 100) {
+                        reject(new Error('Timed out waiting for ' + selector));
+                    } else {
+                        setTimeout(poll, 50);
+                    }
+                })();
+            });
+        };
+
+        var keywordRow = function() {
+            return root.querySelector(rowSelector + '[data-filter-type="keywords"]');
+        };
+
+        // Removes the keyword row; core replaces the last row with an empty one and reloads the table.
+        var removeKeywordRow = function() {
+            var row = keywordRow();
+            if (!row) {
+                return Promise.resolve();
+            }
+            row.querySelector('[data-filteraction="remove"]').click();
+            return new Promise(function(resolve) {
+                setTimeout(resolve, 300);
+            });
+        };
+
+        var emptyRow = function() {
+            var row = root.querySelector(rowSelector + '[data-filter-type=""]');
+            if (row) {
+                return Promise.resolve(row);
+            }
+            var before = root.querySelectorAll(rowSelector).length;
+            root.querySelector('[data-filteraction="add"]').click();
+            return new Promise(function(resolve, reject) {
+                var tries = 0;
+                (function poll() {
+                    var rows = root.querySelectorAll(rowSelector);
+                    if (rows.length > before) {
+                        resolve(rows[rows.length - 1]);
+                    } else if (++tries > 100) {
+                        reject(new Error('Timed out adding a filter row'));
+                    } else {
+                        setTimeout(poll, 50);
+                    }
+                })();
+            });
+        };
+
+        var search = function(term) {
+            return removeKeywordRow().then(function() {
+                if (!term) {
+                    return null;
+                }
+                return emptyRow().then(function(row) {
+                    $(row.querySelector('[data-filterfield="type"]')).val('keywords').trigger('change');
+                    return waitFor(row, '[data-filterregion="value"] input[type="text"]').then(function(field) {
+                        $(field).val(term);
+                        $(field).trigger($.Event('keydown', {keyCode: 13, which: 13}));
+                        return waitFor(row, '[data-filterregion="value"] select option:checked');
+                    }).then(function() {
+                        root.querySelector('[data-filteraction="apply"]').click();
+                        return null;
+                    });
+                });
+            }).catch(function(e) {
+                window.console.error(e);
+            });
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            search(input.value.trim());
+        });
+        // The clear (x) button of the search field fires "search" with an empty value.
+        input.addEventListener('search', function() {
+            if (!input.value.trim() && keywordRow()) {
+                search('');
+            }
+        });
+        root.querySelector('[data-filteraction="reset"]').addEventListener('click', function() {
+            input.value = '';
+        });
+    });
+{{/js}}
