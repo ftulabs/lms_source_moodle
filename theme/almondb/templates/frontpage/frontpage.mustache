@@ -67,6 +67,14 @@
 </html>
 
 {{#js}}
+    // CTAS: the page's main content sits in the hidden setup modal, and the assistant panel is rendered
+    // inside it, so it could never be seen here. Moving it to <body> lets the navbar button open it.
+    (function() {
+        var assistant = document.getElementById('local-ftdsassistant-drawer');
+        if (assistant && assistant.parentNode !== document.body) {
+            document.body.appendChild(assistant);
+        }
+    })();
     M.util.js_pending('theme_boost/loader');
     require(['theme_boost/loader'], function() {
         M.util.js_complete('theme_boost/loader');
