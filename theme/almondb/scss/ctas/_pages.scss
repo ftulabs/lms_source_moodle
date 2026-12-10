@@ -140,10 +140,30 @@
         border: 1px solid var(--lms-border);
         border-radius: var(--lms-radius-card);
         background-color: var(--lms-surface);
+        // Core adds .py-3, which left a white strip above and below the shaded rows.
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
 
         table {
             width: 100%;
             margin: 0;
+        }
+
+        // The card draws the outer edge, so the bordered table keeps only its inner lines.
+        tr > :first-child {
+            border-left: 0;
+        }
+
+        tr > :last-child {
+            border-right: 0;
+        }
+
+        tr:first-child > * {
+            border-top: 0;
+        }
+
+        tr:last-child > * {
+            border-bottom: 0;
         }
     }
 }
