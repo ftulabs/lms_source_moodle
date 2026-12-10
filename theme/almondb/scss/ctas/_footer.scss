@@ -47,7 +47,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--lms-primary);
+            outline: 2px solid var(--lms-mark);
             outline-offset: 2px;
         }
     }
@@ -107,7 +107,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--lms-primary);
+            outline: 2px solid var(--lms-mark);
             outline-offset: 2px;
         }
     }

@@ -17,7 +17,7 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
     }
 
     &:focus-visible {
-        outline: 2px solid var(--lms-primary);
+        outline: 2px solid var(--lms-mark);
         outline-offset: 2px;
         border-radius: $lms-radius-control;
         box-shadow: none;
@@ -305,7 +305,7 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
 
         &.active {
             background-color: var(--lms-surface-2);
-            box-shadow: inset 3px 0 0 var(--lms-primary);
+            box-shadow: inset 3px 0 0 var(--lms-mark);
             color: var(--lms-text);
             font-weight: 600;
         }

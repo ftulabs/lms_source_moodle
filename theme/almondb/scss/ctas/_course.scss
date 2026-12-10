@@ -92,7 +92,7 @@
 .courseindex .courseindex-item.dimmed.pageitem {
     background-color: var(--lms-surface-2);
     color: var(--lms-text);
-    box-shadow: inset 3px 0 0 var(--lms-primary);
+    box-shadow: inset 3px 0 0 var(--lms-mark);
 
     a,
     .courseindex-link,
@@ -506,7 +506,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--lms-primary);
+        outline: 2px solid var(--lms-mark);
         outline-offset: -4px;
     }
 }
@@ -723,7 +723,7 @@ mark.ctas-hit {
 }
 
 .course-section.current .section-item {
-    box-shadow: inset 3px 0 0 var(--lms-primary), $ctas-shadow-card;
+    box-shadow: inset 3px 0 0 var(--lms-mark), $ctas-shadow-card;
 }
 
 // Chương ẩn: nền lùi về nền trang, vẫn thấy dải tiêu đề.

@@ -101,10 +101,13 @@ $lms-radius-chip:     6px;
     --lms-radius-inner: #{$lms-radius-inner};
     --lms-radius-control: #{$lms-radius-control};
     --lms-radius-chip: #{$lms-radius-chip};
+    // Focus rings and current-item marks follow the text colour: black in light mode, white in dark.
+    --lms-mark: var(--lms-text);
     color-scheme: light;
 }
 [data-theme="dark"] {
     @include lms-custom-properties($lms-dark);
+    --lms-mark: var(--lms-text);
     color-scheme: dark;
 }
 :root {
@@ -117,6 +120,8 @@ body#page-mod-quiz-review,
 body#page-question-bank-previewquestion-preview {
     @include lms-custom-properties($lms-light-exam);
     --lms-gradient: linear-gradient(90deg, #{map-get($lms-light-exam, "primary")}, #{map-get($lms-light-exam, "primary")});
+    // Exam pages keep their blue marks.
+    --lms-mark: #{map-get($lms-light-exam, "primary")};
     color-scheme: light;
 }
 

@@ -199,8 +199,8 @@ a {
     &:focus {
         background-color: var(--lms-surface);
         color: var(--lms-text);
-        border-color: var(--lms-primary);
-        box-shadow: 0 0 0 1px var(--lms-primary);
+        border-color: var(--lms-mark);
+        box-shadow: 0 0 0 1px var(--lms-mark);
     }
 
     &::placeholder {
