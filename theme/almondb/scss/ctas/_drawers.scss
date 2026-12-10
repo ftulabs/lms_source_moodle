@@ -298,8 +298,10 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
         color: var(--lms-text);
         font-weight: 500;
 
+        // Only the pointer and the keyboard shade a row: a menu heading that was tapped open keeps focus,
+        // and a shaded heading above shaded children read as one grey block.
         &:hover,
-        &:focus {
+        &:focus-visible {
             background-color: var(--lms-surface-2);
         }
 
@@ -308,6 +310,37 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
             box-shadow: inset 3px 0 0 var(--lms-mark);
             color: var(--lms-text);
             font-weight: 600;
+        }
+    }
+
+    // An open menu (Courses: My courses, All courses, Course search) lists its pages under a guide line
+    // instead of on Bootstrap's grey bg-light block.
+    .collapse.list-group-item,
+    .collapsing.list-group-item {
+        margin-left: $ctas-sp-24;
+        border-left: 1px solid var(--lms-border) !important;
+        background-color: transparent;
+
+        .list-group-item {
+            padding: $ctas-sp-8 $ctas-sp-16 !important;
+            border: 0;
+            color: var(--lms-text-muted);
+            font-weight: 400;
+
+            &.bg-light {
+                background-color: transparent !important;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--lms-surface-2) !important;
+                color: var(--lms-text);
+            }
+
+            &.active {
+                color: var(--lms-text);
+                font-weight: 600;
+            }
         }
     }
 
