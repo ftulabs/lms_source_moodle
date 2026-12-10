@@ -56,7 +56,7 @@
     require(['core_user/participants_filter'], function(ParticipantsFilter) {
         ParticipantsFilter.init('core-filter-{{uniqid}}');
     });
-    require(['jquery'], function($) {
+    require(['jquery', 'core/custom_interaction_events'], function($, CustomEvents) {
         var root = document.getElementById('core-filter-{{uniqid}}');
         var form = document.getElementById('ctas-psearch-{{uniqid}}');
         var input = document.getElementById('ctas-psearch-input-{{uniqid}}');
@@ -126,7 +126,9 @@
                     return null;
                 }
                 return emptyRow().then(function(row) {
-                    $(row.querySelector('[data-filterfield="type"]')).val('keywords').trigger('change');
+                    // The filter set listens for Moodle's accessibleChange, not a plain change event.
+                    $(row.querySelector('[data-filterfield="type"]')).val('keywords')
+                        .trigger(CustomEvents.events.accessibleChange);
                     return waitFor(row, '[data-filterregion="value"] input[type="text"]').then(function(field) {
                         $(field).val(term);
                         $(field).trigger($.Event('keydown', {keyCode: 13, which: 13}));
