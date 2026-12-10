@@ -330,10 +330,12 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
             }
         }
 
+        // Moodle gives .icon a right margin; the row's gap already spaces icon and label.
         .fa-robot,
         .ctas-ms-glyph {
             width: 24px;
-            font-size: 20px;
+            margin: 0;
+            font-size: 18px;
             text-align: center;
         }
     }
