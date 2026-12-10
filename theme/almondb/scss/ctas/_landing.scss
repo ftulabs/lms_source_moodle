@@ -3,7 +3,7 @@
 // screenshot. The screenshots are the site itself, in the version that matches the colour mode.
 
 $ctas-landing-max: 1200px;
-$ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
+$ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
 
 .ctas-landing {
     --ctas-shot-line: rgba(17, 17, 19, .10);
@@ -73,9 +73,9 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(1.5rem, 3vw, 3.5rem);
-    min-height: min(calc(100svh - #{$navbar-height}), 880px);
-    padding: clamp(2.5rem, 6vh, 5rem) $ctas-landing-pad;
+    gap: unquote("clamp(1.5rem, 3vw, 3.5rem)");
+    min-height: unquote("min(calc(100svh - #{$navbar-height}), 880px)");
+    padding: unquote("clamp(2.5rem, 6vh, 5rem)") $ctas-landing-pad;
 }
 
 .ctas-hero-text {
@@ -118,7 +118,7 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
 
 .ctas-hero-title {
     margin: 0 0 $ctas-sp-24;
-    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.5rem);
+    font-size: unquote("clamp(2.5rem, 1.3rem + 3.6vw, 4.5rem)");
     font-weight: 680;
     line-height: 1.02;
     letter-spacing: -.04em;
@@ -263,8 +263,8 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding: clamp(3rem, 8vw, 7rem) 0;
+    gap: unquote("clamp(2rem, 5vw, 5rem)");
+    padding: unquote("clamp(3rem, 8vw, 7rem)") 0;
 }
 
 .ctas-tour-flip {
@@ -291,7 +291,7 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
 
 .ctas-tour-title {
     margin: 0 0 $ctas-sp-16;
-    font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+    font-size: unquote("clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem)");
     font-weight: 680;
     line-height: 1.08;
     letter-spacing: -.03em;
@@ -313,7 +313,7 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
 .ctas-closing {
     max-width: 46rem;
     margin: 0 auto;
-    padding: clamp(3rem, 8vw, 7rem) $ctas-landing-pad clamp(4rem, 10vw, 8rem);
+    padding: unquote("clamp(3rem, 8vw, 7rem)") $ctas-landing-pad unquote("clamp(4rem, 10vw, 8rem)");
     text-align: center;
 
     .ctas-hero-actions {
@@ -323,7 +323,7 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
 
 .ctas-closing-title {
     margin: 0 0 $ctas-sp-16;
-    font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+    font-size: unquote("clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem)");
     font-weight: 680;
     line-height: 1.1;
     letter-spacing: -.03em;
@@ -357,7 +357,7 @@ $ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
     }
 
     .ctas-hero-stack-right {
-        width: min(36rem, 100%);
+        width: unquote("min(36rem, 100%)");
         margin: 0 auto;
         aspect-ratio: 16 / 12;
     }
