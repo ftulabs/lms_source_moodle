@@ -1,0 +1,209 @@
+/* Run panel under CodeRunner questions. Colours come from the theme's custom properties, which
+   resolve to the exam palette on quiz pages; the fallbacks keep it usable on any other theme. */
+
+.local-coderun {
+    margin: 0.75rem 0;
+    padding: 0.75rem;
+    background: var(--lms-surface, #fff);
+    border: 1px solid var(--lms-border, #dee2e6);
+    border-radius: var(--lms-radius-inner, 10px);
+    color: var(--lms-text, #1d2125);
+    line-height: 1.45;
+}
+
+.local-coderun-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.local-coderun-run,
+.local-coderun-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3rem 0.75rem;
+    background: transparent;
+    color: var(--lms-text, #1d2125);
+    border: 1px solid var(--lms-border-strong, #8f959e);
+    border-radius: var(--lms-radius-control, 8px);
+    font: inherit;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.local-coderun-toggle {
+    border-color: var(--lms-border, #dee2e6);
+    color: var(--lms-text-muted, #6a737b);
+}
+
+.local-coderun-toggle[aria-expanded="true"] {
+    color: var(--lms-text, #1d2125);
+    background: var(--lms-surface-2, #eef0f3);
+}
+
+.local-coderun-run:hover:not(:disabled),
+.local-coderun-toggle:hover {
+    background: var(--lms-surface-2, #eef0f3);
+}
+
+.local-coderun-run:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.local-coderun-run:focus-visible,
+.local-coderun-toggle:focus-visible,
+.local-coderun-text:focus-visible {
+    outline: 2px solid var(--lms-mark, #0f6cbf);
+    outline-offset: 2px;
+}
+
+.local-coderun-note,
+.local-coderun-help {
+    color: var(--lms-text-muted, #6a737b);
+    font-size: 0.875rem;
+}
+
+.local-coderun-field {
+    margin-top: 0.75rem;
+}
+
+.local-coderun-field[hidden],
+.local-coderun-result[hidden] {
+    display: none;
+}
+
+.local-coderun-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.local-coderun-text {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--lms-surface, #fff);
+    color: var(--lms-text, #1d2125);
+    border: 1px solid var(--lms-border-strong, #8f959e);
+    border-radius: var(--lms-radius-control, 8px);
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.875rem;
+    resize: vertical;
+}
+
+.local-coderun-result {
+    margin-top: 0.75rem;
+}
+
+.local-coderun-status {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.local-coderun-success .local-coderun-icon {
+    color: var(--lms-success, #357a32);
+}
+
+.local-coderun-warning .local-coderun-icon {
+    color: var(--lms-warning, #b35c00);
+}
+
+.local-coderun-danger .local-coderun-icon {
+    color: var(--lms-danger, #ca3120);
+}
+
+.local-coderun-icon {
+    display: inline-flex;
+    flex: none;
+}
+
+.local-coderun-icon-spin {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: local-coderun-spin 0.8s linear infinite;
+}
+
+@keyframes local-coderun-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .local-coderun-icon-spin {
+        animation: none;
+    }
+}
+
+.local-coderun-output {
+    max-height: 320px;
+    overflow: auto;
+    transition: opacity 0.15s;
+}
+
+.local-coderun-stale {
+    opacity: 0.5;
+}
+
+.local-coderun-block + .local-coderun-block {
+    margin-top: 0.5rem;
+}
+
+.local-coderun-blocklabel {
+    margin-bottom: 0.25rem;
+    color: var(--lms-text-muted, #6a737b);
+    font-size: 0.875rem;
+}
+
+.local-coderun-pre {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--lms-surface-2, #eef0f3);
+    color: var(--lms-text, #1d2125);
+    border-radius: var(--lms-radius-control, 8px);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Query results keep their columns aligned and scroll sideways instead of wrapping. The
+   scrollbar stays visible, even where the system hides scrollbars, so wide results look wide. */
+.local-coderun-sql .local-coderun-pre {
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: scroll;
+}
+
+.local-coderun-sql .local-coderun-pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.local-coderun-sql .local-coderun-pre::-webkit-scrollbar-thumb {
+    background: var(--lms-border-strong, #8f959e);
+    border-radius: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .local-coderun-sql .local-coderun-pre {
+        scrollbar-color: var(--lms-border-strong, #8f959e) transparent;
+    }
+}
+
+.local-coderun-stderr .local-coderun-pre {
+    border-left: 3px solid var(--lms-danger, #ca3120);
+}
+
+.local-coderun-empty .local-coderun-pre {
+    color: var(--lms-text-muted, #6a737b);
+    font-style: italic;
+}
