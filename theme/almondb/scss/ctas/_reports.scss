@@ -1,4 +1,4 @@
-// Teacher tables: the grader report, quiz results and assignment grading.
+// Teacher pages: the grader report, quiz results, assignment grading, quiz editing and the question bank.
 // These tables already scroll sideways, so cells that wrapped to fit the page only made every row taller.
 // Short values stay on one line and the columns that hold sentences get a readable minimum width.
 
@@ -73,5 +73,61 @@
 
     thead th {
         vertical-align: bottom;
+    }
+}
+
+// Quiz editing: the quiz plugin paints the page list, the question rows and the mark boxes with fixed light
+// greys and white, which leaves light text on light boxes in dark mode. The body id raises specificity above
+// the plugin's own rules.
+body#page-mod-quiz-edit {
+    .statusdisplay {
+        background-color: lms-tint(amber, 22%);
+        color: var(--lms-text);
+        border-radius: var(--lms-radius-control);
+    }
+
+    ul.slots li.section .content {
+        background-color: var(--lms-surface);
+        border: 1px solid var(--lms-border);
+        border-radius: var(--lms-radius-inner);
+    }
+
+    ul.slots li.section li.activity,
+    .section .activity .actions {
+        background: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    ul.slots li.section li.activity {
+        border-radius: var(--lms-radius-control);
+    }
+
+    ul.slots li.section li.activity .instancemaxmarkcontainer {
+        background: var(--lms-surface);
+        border-radius: var(--lms-radius-chip);
+    }
+
+    ul.slots li.activity div.activityinstance .questionname,
+    .question-bank-table .questionname,
+    .section-heading .instancesectioncontainer h3 {
+        color: var(--lms-text);
+    }
+
+    ul.slots li.activity div.activityinstance .questiontext {
+        color: var(--lms-text-muted);
+    }
+}
+
+// Question bank: core gives the table and its sortable column headers a fixed white background, and the
+// rows Bootstrap's light stripe.
+table.question-bank-table {
+    background-color: var(--lms-surface);
+
+    .qbank-sortable-column {
+        background-color: var(--lms-surface);
+    }
+
+    > tbody > tr.r1 {
+        background-color: var(--lms-surface);
     }
 }
