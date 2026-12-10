@@ -239,29 +239,45 @@ JS;
     }
 
     /**
-     * 01/12: landing sections under the home page hero (photo = hero slider image 1).
+     * The landing page: hero, a tour of the site beside screenshots, and a closing statement.
      *
      * @param \renderer_base $output
      * @return string
      */
     public static function landing_html(\renderer_base $output): string {
-        global $PAGE;
-        $image = $PAGE->theme->setting_file_url('sliderimage1', 'sliderimage1');
-        $features = [];
-        foreach (['pull_request', 'lock_clock', 'menu_book', 'smart_toy'] as $i => $icon) {
-            $n = $i + 1;
-            $features[] = [
-                'icon' => $icon,
-                'title' => get_string("ctaslandingf{$n}title", 'theme_almondb'),
-                'text' => get_string("ctaslandingf{$n}text", 'theme_almondb'),
+        $shot = function(string $name, string $alt, bool $eager = false) use ($output): array {
+            return [
+                'light' => $output->image_url("ctas/landing/{$name}-light", 'theme_almondb')->out(false),
+                'dark' => $output->image_url("ctas/landing/{$name}-dark", 'theme_almondb')->out(false),
+                'alt' => $alt,
+                'eager' => $eager,
+            ];
+        };
+        // The hero stacks are decoration (the tour below describes each screen), so they have no alt text.
+        $heroleft = [$shot('quizedit', '', true), $shot('course', '', true)];
+        $heroright = [$shot('courses', '', true), $shot('reports', '', true)];
+        $tour = [];
+        foreach (['code', 'exam', 'courses', 'reports', 'assistant'] as $i => $id) {
+            $tour[] = [
+                'id' => $id,
+                'title' => get_string("ctaslandingtour{$id}title", 'theme_almondb'),
+                'text' => get_string("ctaslandingtour{$id}text", 'theme_almondb'),
+                'flip' => $i % 2 === 1,
+                'shot' => $shot($id, get_string("ctaslandingtour{$id}alt", 'theme_almondb')),
             ];
         }
+        $logo = $output->get_logo_url();
         return $output->render_from_template('theme_almondb/ctas/landing', [
-            'imageurl' => $image ? (string) $image : '',
-            'features' => $features,
+            'logourl' => $logo ? $logo->out(false) : '',
+            'sealurl' => $output->image_url('ctas/ftu-seal', 'theme_almondb')->out(false),
+            'heroleft' => $heroleft,
+            'heroright' => $heroright,
+            'tour' => $tour,
             'loggedin' => isloggedin() && !isguestuser(),
             'loginurl' => get_login_url(),
             'dashboardurl' => (new \moodle_url('/my/'))->out(false),
+            'mycoursesurl' => (new \moodle_url('/my/courses.php'))->out(false),
+            'coursesurl' => (new \moodle_url('/course/'))->out(false),
         ]);
     }
 

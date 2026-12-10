@@ -1,0 +1,400 @@
+// CTAS: the landing page (templates/ctas/landing). One canvas from the hero to the footer, with no bands:
+// the page colour runs behind everything, and the only colour is a soft light of one logo hue behind each
+// screenshot. The screenshots are the site itself, in the version that matches the colour mode.
+
+$ctas-landing-max: 1200px;
+$ctas-landing-pad: clamp(1rem, 3vw, 2.5rem);
+
+.ctas-landing {
+    --ctas-shot-line: rgba(17, 17, 19, .10);
+    --ctas-shot-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 32px 64px -32px rgba(17, 17, 19, .38);
+    --ctas-glow-strength: .20;
+
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    color: var(--lms-text);
+}
+
+[data-theme="dark"] .ctas-landing {
+    --ctas-shot-line: rgba(255, 255, 255, .10);
+    --ctas-shot-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 32px 64px -32px rgba(0, 0, 0, .85);
+    --ctas-glow-strength: .28;
+}
+
+// --- Screenshots ---
+
+.ctas-shot {
+    display: block;
+    overflow: hidden;
+    background-color: var(--lms-surface);
+    border: 1px solid var(--ctas-shot-line);
+    border-radius: 12px;
+    box-shadow: var(--ctas-shot-shadow);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .ctas-shot-dark {
+        display: none;
+    }
+}
+
+[data-theme="dark"] .ctas-shot {
+    .ctas-shot-light {
+        display: none;
+    }
+
+    .ctas-shot-dark {
+        display: block;
+    }
+}
+
+// A soft light of one logo hue behind a screenshot. The hue is set per place with --ctas-glow-color.
+@mixin ctas-glow($inset: -18%) {
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $inset;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(closest-side, var(--ctas-glow-color), transparent);
+        opacity: var(--ctas-glow-strength);
+        filter: blur(24px);
+    }
+}
+
+// --- Hero: the college and the system between two stacks of screenshots ---
+
+.ctas-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+    min-height: min(calc(100svh - #{$navbar-height}), 880px);
+    padding: clamp(2.5rem, 6vh, 5rem) $ctas-landing-pad;
+}
+
+.ctas-hero-text {
+    grid-column: 2;
+    text-align: center;
+}
+
+.ctas-hero-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 $ctas-sp-24;
+}
+
+.ctas-hero-logo {
+    width: auto;
+    height: 34px;
+}
+
+.ctas-hero-rule {
+    width: 1px;
+    height: 30px;
+    background-color: var(--lms-border-strong);
+    opacity: .6;
+}
+
+.ctas-hero-seal {
+    width: 44px;
+    height: 44px;
+}
+
+.ctas-hero-college {
+    margin: 0 0 $ctas-sp-16;
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--lms-text-muted);
+    text-wrap: balance;
+}
+
+.ctas-hero-title {
+    margin: 0 0 $ctas-sp-24;
+    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.5rem);
+    font-weight: 680;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    color: var(--lms-text);
+    text-wrap: balance;
+}
+
+.ctas-hero-lead {
+    max-width: 32em;
+    margin: 0 auto $ctas-sp-32;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--lms-text-muted);
+    text-wrap: pretty;
+}
+
+.ctas-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $ctas-sp-12;
+}
+
+.ctas-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 $ctas-sp-24;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+    &:focus-visible {
+        outline: 2px solid var(--lms-mark);
+        outline-offset: 3px;
+    }
+}
+
+.ctas-pill-ink {
+    background-color: var(--lms-action);
+    color: var(--lms-on-action) !important;
+
+    &:hover,
+    &:focus {
+        background-color: var(--lms-action-hover);
+    }
+}
+
+.ctas-pill-line {
+    border-color: var(--lms-border-strong);
+    color: var(--lms-text) !important;
+
+    &:hover,
+    &:focus {
+        border-color: var(--lms-text);
+        background-color: var(--lms-surface);
+    }
+}
+
+// Each stack holds two screenshots: the first sits behind, tilted away, and the second in front. The tilt
+// uses the "rotate" property so the entrance can move them with "translate" without undoing it.
+.ctas-hero-stack {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1 / 1;
+
+    .ctas-shot {
+        position: absolute;
+        width: 92%;
+    }
+
+    @include ctas-glow(-10%);
+}
+
+.ctas-hero-stack-left {
+    --ctas-glow-color: #{$ctas-logo-red};
+
+    .ctas-shot:nth-child(1) {
+        top: 6%;
+        right: 20%;
+        rotate: -5deg;
+    }
+
+    .ctas-shot:nth-child(2) {
+        right: 0;
+        bottom: 12%;
+        rotate: 2deg;
+    }
+}
+
+.ctas-hero-stack-right {
+    --ctas-glow-color: #{$ctas-logo-green};
+
+    .ctas-shot:nth-child(1) {
+        top: 6%;
+        left: 20%;
+        rotate: 5deg;
+    }
+
+    .ctas-shot:nth-child(2) {
+        bottom: 12%;
+        left: 0;
+        rotate: -2deg;
+    }
+}
+
+// The one moment of motion on the page: the screenshots settle into place when it opens.
+@keyframes ctas-settle {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+}
+
+.ctas-hero-stack .ctas-shot {
+    animation: ctas-settle .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.ctas-hero-stack .ctas-shot:nth-child(2) {
+    animation-delay: .12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ctas-hero-stack .ctas-shot {
+        animation: none;
+    }
+}
+
+// --- Tour: one part of the site per row, the screenshot alternating left and right ---
+
+.ctas-tour {
+    max-width: $ctas-landing-max + 80px;
+    margin: 0 auto;
+    padding: 0 $ctas-landing-pad;
+}
+
+.ctas-tour-row {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(3rem, 8vw, 7rem) 0;
+}
+
+.ctas-tour-flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+    .ctas-tour-figure {
+        order: 2;
+    }
+}
+
+.ctas-tour-figure {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+
+    @include ctas-glow;
+}
+
+.ctas-tour-code { --ctas-glow-color: #{$ctas-logo-blue}; }
+.ctas-tour-exam { --ctas-glow-color: #{$ctas-logo-red}; }
+.ctas-tour-courses { --ctas-glow-color: #{$ctas-logo-cyan}; }
+.ctas-tour-reports { --ctas-glow-color: #{$ctas-logo-green}; }
+.ctas-tour-assistant { --ctas-glow-color: #{$ctas-logo-blue}; }
+
+.ctas-tour-title {
+    margin: 0 0 $ctas-sp-16;
+    font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+    font-weight: 680;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    color: var(--lms-text);
+    text-wrap: balance;
+}
+
+.ctas-tour-body {
+    max-width: 30em;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--lms-text-muted);
+    text-wrap: pretty;
+}
+
+// --- Closing statement ---
+
+.ctas-closing {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 7rem) $ctas-landing-pad clamp(4rem, 10vw, 8rem);
+    text-align: center;
+
+    .ctas-hero-actions {
+        margin-top: $ctas-sp-32;
+    }
+}
+
+.ctas-closing-title {
+    margin: 0 0 $ctas-sp-16;
+    font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+    font-weight: 680;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--lms-text);
+    text-wrap: balance;
+}
+
+.ctas-closing-text {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--lms-text-muted);
+    text-wrap: pretty;
+}
+
+// --- Smaller screens ---
+
+// Below lg the text comes first and one stack sits under it, centred.
+@include media-breakpoint-down(md) {
+    .ctas-hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .ctas-hero-text {
+        grid-column: 1;
+    }
+
+    .ctas-hero-stack-left {
+        display: none;
+    }
+
+    .ctas-hero-stack-right {
+        width: min(36rem, 100%);
+        margin: 0 auto;
+        aspect-ratio: 16 / 12;
+    }
+}
+
+// Below md each tour row stacks: the text, then its screenshot.
+@include media-breakpoint-down(sm) {
+    .ctas-tour-row,
+    .ctas-tour-flip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $ctas-sp-24;
+        padding: $ctas-sp-48 0;
+    }
+
+    .ctas-tour-figure,
+    .ctas-tour-flip .ctas-tour-figure {
+        order: 2;
+    }
+
+    .ctas-hero-lockup {
+        gap: 10px;
+    }
+
+    .ctas-hero-logo {
+        height: 28px;
+    }
+
+    .ctas-hero-seal {
+        width: 38px;
+        height: 38px;
+    }
+
+    .ctas-hero-lead {
+        font-size: 1.0625rem;
+    }
+
+    .ctas-hero-actions .ctas-pill {
+        flex: 1 1 100%;
+    }
+}

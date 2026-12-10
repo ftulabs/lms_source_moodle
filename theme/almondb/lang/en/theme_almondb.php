@@ -676,22 +676,30 @@ $string['ctasparticipants'] = 'Participants: {$a}';
 
 // CTAS (01/12): navbar search + landing page under the home page hero.
 $string['ctassearchcourses'] = 'Search courses';
-$string['ctaslandingabouttitle'] = 'About CTAS LMS';
-$string['ctaslandingabouttext'] = 'CTAS LMS is the learning management system of the College of Technology and Applied Sciences, Foreign Trade University. It brings teaching and learning into one place: lecturers publish course materials, assignments and announcements, and students follow their courses, submit work and receive feedback. The platform also runs secure online quizzes and exams, and grades programming assignments automatically in C, C++, Java, Python and SQL.';
-$string['ctaslandingphotoalt'] = 'Lecturers and staff of the College of Technology and Applied Sciences at a faculty seminar';
-$string['ctaslandingfeaturestitle'] = 'What you can do';
-$string['ctaslandingf1title'] = 'Automated code grading';
-$string['ctaslandingf1text'] = 'Programming answers are tested and graded instantly, with feedback on every test case.';
-$string['ctaslandingf2title'] = 'Secure online exams';
-$string['ctaslandingf2text'] = 'Timed quizzes and exams with Safe Exam Browser support.';
-$string['ctaslandingf3title'] = 'Course materials anytime';
-$string['ctaslandingf3text'] = 'Slides, readings and recordings available on any device, day or night.';
-$string['ctaslandingf4title'] = 'AI assistant for teachers';
-$string['ctaslandingf4text'] = 'Helps lecturers browse and set up course templates faster.';
-$string['ctaslandingctatitle'] = 'Ready to start learning?';
-$string['ctaslandingctatext'] = 'Sign in with your FTU email to see your courses.';
+$string['ctaslandingabouttitle'] = 'One place for teaching and learning at CTAS';
+$string['ctaslandingabouttext'] = 'Lecturers publish course materials, assignments and announcements, and students follow their courses, submit work and receive feedback. The same site runs supervised quizzes and exams and grades programs in C, C++, Java, Python and SQL.';
+$string['ctaslandingbrowse'] = 'Browse courses';
+$string['ctaslandingcollege'] = 'College of Technology and Applied Sciences, Foreign Trade University';
+$string['ctaslandingdashboard'] = 'Go to dashboard';
+$string['ctaslandinglead'] = 'Course materials, assignments, exams and automatic grading of programs, for CTAS students and lecturers.';
 $string['ctaslandinglogin'] = 'Log in with FTU email';
-$string['ctaslandingdashboard'] = 'Go to Dashboard';
+$string['ctaslandingsealalt'] = 'Foreign Trade University';
+$string['ctaslandingtitle'] = 'CTAS Learning Management System';
+$string['ctaslandingtourassistantalt'] = 'The assistant panel open beside a course page';
+$string['ctaslandingtourassistanttext'] = 'Lecturers ask the assistant to find a page in their course or to set up a new course from a template, without leaving the page they are on.';
+$string['ctaslandingtourassistanttitle'] = 'An assistant for lecturers';
+$string['ctaslandingtourcodealt'] = 'A Python question after Check, with each test case marked as passed';
+$string['ctaslandingtourcodetext'] = 'Write a program, press Check and see each test case pass or fail within seconds. Python, C, C++, Java and SQL run on the college\'s own grading servers.';
+$string['ctaslandingtourcodetitle'] = 'Programs graded as you submit them';
+$string['ctaslandingtourcoursesalt'] = 'Course search results listing this term\'s courses';
+$string['ctaslandingtourcoursestext'] = 'Every course you teach or take, with its materials, deadlines and grades, on a laptop or a phone.';
+$string['ctaslandingtourcoursestitle'] = 'All your courses in one place';
+$string['ctaslandingtourexamalt'] = 'A quiz in progress, with the question navigation beside it';
+$string['ctaslandingtourexamtext'] = 'Timed quizzes and exams keep a clean, familiar layout, and supervised tests run in Safe Exam Browser.';
+$string['ctaslandingtourexamtitle'] = 'Quizzes and exams';
+$string['ctaslandingtourreportsalt'] = 'A chart of how many students reached each grade range in a quiz';
+$string['ctaslandingtourreportstext'] = 'Grade reports, attempt reviews and question statistics show lecturers where a class is doing well and where it needs help.';
+$string['ctaslandingtourreportstitle'] = 'Results lecturers can read at a glance';
 
 // CTAS (01/12): course search page.
 $string['ctassearchresult'] = '{$a->count} result for “{$a->search}”';

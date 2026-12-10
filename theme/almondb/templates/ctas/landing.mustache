@@ -17,63 +17,82 @@
 {{!
     @template theme_almondb/ctas/landing
 
-    CTAS (01/12): landing under the home page hero (About, features, log-in). ctas_ui::landing_html().
+    CTAS: the landing page on one canvas. The hero names the college and the system between two stacks of
+    screenshots, then a tour shows each part of the site beside a screenshot of it, alternating sides, and a
+    closing statement repeats the way in. Every screenshot has a light and a dark version, and the one that
+    matches the colour mode is shown. Built by ctas_ui::landing_html().
 
     Example context (json):
     {
-        "imageurl": "https://example.com/hero.jpg",
-        "features": [
-            {"icon": "pull_request", "title": "Automated code grading", "text": "Programming answers are tested and graded instantly."}
+        "logourl": "https://example.com/ctas.png",
+        "sealurl": "https://example.com/ftu.png",
+        "heroleft": [{"light": "a.jpg", "dark": "a-dark.jpg", "alt": ""}],
+        "heroright": [{"light": "b.jpg", "dark": "b-dark.jpg", "alt": ""}],
+        "tour": [
+            {"id": "code", "title": "Automated code grading", "text": "Programs are tested on every case.",
+             "flip": false, "shot": {"light": "c.jpg", "dark": "c-dark.jpg", "alt": "A graded Python question"}}
         ],
         "loggedin": false,
         "loginurl": "https://example.com/login/index.php",
-        "dashboardurl": "https://example.com/my/"
+        "dashboardurl": "https://example.com/my/",
+        "mycoursesurl": "https://example.com/my/courses.php",
+        "coursesurl": "https://example.com/course/"
     }
 }}
 <div class="ctas-landing">
-    <section class="ctas-landing-about" aria-labelledby="ctas-landing-about-title">
-        <div class="container">
-            <div class="ctas-landing-about-grid{{^imageurl}} ctas-landing-noimage{{/imageurl}}">
-                {{#imageurl}}
-                <img class="ctas-landing-photo" src="{{imageurl}}" alt="{{#str}}ctaslandingphotoalt, theme_almondb{{/str}}" loading="lazy">
-                {{/imageurl}}
-                <div>
-                    <h2 id="ctas-landing-about-title" class="ctas-landing-title">{{#str}}ctaslandingabouttitle, theme_almondb{{/str}}</h2>
-                    <p class="ctas-landing-lead">{{#str}}ctaslandingabouttext, theme_almondb{{/str}}</p>
-                </div>
-            </div>
+    <section class="ctas-hero" aria-labelledby="ctas-hero-title">
+        <div class="ctas-hero-stack ctas-hero-stack-left" aria-hidden="true">
+            {{#heroleft}}{{> theme_almondb/ctas/landing_shot }}{{/heroleft}}
         </div>
-    </section>
-
-    <section class="ctas-landing-features" aria-labelledby="ctas-landing-features-title">
-        <div class="container">
-            <h2 id="ctas-landing-features-title" class="ctas-landing-title">{{#str}}ctaslandingfeaturestitle, theme_almondb{{/str}}</h2>
-            <ul class="ctas-landing-feature-list">
-                {{#features}}
-                <li class="ctas-landing-feature">
-                    <span class="ctas-ms-glyph ctas-landing-feature-icon" aria-hidden="true">{{icon}}</span>
-                    <h3 class="ctas-landing-feature-title">{{title}}</h3>
-                    <p class="ctas-landing-feature-text">{{text}}</p>
-                </li>
-                {{/features}}
-            </ul>
-        </div>
-    </section>
-
-    <section class="ctas-landing-cta" aria-labelledby="ctas-landing-cta-title">
-        <div class="container">
-            <div class="ctas-landing-cta-box">
-                <div>
-                    <h2 id="ctas-landing-cta-title" class="ctas-landing-title">{{#str}}ctaslandingctatitle, theme_almondb{{/str}}</h2>
-                    <p class="ctas-landing-cta-text">{{#str}}ctaslandingctatext, theme_almondb{{/str}}</p>
-                </div>
+        <div class="ctas-hero-text">
+            <p class="ctas-hero-lockup">
+                <img class="ctas-hero-logo" src="{{logourl}}" alt="CTAS">
+                <span class="ctas-hero-rule" aria-hidden="true"></span>
+                <img class="ctas-hero-seal" src="{{sealurl}}" alt="{{#str}}ctaslandingsealalt, theme_almondb{{/str}}">
+            </p>
+            <p class="ctas-hero-college">{{#str}}ctaslandingcollege, theme_almondb{{/str}}</p>
+            <h1 id="ctas-hero-title" class="ctas-hero-title">{{#str}}ctaslandingtitle, theme_almondb{{/str}}</h1>
+            <p class="ctas-hero-lead">{{#str}}ctaslandinglead, theme_almondb{{/str}}</p>
+            <div class="ctas-hero-actions">
                 {{^loggedin}}
-                <a class="btn btn-primary ctas-landing-btn" href="{{loginurl}}">{{#str}}ctaslandinglogin, theme_almondb{{/str}}</a>
+                <a class="ctas-pill ctas-pill-ink" href="{{loginurl}}">{{#str}}ctaslandinglogin, theme_almondb{{/str}}</a>
+                <a class="ctas-pill ctas-pill-line" href="{{coursesurl}}">{{#str}}ctaslandingbrowse, theme_almondb{{/str}}</a>
                 {{/loggedin}}
                 {{#loggedin}}
-                <a class="btn btn-primary ctas-landing-btn" href="{{dashboardurl}}">{{#str}}ctaslandingdashboard, theme_almondb{{/str}}</a>
+                <a class="ctas-pill ctas-pill-ink" href="{{dashboardurl}}">{{#str}}ctaslandingdashboard, theme_almondb{{/str}}</a>
+                <a class="ctas-pill ctas-pill-line" href="{{mycoursesurl}}">{{#str}}mycourses, core{{/str}}</a>
                 {{/loggedin}}
             </div>
+        </div>
+        <div class="ctas-hero-stack ctas-hero-stack-right" aria-hidden="true">
+            {{#heroright}}{{> theme_almondb/ctas/landing_shot }}{{/heroright}}
+        </div>
+    </section>
+
+    <div class="ctas-tour">
+        {{#tour}}
+        <section class="ctas-tour-row ctas-tour-{{id}}{{#flip}} ctas-tour-flip{{/flip}}" aria-labelledby="ctas-tour-{{id}}">
+            <figure class="ctas-tour-figure">
+                {{#shot}}{{> theme_almondb/ctas/landing_shot }}{{/shot}}
+            </figure>
+            <div class="ctas-tour-text">
+                <h2 id="ctas-tour-{{id}}" class="ctas-tour-title">{{title}}</h2>
+                <p class="ctas-tour-body">{{text}}</p>
+            </div>
+        </section>
+        {{/tour}}
+    </div>
+
+    <section class="ctas-closing" aria-labelledby="ctas-closing-title">
+        <h2 id="ctas-closing-title" class="ctas-closing-title">{{#str}}ctaslandingabouttitle, theme_almondb{{/str}}</h2>
+        <p class="ctas-closing-text">{{#str}}ctaslandingabouttext, theme_almondb{{/str}}</p>
+        <div class="ctas-hero-actions">
+            {{^loggedin}}
+            <a class="ctas-pill ctas-pill-ink" href="{{loginurl}}">{{#str}}ctaslandinglogin, theme_almondb{{/str}}</a>
+            {{/loggedin}}
+            {{#loggedin}}
+            <a class="ctas-pill ctas-pill-ink" href="{{dashboardurl}}">{{#str}}ctaslandingdashboard, theme_almondb{{/str}}</a>
+            {{/loggedin}}
         </div>
     </section>
 </div>
