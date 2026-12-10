@@ -35,9 +35,10 @@ body.pagelayout-login {
     background: var(--lms-surface-2) center / cover no-repeat;
 }
 
-// The id keeps this ahead of the vendor "#page" rule, which adds a 70px top margin for a navbar this
-// page does not have and lets the panel grow to its content's width.
-#page.ctas-login-panel {
+// Two ids and two classes keep this ahead of the vendor rules "#page-wrapper #page:not(.drawers)" and
+// "#page-wrapper #page #page-content": they add a 70px top margin for a navbar this page does not have,
+// let the panel grow to its content's width and stretch the content to the full height.
+#page-wrapper.ctas-login-page #page.ctas-login-panel {
     display: flex;
     flex: 1 1 50%;
     align-items: center;
@@ -46,8 +47,8 @@ body.pagelayout-login {
     margin: 0;
     padding: $ctas-sp-32 $ctas-gutter-sm;
 
-    // Boost lays #page out as a column whose content grows to the full height; without the growth the
-    // panel's centring puts the form in the middle of the screen.
+    // Boost lays #page out as a column; without the content's growth the centring puts the form in the
+    // middle of the screen.
     > #page-content {
         flex: 0 1 auto;
         width: 100%;
@@ -75,7 +76,7 @@ body.pagelayout-login {
         display: block;
     }
 
-    #page.ctas-login-panel {
+    #page-wrapper.ctas-login-page #page.ctas-login-panel {
         flex-basis: 50%;
         padding: $ctas-sp-48;
     }
