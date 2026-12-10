@@ -95,6 +95,119 @@ class ctas_ui {
      *
      * @return string
      */
+    /**
+     * Inline script that recolours Moodle's Chart.js charts to the CTAS palette.
+     *
+     * @return string script tag
+     */
+    public static function chart_script(): string {
+        // Moodle draws charts with Chart.js in its default purple and orange, with grey labels and grid lines
+        // that disappear in dark mode. This recolours every chart once Chart.js has drawn it, and again when
+        // the colour mode changes. Series take the logo's hues, darkened in light mode and lightened in dark
+        // mode so each keeps 3:1 contrast with the page; axes and legend take the text and border colours.
+        $js = <<<'JS'
+(function() {
+    var SERIES = {
+        light: ['#2860D0', '#B02323', '#2E8B47', '#1F7FC0', '#5A5A63', '#7A4FB0', '#B0651A', '#8A8A93'],
+        dark: ['#7FA6F2', '#E27070', '#6CCB82', '#7CC8F5', '#C9C9CF', '#B593E6', '#E8A15C', '#8A8A93']
+    };
+    var root = document.documentElement;
+    var cssVar = function(name) {
+        return getComputedStyle(root).getPropertyValue(name).trim();
+    };
+    var restyle = function(Chart, chart) {
+        var colours = SERIES[root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'];
+        var text = cssVar('--lms-text');
+        var muted = cssVar('--lms-text-muted');
+        var border = cssVar('--lms-border');
+        chart.data.datasets.forEach(function(set, i) {
+            var colour = Array.isArray(set.backgroundColor)
+                ? set.backgroundColor.map(function(c, j) {
+                    return colours[j % colours.length];
+                })
+                : colours[i % colours.length];
+            set.backgroundColor = colour;
+            set.borderColor = colour;
+        });
+        // Moodle writes resolved colours into each chart's config, so the defaults alone do not reach the
+        // axes. Only primitive values are assigned: replacing the option objects breaks Chart.js's proxies.
+        Chart.defaults.color = muted;
+        Chart.defaults.borderColor = border;
+        var options = chart.config.options || {};
+        Object.keys(options.scales || {}).forEach(function(key) {
+            var scale = options.scales[key];
+            if (scale.ticks) {
+                scale.ticks.color = muted;
+            }
+            if (scale.grid) {
+                scale.grid.color = border;
+            }
+            if (scale.border) {
+                scale.border.color = border;
+            }
+            if (scale.title) {
+                scale.title.color = muted;
+            }
+        });
+        var plugins = options.plugins || {};
+        if (plugins.legend && plugins.legend.labels) {
+            plugins.legend.labels.color = text;
+        }
+        if (plugins.title) {
+            plugins.title.color = text;
+        }
+        chart.update('none');
+    };
+    var each = function(callback) {
+        if (!window.require || !document.querySelector('.chart-area canvas')) {
+            return;
+        }
+        window.require(['core/chartjs'], function(Chart) {
+            document.querySelectorAll('.chart-area canvas').forEach(function(canvas) {
+                var chart = Chart.getChart && Chart.getChart(canvas);
+                if (chart) {
+                    callback(Chart, chart, canvas);
+                }
+            });
+        });
+    };
+    // Chart.js draws a little after its canvas appears without touching the DOM again, so keep looking
+    // for a few seconds while an unstyled canvas remains.
+    var tries = 0;
+    var styleNew = function() {
+        each(function(Chart, chart, canvas) {
+            if (canvas.getAttribute('data-ctas-styled') !== '1') {
+                canvas.setAttribute('data-ctas-styled', '1');
+                restyle(Chart, chart);
+            }
+        });
+        if (document.querySelector('.chart-area canvas:not([data-ctas-styled])') && tries++ < 20) {
+            setTimeout(styleNew, 300);
+        }
+    };
+    var pending = null;
+    var schedule = function() {
+        clearTimeout(pending);
+        pending = setTimeout(styleNew, 150);
+    };
+    if (window.MutationObserver) {
+        new MutationObserver(function(records) {
+            var theme = records.some(function(r) {
+                return r.type === 'attributes';
+            });
+            if (theme) {
+                each(restyle);
+            } else {
+                schedule();
+            }
+        }).observe(root, {attributes: true, attributeFilter: ['data-theme'], childList: true, subtree: true});
+    }
+    window.addEventListener('load', schedule);
+})();
+JS;
+        return \html_writer::script($js);
+    }
+
     public static function ui_script(): string {
         $labels = json_encode([
             'today' => get_string('ctasduetoday', 'theme_almondb'),

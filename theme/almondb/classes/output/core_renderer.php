@@ -78,7 +78,7 @@ class core_renderer extends \core_renderer {
      * @return string
      */
     public function standard_head_html() {
-        return ctas_ui::head_script() . ctas_ui::ui_script() . parent::standard_head_html();
+        return ctas_ui::head_script() . ctas_ui::ui_script() . ctas_ui::chart_script() . parent::standard_head_html();
     }
 
     /**
