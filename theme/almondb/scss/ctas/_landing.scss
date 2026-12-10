@@ -118,7 +118,7 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
 
 .ctas-hero-title {
     margin: 0 0 $ctas-sp-24;
-    font-size: unquote("clamp(2.5rem, 1.3rem + 3.6vw, 4.5rem)");
+    font-size: unquote("clamp(2.5rem, 1.3rem + 3.6vw, 4rem)");
     font-weight: 680;
     line-height: 1.02;
     letter-spacing: -.04em;
@@ -182,16 +182,18 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
     }
 }
 
-// Each stack holds two screenshots: the first sits behind, tilted away, and the second in front. The tilt
-// uses the "rotate" property so the entrance can move them with "translate" without undoing it.
+// Each stack holds two screenshots, wider than their column so they run off the edge of the page: the first
+// sits behind, tilted away, and the second in front, beside the text. The tilt uses the "rotate" property so
+// the entrance can move them with "translate" without undoing it.
 .ctas-hero-stack {
     position: relative;
     isolation: isolate;
-    aspect-ratio: 1 / 1;
+    align-self: stretch;
+    min-height: 30rem;
 
     .ctas-shot {
         position: absolute;
-        width: 92%;
+        width: unquote("min(160%, 48rem)");
     }
 
     @include ctas-glow(-10%);
@@ -201,14 +203,14 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
     --ctas-glow-color: #{$ctas-logo-red};
 
     .ctas-shot:nth-child(1) {
-        top: 6%;
-        right: 20%;
+        top: 8%;
+        right: 28%;
         rotate: -5deg;
     }
 
     .ctas-shot:nth-child(2) {
         right: 0;
-        bottom: 12%;
+        bottom: 10%;
         rotate: 2deg;
     }
 }
@@ -217,13 +219,13 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
     --ctas-glow-color: #{$ctas-logo-green};
 
     .ctas-shot:nth-child(1) {
-        top: 6%;
-        left: 20%;
+        top: 8%;
+        left: 28%;
         rotate: 5deg;
     }
 
     .ctas-shot:nth-child(2) {
-        bottom: 12%;
+        bottom: 10%;
         left: 0;
         rotate: -2deg;
     }
@@ -341,8 +343,9 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
 
 // --- Smaller screens ---
 
-// Below lg the text comes first and one stack sits under it, centred.
-@include media-breakpoint-down(md) {
+// Below xl the side columns get too narrow for a readable screenshot, so the text comes first and one stack
+// sits under it, centred, at a fixed shape.
+@include media-breakpoint-down(lg) {
     .ctas-hero {
         grid-template-columns: minmax(0, 1fr);
         min-height: 0;
@@ -357,9 +360,23 @@ $ctas-landing-pad: unquote("clamp(1rem, 3vw, 2.5rem)");
     }
 
     .ctas-hero-stack-right {
-        width: unquote("min(36rem, 100%)");
+        width: unquote("min(40rem, 100%)");
+        min-height: 0;
         margin: 0 auto;
         aspect-ratio: 16 / 12;
+
+        .ctas-shot {
+            width: 84%;
+        }
+
+        .ctas-shot:nth-child(1) {
+            top: 4%;
+            left: 16%;
+        }
+
+        .ctas-shot:nth-child(2) {
+            bottom: 8%;
+        }
     }
 }
 
