@@ -133,6 +133,17 @@ class core_renderer extends \core_renderer {
     }
 
     /**
+     * CTAS: courses without an uploaded image get a generated cover (code or a chart, the teacher's picture
+     * and the course name) instead of core's colour pattern.
+     *
+     * @param int $id course id
+     * @return string image URL
+     */
+    public function get_generated_image_for_id($id) {
+        return ctas_courseimage::url((int) $id);
+    }
+
+    /**
      * CTAS: login form. Same context as core, plus a flag on Google sign-in so the template can show
      * the Google mark (issuers configured without an image would otherwise show a bare name).
      *

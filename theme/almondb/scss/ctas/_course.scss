@@ -140,7 +140,17 @@
     display: none;
 }
 
-.course-listitem .col-md-2:has(> a > [style*="data:image/svg"]) {
+// Generated covers (theme courseimage.php: a drawing, the teacher's picture and the course name) show on
+// the cards at their own 8:3 shape, so nothing is cropped. List rows keep mint's image-free layout.
+.course-card .card-img-top[style*="courseimage.php"] {
+    height: auto;
+    aspect-ratio: 8 / 3;
+    background-position: center;
+    background-size: cover;
+}
+
+.course-listitem .col-md-2:has(> a > [style*="data:image/svg"]),
+.course-listitem .col-md-2:has(> a > [style*="courseimage.php"]) {
     display: none !important;
 
     + .col-md-9 {
