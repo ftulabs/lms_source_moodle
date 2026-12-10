@@ -116,3 +116,14 @@
 #block20 .social-links li {
     background: var(--lms-surface-2);
 }
+
+// Exam pages show only the exam: the contact footer is hidden while a student takes, submits or reviews
+// an attempt, and in question preview.
+#page-mod-quiz-attempt,
+#page-mod-quiz-summary,
+#page-mod-quiz-review,
+#page-question-bank-previewquestion-preview {
+    #page-footer-frontpage {
+        display: none;
+    }
+}
