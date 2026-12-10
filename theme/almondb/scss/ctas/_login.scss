@@ -31,11 +31,13 @@ body.pagelayout-login {
 
 .ctas-login-art {
     display: none;
-    flex: 1 1 50%;
+    flex: 0 0 50%;
     background: var(--lms-surface-2) center / cover no-repeat;
 }
 
-.ctas-login-panel {
+// The id keeps this ahead of the vendor "#page" rule, which adds a 70px top margin for a navbar this
+// page does not have and lets the panel grow to its content's width.
+#page.ctas-login-panel {
     display: flex;
     flex: 1 1 50%;
     align-items: center;
@@ -43,6 +45,13 @@ body.pagelayout-login {
     min-width: 0;
     margin: 0;
     padding: $ctas-sp-32 $ctas-gutter-sm;
+
+    // Boost lays #page out as a column whose content grows to the full height; without the growth the
+    // panel's centring puts the form in the middle of the screen.
+    > #page-content {
+        flex: 0 1 auto;
+        width: 100%;
+    }
 
     .login-wrapper {
         display: block;
@@ -66,7 +75,8 @@ body.pagelayout-login {
         display: block;
     }
 
-    .ctas-login-panel {
+    #page.ctas-login-panel {
+        flex-basis: 50%;
         padding: $ctas-sp-48;
     }
 }
