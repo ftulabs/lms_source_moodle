@@ -462,3 +462,34 @@ $ctas-participants-search-w: 560px;
         border-radius: var(--lms-radius-control);
     }
 }
+
+// Filter actions: each button keeps its label on one line. On phones "Add condition" takes its own row
+// and the two other buttons share the next one.
+#{$ctas-not-exam} .filter-group [data-filterregion="actions"] {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $ctas-sp-8;
+
+    .btn {
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+
+    [data-filteraction="add"] {
+        margin-right: auto !important;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    #{$ctas-not-exam} .filter-group [data-filterregion="actions"] {
+        [data-filteraction="add"] {
+            flex: 1 0 100%;
+            text-align: left;
+        }
+
+        [data-filteraction="reset"],
+        [data-filteraction="apply"] {
+            flex: 1 1 0;
+        }
+    }
+}
