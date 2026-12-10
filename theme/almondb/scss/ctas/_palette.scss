@@ -28,6 +28,28 @@ h1, h2, h3, h4, h5, h6,
     color: var(--lms-text-muted) !important;
 }
 
+// Core colours hidden and suspended items with a grey compiled from the light palette, which is
+// unreadable on the dark background.
+#{$ctas-not-exam} {
+    a.dimmed,
+    a.dimmed:link,
+    a.dimmed:visited,
+    a.dimmed_text,
+    a.dimmed_text:link,
+    a.dimmed_text:visited,
+    .dimmed_text a,
+    .dimmed_text a:link,
+    .dimmed_text a:visited,
+    .usersuspended,
+    .usersuspended a,
+    .usersuspended a:link,
+    .usersuspended a:visited,
+    .dimmed_category,
+    .dimmed_category a {
+        color: var(--lms-text-muted);
+    }
+}
+
 hr,
 .border,
 .border-top,
@@ -42,6 +64,22 @@ a {
 
     &:hover {
         color: var(--lms-primary);
+    }
+}
+
+// The vendor theme gives focused links Bootstrap's near-black text on a transparent background, which
+// vanishes on the dark surfaces. A focused link keeps its own colour; the focus ring marks it.
+#{$ctas-not-exam} {
+    .aalink,
+    a.autolink,
+    #page-footer a:not([class]),
+    .arrow_link,
+    a:not([class]),
+    .activityinstance > a {
+        &.focus,
+        &:focus {
+            color: var(--lms-primary);
+        }
     }
 }
 

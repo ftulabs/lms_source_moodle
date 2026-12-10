@@ -86,7 +86,10 @@
     color: var(--lms-text);
 }
 
-.courseindex .courseindex-item.pageitem {
+// Core colours the current item white for its blue background, with a more specific rule when the
+// activity is hidden (.dimmed); both need our text colour on the grey background.
+.courseindex .courseindex-item.pageitem,
+.courseindex .courseindex-item.dimmed.pageitem {
     background-color: var(--lms-surface-2);
     color: var(--lms-text);
     box-shadow: inset 3px 0 0 var(--lms-primary);
@@ -228,7 +231,8 @@
     }
 }
 
-.courseindex .courseindex-item.pageitem {
+.courseindex .courseindex-item.pageitem,
+.courseindex .courseindex-item.dimmed.pageitem {
     &:hover,
     &:focus,
     &:focus-within {
