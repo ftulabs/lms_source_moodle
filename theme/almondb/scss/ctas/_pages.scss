@@ -105,20 +105,16 @@
 // ============================================================================
 // Assignment
 // ============================================================================
-// Attachment rows: the file name and its date used to be floated left (min-width 300px) and right, so on a
-// phone the date dropped onto its own right-aligned line. Now the date follows the name and wraps under it.
+// Attachment rows: the file name and its date used to be floated left (min-width 300px) and right. At every
+// width the name now takes its own line and the date sits under it.
 .path-mod-assign {
     div.fileuploadsubmission,
     div.fileuploadsubmissiontime {
-        display: inline-block;
+        display: block;
         float: none;
         min-width: 0;
         max-width: 100%;
         overflow-wrap: anywhere;
-    }
-
-    div.fileuploadsubmission {
-        margin-right: $ctas-sp-16;
     }
 
     div.fileuploadsubmissiontime {
@@ -126,9 +122,14 @@
         color: var(--lms-text-muted);
     }
 
-    // The YUI tree puts each row in a table cell that never wraps.
+    // The YUI tree puts each row in a table that shrinks to its content, so long names wrapped early.
+    .ygtvitem > table {
+        width: 100%;
+    }
+
     .ygtvitem .ygtvhtml,
     .ygtvitem .ygtvcontent {
+        width: 100%;
         white-space: normal;
     }
 
