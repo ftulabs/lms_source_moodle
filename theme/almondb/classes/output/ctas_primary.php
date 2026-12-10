@@ -67,6 +67,22 @@ class ctas_primary extends \core\navigation\output\primary {
     }
 
     /**
+     * A link to a landing section never marks its entry as current: core compares links without their
+     * anchor, so on the landing page every section link would match and the Home item would lose its mark.
+     *
+     * @param object $node exported custom menu node
+     * @param bool $expandedmenu
+     * @return bool whether the node or one of its children is current
+     */
+    protected function flag_active_nodes(object $node, bool $expandedmenu = false): bool {
+        if (!empty($node->url) && strpos((string) $node->url, '#') !== false) {
+            $node->isactive = false;
+            return false;
+        }
+        return parent::flag_active_nodes($node, $expandedmenu);
+    }
+
+    /**
      * Paths of Moodle's primary items, for leaving out entries that would repeat them.
      *
      * @return string[]
