@@ -24,13 +24,25 @@
     .leveleven { background-color: var(--lms-surface); }
 }
 
+// When a student has several attempts, Moodle marks the one that counts for the grade. Most students have
+// one attempt, so a filled row turned nearly the whole table cream with cyan borders. The counted attempt
+// keeps the plain row colours and gets a bar on its first cell instead.
 #page-mod-quiz-report {
-    .highlight,
+    .highlight {
+        background-color: lms-tint(amber, 14%);
+        color: var(--lms-text);
+    }
+
     .gradedattempt,
     .gradedattempt td,
     .gradedattempt th {
-        background-color: lms-tint(amber, 14%);
+        background-color: transparent;
+        border-color: var(--lms-border);
         color: var(--lms-text);
+    }
+
+    tr.gradedattempt > td:first-child {
+        box-shadow: inset 3px 0 0 var(--lms-mark);
     }
 }
 

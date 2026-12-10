@@ -1,0 +1,77 @@
+// Teacher tables: the grader report, quiz results and assignment grading.
+// These tables already scroll sideways, so cells that wrapped to fit the page only made every row taller.
+// Short values stay on one line and the columns that hold sentences get a readable minimum width.
+
+// Grader report: Moodle puts the hidden-item icon on a second line under the grade and its menu, which
+// doubles the height of every row of a hidden quiz. Flatten the cell to one line: grade, icons, menu.
+.path-grade-report-grader .gradeparent td.gradecell {
+    > .d-flex.flex-column {
+        flex-direction: row !important;
+        align-items: center;
+    }
+
+    > .d-flex.flex-column > .d-flex:first-child {
+        display: contents !important;
+    }
+
+    > .d-flex.flex-column > .d-flex:first-child > .flex-grow-1 {
+        order: 0;
+    }
+
+    > .d-flex.flex-column > .align-items-end {
+        flex-grow: 0 !important;
+        align-items: center !important;
+        order: 1;
+    }
+
+    > .d-flex.flex-column > .d-flex:first-child > :last-child {
+        order: 2;
+    }
+
+    .grade_icons {
+        display: flex;
+        align-items: center;
+        margin-right: 2px;
+    }
+}
+
+// Quiz results: names, emails and dates wrapped onto four or five lines in the narrow columns.
+#page-mod-quiz-report table#attempts {
+    th,
+    td {
+        white-space: nowrap;
+    }
+
+    thead th {
+        vertical-align: bottom;
+    }
+
+    td.sticky-column a {
+        display: inline-block;
+        margin-top: 2px;
+    }
+}
+
+// Assignment grading: the column indexes follow Moodle's fixed order for graders (select, picture, name,
+// username, ID number, status, grade, edit, last modified, files, comments, last graded, final grade).
+.path-mod-assign .gradingtable table {
+    td.c2,
+    td.c3,
+    td.c8,
+    td.c11 {
+        white-space: nowrap;
+    }
+
+    td.c5 {
+        min-width: 15rem;
+    }
+
+    td.c9 {
+        min-width: 12rem;
+        overflow-wrap: anywhere;
+    }
+
+    thead th {
+        vertical-align: bottom;
+    }
+}
