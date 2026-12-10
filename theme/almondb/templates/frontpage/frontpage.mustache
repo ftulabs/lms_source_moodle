@@ -44,19 +44,12 @@
 {{> core/local/toast/wrapper}}
 {{! CTAS (G2): banner thông báo (top-of-body của trang chủ nằm trong modal ẩn) }}
 {{{ output.ctas_announcement }}}
-<!-- Start Header Area -->
-    {{#frontpagenavchoice2}}
-         {{> theme_almondb/frontpage/header2}}
-    {{/frontpagenavchoice2}}
-    {{#frontpagenavchoice3}}
-         {{> theme_almondb/frontpage/header3}}
-    {{/frontpagenavchoice3}}
-<!-- End Header Area -->
+{{! CTAS: the landing page shares the navbar of every other page (menu items from ctas_primary), so the
+    "frontpagenavchoice" header styles are no longer used. The spacer keeps content clear of the fixed bar. }}
+{{> theme_boost/navbar }}
+<div class="hy-pt-55"></div>
 <!-- Start Slider Area  -->
     {{> theme_almondb/frontpage/slider}}
-    {{#frontpagenavchoice1}}
-         {{> theme_almondb/frontpage/header1}}
-    {{/frontpagenavchoice1}}
 <!-- End Slider Area -->
 <!-- Start section -->
     {{> theme_almondb/frontpage/frontpage_1 }}

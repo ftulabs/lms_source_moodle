@@ -2,12 +2,8 @@
 
 #page-site-index {
 
-    #navheader {
-        height: $ctas-navbar-h;
-        max-height: none;
-    }
     .hy-pt-55 {
-        padding-top: $ctas-navbar-h;
+        padding-top: $navbar-height;
     }
 
     #carouselExampleCaptions {
