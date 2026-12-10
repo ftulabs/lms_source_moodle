@@ -177,10 +177,27 @@ $ctas-ms-icons: (
     background-color: rgba($hythemecolor, $ctas-icon-dark-tile);
 }
 
-#local-ftdsassistant-toggle i.icon.fa-robot {
-    @extend %ctas-ms-base;
+// The assistant is drawn as the sparkle from the navigation proposal, not Font Awesome's robot head. The
+// plugin's templates print fa-robot in the navbar, the phone drawer and the panel header, so a mask on that
+// class reaches all three and follows the text colour.
+$ctas-sparkle: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4l1.7 4.9 4.9 1.7-4.9 1.7L11 17.2l-1.7-4.9L4.4 10.6l4.9-1.7z'/%3E%3Cpath d='M18 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E";
+
+i.icon.fa-robot {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url($ctas-sparkle) center / contain no-repeat;
+    mask: url($ctas-sparkle) center / contain no-repeat;
+    vertical-align: middle;
 }
-#local-ftdsassistant-toggle i.icon.fa-robot::before { content: "smart_toy"; }
+i.icon.fa-robot::before {
+    content: none !important;
+}
+.local-ftdsassistant-drawer .lfa-avatar i.icon.fa-robot {
+    width: 1.25rem;
+    height: 1.25rem;
+}
 
 .cellmenubtn i.icon.fa-ellipsis-h,
 .coursemenubtn i.icon.fa-ellipsis-v,
