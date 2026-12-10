@@ -19,7 +19,7 @@
 
     CTAS: assistant and colour mode rows at the bottom of the phone navigation drawer. The navbar hides its
     own buttons for these below 768px. Both rows reuse the navbar buttons' data-action, whose scripts
-    handle every element carrying it.
+    handle every element carrying it. The assistant row also closes the drawer.
 
     Example context (json):
     {
@@ -31,7 +31,7 @@
     {{#assistant}}
     <a href="#" class="list-group-item list-group-item-action d-flex align-items-center"
         role="button" aria-controls="local-ftdsassistant-drawer" aria-expanded="false"
-        data-action="local-ftdsassistant-toggle">
+        data-action="local-ftdsassistant-toggle" data-ctas-closes-drawer="1">
         <i class="icon fa fa-robot fa-fw" aria-hidden="true"></i>
         <span>{{assistant}}</span>
     </a>
@@ -48,3 +48,17 @@
     </button>
     {{/modetoggle}}
 </div>
+{{#js}}
+    // The assistant opens full width on phones; close the navigation drawer so it is not left on top.
+    require(['theme_boost/drawers'], function(Drawers) {
+        document.querySelectorAll('[data-ctas-closes-drawer]').forEach(function(row) {
+            row.addEventListener('click', function() {
+                var node = document.getElementById('theme_boost-drawers-primary');
+                var drawer = node ? Drawers.getDrawerInstanceForNode(node) : null;
+                if (drawer) {
+                    drawer.closeDrawer({focusOnOpenButton: false});
+                }
+            });
+        });
+    });
+{{/js}}
