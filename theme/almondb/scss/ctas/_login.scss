@@ -1,19 +1,278 @@
-// CTAS: trang đăng nhập — nút đăng nhập bằng nhà cung cấp danh tính (Google...) và nút Log in cùng rộng bằng biểu mẫu.
+// CTAS: login page. From the lg breakpoint the background photo takes the left half and the form the
+// right half; below that only the form is shown. Everything in the form is left-aligned.
 
-// Vendor để khối nhà cung cấp là inline-flex và mỗi nút rộng 48%, nên nút Google chỉ bằng nửa biểu mẫu.
-// Nút Log in cũng cho rộng hết cỡ để hai nút cùng một độ rộng.
-.login-container {
-    .login-identityproviders {
-        display: flex;
-        width: 100%;
+$ctas-login-form-w: 400px;
+$ctas-login-field-h: 44px;
+$ctas-login-logo-h: 32px;
 
-        a.login-identityprovider-btn {
-            width: 100%;
-            margin: 0 0 $ctas-sp-8;
-        }
+body.pagelayout-login {
+    background-color: var(--lms-surface);
+
+    // lib.php paints the login photo behind #page; it now belongs to the left panel only.
+    #page {
+        background: var(--lms-surface) !important;
     }
 
-    .login-form-submit .btn {
+    #region-main,
+    #region-main-box,
+    #page-content {
         width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+}
+
+.ctas-login-split {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ctas-login-art {
+    display: none;
+    flex: 1 1 50%;
+    background: var(--lms-surface-2) center / cover no-repeat;
+}
+
+.ctas-login-panel {
+    display: flex;
+    flex: 1 1 50%;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: $ctas-sp-32 $ctas-gutter-sm;
+
+    .login-wrapper {
+        display: block;
+        height: auto;
+    }
+
+    .login-container {
+        width: 100% !important;
+        max-width: $ctas-login-form-w;
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .ctas-login-art {
+        display: block;
+    }
+
+    .ctas-login-panel {
+        padding: $ctas-sp-48;
+    }
+}
+
+.ctas-login-form {
+    color: var(--lms-text);
+    text-align: left;
+
+    .alert {
+        margin-bottom: $ctas-sp-16;
+    }
+
+    .form-control {
+        height: $ctas-login-field-h;
+        padding: 0 $ctas-sp-12;
+        border: 1px solid var(--lms-border-strong);
+        border-radius: var(--lms-radius-control);
+        background-color: var(--lms-surface);
+        color: var(--lms-text);
+        font-size: $ctas-fs-16;
+
+        &:focus {
+            border-color: var(--lms-text);
+            box-shadow: 0 0 0 1px var(--lms-text);
+            outline: 0;
+        }
+    }
+}
+
+.ctas-login-logo {
+    display: block;
+    width: auto;
+    height: $ctas-login-logo-h;
+    margin-bottom: $ctas-sp-32;
+}
+
+.ctas-login-title {
+    margin: 0 0 $ctas-sp-24;
+    font-size: $ctas-fs-28;
+    font-weight: $ctas-fw-heading;
+    color: var(--lms-text);
+}
+
+.ctas-login-field {
+    margin-bottom: $ctas-sp-16;
+}
+
+.ctas-login-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: $ctas-fs-14;
+    font-weight: 600;
+    color: var(--lms-text);
+}
+
+.ctas-login-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $ctas-sp-12;
+}
+
+.ctas-login-forgot {
+    font-size: $ctas-fs-14;
+}
+
+.ctas-login-password {
+    position: relative;
+
+    .form-control {
+        padding-right: $ctas-login-field-h;
+    }
+}
+
+.ctas-login-reveal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $ctas-login-field-h;
+    height: $ctas-login-field-h;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lms-radius-control);
+    background: transparent;
+    color: var(--lms-text-muted);
+
+    &:hover {
+        color: var(--lms-text);
+    }
+
+    .ctas-ms-glyph {
+        font-size: $ctas-fs-20;
+    }
+
+    .ctas-reveal-hide {
+        display: none;
+    }
+
+    &[aria-pressed="true"] {
+        .ctas-reveal-show {
+            display: none;
+        }
+
+        .ctas-reveal-hide {
+            display: inline;
+        }
+    }
+}
+
+.ctas-login-hint {
+    margin: 6px 0 0;
+    font-size: $ctas-fs-14;
+    color: var(--lms-warning);
+}
+
+.ctas-login-form .login-form-submit {
+    margin-top: $ctas-sp-24;
+
+    .btn {
+        width: 100%;
+        height: $ctas-login-field-h;
+        border-radius: var(--lms-radius-control);
+        font-weight: 600;
+    }
+}
+
+.ctas-login-or {
+    display: flex;
+    align-items: center;
+    gap: $ctas-sp-12;
+    margin: $ctas-sp-24 0;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--lms-border);
+    }
+}
+
+// The vendor theme lays the providers out as half-width inline buttons.
+.ctas-login-form .login-identityproviders {
+    display: flex;
+    flex-direction: column;
+    gap: $ctas-sp-8;
+}
+
+.ctas-login-idp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $ctas-sp-12;
+    width: 100%;
+    height: $ctas-login-field-h;
+    border: 1px solid var(--lms-border-strong);
+    border-radius: var(--lms-radius-control);
+    background-color: var(--lms-surface);
+    color: var(--lms-text);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+        background-color: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+}
+
+.ctas-login-idp-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.ctas-login-section {
+    margin-top: $ctas-sp-32;
+}
+
+.ctas-login-subtitle {
+    margin-bottom: $ctas-sp-8;
+    font-size: $ctas-fs-16;
+    font-weight: 600;
+}
+
+.ctas-login-footer {
+    display: flex;
+    align-items: center;
+    gap: $ctas-sp-16;
+    margin-top: $ctas-sp-32;
+    font-size: $ctas-fs-14;
+}
+
+.ctas-login-cookies {
+    padding: 0;
+    border: 0;
+    font-size: $ctas-fs-14;
+    color: var(--lms-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover,
+    &:focus {
+        color: var(--lms-text);
     }
 }

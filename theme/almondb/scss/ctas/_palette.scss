@@ -685,19 +685,6 @@ body .scrollUp {
     }
 }
 
-// ---------- Nút đăng nhập bằng nhà cung cấp ngoài (Google): .btn không có biến thể nên chữ lấy màu light cố định của Bootstrap ----------
-.login-container .login-identityproviders .login-identityprovider-btn {
-    background-color: var(--lms-surface);
-    border-color: var(--lms-border-strong);
-    color: var(--lms-text);
-
-    &:hover,
-    &:focus {
-        background-color: var(--lms-surface-2);
-        color: var(--lms-text);
-    }
-}
-
 // ---------- Icon trợ giúp: Bootstrap tô text-info xanh ngọc, màu không có ở đâu khác trong bảng màu ----------
 .text-info,
 .icon.fa-question-circle {

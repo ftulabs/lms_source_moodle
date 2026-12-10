@@ -33,5 +33,7 @@ $templatecontext = [
     'bodyattributes' => $bodyattributes,
 ];
 $theme = theme_config::load('almondb');
-$templatecontext['loginposition'] = $theme->settings->loginposition;
+// CTAS: the login background photo fills the left half of the split page.
+$loginimage = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
+$templatecontext['loginimageurl'] = $loginimage ? (string) $loginimage : '';
 echo $OUTPUT->render_from_template('theme_almondb/login', $templatecontext);

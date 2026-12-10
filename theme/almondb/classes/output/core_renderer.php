@@ -131,4 +131,39 @@ class core_renderer extends \core_renderer {
         }
         return parent::header();
     }
+
+    /**
+     * CTAS: login form. Same context as core, plus a flag on Google sign-in so the template can show
+     * the Google mark (issuers configured without an image would otherwise show a bare name).
+     *
+     * @param \core_auth\output\login $form
+     * @return string
+     */
+    public function render_login(\core_auth\output\login $form) {
+        global $SITE;
+
+        $context = $form->export_for_template($this);
+        $context->errorformatted = $this->error_text($context->error);
+        $url = $this->get_logo_url();
+        $context->logourl = $url ? $url->out(false) : null;
+        $context->sitename = format_string($SITE->fullname, true,
+            ['context' => \context_course::instance(SITEID), 'escape' => false]);
+
+        foreach ($context->identityproviders ?? [] as $i => $idp) {
+            $idp = (array) $idp;
+            $idp['isgoogle'] = false;
+            parse_str((string) parse_url($idp['url'], PHP_URL_QUERY), $query);
+            if (!empty($query['id']) && strpos($idp['url'], '/auth/oauth2/login.php') !== false) {
+                try {
+                    $issuer = \core\oauth2\api::get_issuer((int) $query['id']);
+                    $idp['isgoogle'] = $issuer->get('servicetype') === 'google';
+                } catch (\Throwable $e) {
+                    $idp['isgoogle'] = false;
+                }
+            }
+            $context->identityproviders[$i] = $idp;
+        }
+
+        return $this->render_from_template('core/loginform', $context);
+    }
 }
