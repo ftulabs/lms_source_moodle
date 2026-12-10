@@ -156,7 +156,8 @@ class ctas_ui {
         if (plugins.title) {
             plugins.title.color = text;
         }
-        chart.update('none');
+        // A plain update re-resolves the bar colours; update('none') keeps the ones cached at first draw.
+        chart.update();
     };
     var each = function(callback) {
         if (!window.require || !document.querySelector('.chart-area canvas')) {
