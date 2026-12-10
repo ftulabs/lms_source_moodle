@@ -1,0 +1,384 @@
+// CTAS: the assistant drawer (local_ftdsassistant). The plugin's own styles.css draws it in Moodle blue on
+// white with fixed colours; these rules redraw it from the theme tokens so it follows light and dark mode.
+// The look is a quiet document rather than a chat app: the assistant's answers sit on the page with no
+// bubble, the user's own messages are small grey bubbles on the right, and the only colour is the sparkle in
+// the header, drawn in the logo's hues.
+//
+// Everything is scoped under the drawer's region attribute so it outranks styles.css whatever the load order.
+
+$lfa: '[data-region="right-hand-drawer"].local-ftdsassistant-drawer';
+
+#{$lfa} {
+    width: 420px;
+    background-color: var(--lms-bg);
+    color: var(--lms-text);
+    border-left: 1px solid var(--lms-border);
+    box-shadow: -24px 0 48px -32px rgba(0, 0, 0, .25);
+
+    &.hidden {
+        right: -420px;
+    }
+
+    // --- Header ---
+
+    .lfa-header {
+        gap: $ctas-sp-12;
+        padding: 14px 10px 14px 20px;
+        background: transparent;
+        border-bottom: 1px solid var(--lms-border);
+    }
+
+    .lfa-avatar {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        margin-right: $ctas-sp-12;
+        border-radius: 10px;
+        background: var(--lms-surface-2);
+        color: var(--lms-text);
+
+        // The sparkle is a mask over its own background, so painting that background with the logo
+        // gradient colours the glyph itself.
+        i.icon.fa-robot {
+            width: 24px;
+            height: 24px;
+            background-color: transparent;
+            background-image: linear-gradient(135deg, $ctas-logo-red 10%, $ctas-logo-blue 45%, $ctas-logo-cyan 70%, $ctas-logo-green 95%);
+        }
+    }
+
+    .lfa-title {
+        font-size: 1rem;
+        font-weight: 650;
+        letter-spacing: -.01em;
+        color: var(--lms-text);
+    }
+
+    .lfa-subtitle {
+        margin-top: 2px;
+        font-size: .8125rem;
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-actions {
+        gap: 2px;
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: 10px;
+            color: var(--lms-text-muted);
+
+            &:hover,
+            &:focus {
+                color: var(--lms-text);
+                background: var(--lms-surface-2);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--lms-mark);
+                outline-offset: 1px;
+            }
+        }
+    }
+
+    // --- Notice (account not linked, upload errors) ---
+
+    .lfa-notice {
+        margin: $ctas-sp-12 $ctas-sp-16 0;
+        padding: 10px 14px;
+        border: 0;
+        border-left: 3px solid var(--lms-amber);
+        border-radius: 8px;
+        background: var(--lms-surface-2);
+        color: var(--lms-text);
+        font-size: .8125rem;
+        line-height: 1.5;
+    }
+
+    // --- Conversation ---
+
+    .lfa-messages {
+        padding: $ctas-sp-24 20px $ctas-sp-16;
+        background: transparent;
+    }
+
+    .lfa-msg {
+        margin-bottom: $ctas-sp-24;
+    }
+
+    // The assistant's name is the only label worth reading; the user's own messages speak for themselves.
+    .lfa-who {
+        margin: 0 0 6px;
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-msg-user .lfa-who {
+        display: none;
+    }
+
+    .lfa-bubble {
+        max-width: 100%;
+        font-size: .9375rem;
+        line-height: 1.6;
+    }
+
+    .lfa-msg-user .lfa-bubble {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 18px 18px 6px 18px;
+        background: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    .lfa-msg-assistant .lfa-bubble {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--lms-text);
+
+        a {
+            color: var(--lms-text);
+            text-decoration: underline;
+            text-decoration-color: var(--lms-border-strong);
+            text-underline-offset: 3px;
+
+            &:hover {
+                text-decoration-color: currentColor;
+            }
+        }
+
+        strong {
+            font-weight: 650;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 14px 0 6px;
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        ul,
+        ol {
+            padding-left: 1.25rem;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        th,
+        td {
+            border-color: var(--lms-border);
+        }
+
+        th {
+            background: var(--lms-surface-2);
+        }
+
+        code,
+        pre {
+            background: var(--lms-surface-2);
+            color: var(--lms-text);
+        }
+
+        pre {
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+    }
+
+    .lfa-status {
+        font-size: .8125rem;
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-dots span {
+        background: var(--lms-text-muted);
+    }
+
+    .lfa-error {
+        max-width: 100%;
+        border: 0;
+        border-left: 3px solid var(--lms-danger);
+        border-radius: 8px;
+        background: lms-tint(danger, 10%);
+        color: var(--lms-text);
+    }
+
+    // A tool asking the user to confirm before it changes something, such as creating a course.
+    .lfa-confirm {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid var(--lms-border);
+        border-left: 3px solid var(--lms-amber);
+        border-radius: 10px;
+        background: var(--lms-surface);
+    }
+
+    .lfa-confirm-title {
+        font-size: .9375rem;
+        font-weight: 650;
+    }
+
+    .lfa-confirm-message {
+        font-size: .875rem;
+        color: var(--lms-text);
+    }
+
+    .lfa-confirm-actions {
+        display: flex;
+        gap: 8px;
+
+        .btn + .btn {
+            margin-left: 0;
+        }
+    }
+
+    .lfa-confirm-done {
+        color: var(--lms-text-muted);
+    }
+
+    // --- First screen ---
+
+    .lfa-welcome {
+        padding: 0;
+        font-size: .9375rem;
+        line-height: 1.6;
+        color: var(--lms-text);
+    }
+
+    .lfa-chip {
+        margin-top: $ctas-sp-16;
+        padding: 8px 14px;
+        border: 1px solid var(--lms-border-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--lms-text);
+        font-size: .875rem;
+        font-weight: 500;
+
+        &:hover,
+        &:focus {
+            border-color: var(--lms-text);
+            background: var(--lms-surface-2);
+        }
+    }
+
+    // --- Composer: one rounded field holding the attach button, the text and the send button ---
+
+    .lfa-attachments {
+        gap: 6px;
+        padding: 0 $ctas-sp-16 8px;
+        border-top: 0;
+        background: transparent;
+    }
+
+    .lfa-file {
+        border-color: var(--lms-border);
+        background: var(--lms-surface-2);
+        color: var(--lms-text);
+    }
+
+    .lfa-composer {
+        align-items: flex-end;
+        gap: 4px;
+        margin: 0 $ctas-sp-16 $ctas-sp-16;
+        padding: 6px;
+        border: 1px solid var(--lms-border-strong);
+        border-radius: 22px;
+        background: var(--lms-surface);
+        transition: border-color .15s ease, box-shadow .15s ease;
+
+        &:focus-within {
+            border-color: var(--lms-text);
+            box-shadow: 0 0 0 3px lms-tint(text, 10%);
+        }
+    }
+
+    .lfa-attach {
+        display: inline-flex;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 50%;
+        color: var(--lms-text-muted);
+
+        &:hover,
+        &:focus {
+            color: var(--lms-text);
+            background: var(--lms-surface-2);
+        }
+    }
+
+    .lfa-input {
+        min-height: 36px;
+        margin: 0;
+        padding: 7px 4px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--lms-text);
+        font-size: .9375rem;
+        line-height: 1.5;
+        box-shadow: none !important;
+
+        &::placeholder {
+            color: var(--lms-text-muted);
+        }
+
+        // An empty field holds one line: the long placeholder ends in an ellipsis instead of wrapping
+        // under the buttons, and no scrollbar shows until there is text to scroll.
+        &:placeholder-shown {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .lfa-send {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: var(--lms-action);
+        color: var(--lms-on-action);
+
+        &:hover,
+        &:focus {
+            background: var(--lms-action-hover);
+        }
+    }
+}
+
+.local-ftdsassistant-toggle-region .local-ftdsassistant-busy-dot {
+    background: var(--lms-amber);
+    box-shadow: 0 0 0 2px var(--lms-bg);
+}
+
+@include media-breakpoint-down(sm) {
+    #{$lfa} {
+        width: 100%;
+        border-left: 0;
+
+        &.hidden {
+            right: -100%;
+        }
+    }
+}

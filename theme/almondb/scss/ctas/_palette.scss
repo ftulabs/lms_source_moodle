@@ -565,13 +565,6 @@ body .navbar-light {
     background-color: var(--lms-surface);
 }
 
-.local-ftdsassistant-drawer {
-    @include lms-custom-properties($lms-light);
-    color-scheme: light;
-    background-color: var(--lms-surface);
-    color: var(--lms-text);
-}
-
 .drawer-toggles .drawer-toggler .btn {
     background-color: var(--lms-surface-2);
     color: var(--lms-text);
