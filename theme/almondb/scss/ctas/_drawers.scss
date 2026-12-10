@@ -310,4 +310,50 @@ $ctas-overlay-shadow-left: -10px 0 30px rgba(map-get($lms-light, "text"), .14), 
             font-weight: 600;
         }
     }
+
+    // Assistant and colour mode rows, set apart from the page links by a rule above them.
+    .ctas-drawer-tools {
+        margin-top: $ctas-sp-8;
+        padding-top: $ctas-sp-8;
+        border-top: 1px solid var(--lms-border);
+
+        .list-group-item {
+            gap: $ctas-sp-12;
+            width: 100%;
+            border: 0;
+            text-align: left;
+            color: var(--lms-text-muted);
+
+            &:hover,
+            &:focus {
+                color: var(--lms-text);
+            }
+        }
+
+        .fa-robot,
+        .ctas-ms-glyph {
+            width: 24px;
+            font-size: 20px;
+            text-align: center;
+        }
+    }
+
+    .ctas-drawer-mode {
+        .ctas-mode-icon-light,
+        .ctas-mode-label-light {
+            display: none;
+        }
+    }
+}
+
+[data-theme="dark"] .drawer-primary .ctas-drawer-mode {
+    .ctas-mode-icon-dark,
+    .ctas-mode-label-dark {
+        display: none;
+    }
+
+    .ctas-mode-icon-light,
+    .ctas-mode-label-light {
+        display: inline;
+    }
 }

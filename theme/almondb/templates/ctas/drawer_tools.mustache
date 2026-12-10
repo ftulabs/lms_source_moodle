@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_almondb/ctas/drawer_tools
+
+    CTAS: assistant and colour mode rows at the bottom of the phone navigation drawer. The navbar hides its
+    own buttons for these below 768px. Both rows reuse the navbar buttons' data-action, whose scripts
+    handle every element carrying it.
+
+    Example context (json):
+    {
+        "assistant": "Trợ lý Moodle",
+        "modetoggle": true
+    }
+}}
+<div class="list-group ctas-drawer-tools">
+    {{#assistant}}
+    <a href="#" class="list-group-item list-group-item-action d-flex align-items-center"
+        role="button" aria-controls="local-ftdsassistant-drawer" aria-expanded="false"
+        data-action="local-ftdsassistant-toggle">
+        <i class="icon fa fa-robot fa-fw" aria-hidden="true"></i>
+        <span>{{assistant}}</span>
+    </a>
+    {{/assistant}}
+    {{#modetoggle}}
+    <button type="button" class="list-group-item list-group-item-action d-flex align-items-center ctas-drawer-mode"
+        data-action="ctas-mode-toggle" aria-pressed="false"
+        data-label-dark="{{#str}}ctasmodetodark, theme_almondb{{/str}}"
+        data-label-light="{{#str}}ctasmodetolight, theme_almondb{{/str}}">
+        <span class="ctas-ms-glyph ctas-mode-icon-dark" aria-hidden="true">dark_mode</span>
+        <span class="ctas-ms-glyph ctas-mode-icon-light" aria-hidden="true">light_mode</span>
+        <span class="ctas-mode-label-dark">{{#str}}ctasmodetodark, theme_almondb{{/str}}</span>
+        <span class="ctas-mode-label-light">{{#str}}ctasmodetolight, theme_almondb{{/str}}</span>
+    </button>
+    {{/modetoggle}}
+</div>

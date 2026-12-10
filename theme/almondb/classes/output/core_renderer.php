@@ -120,6 +120,15 @@ class core_renderer extends \core_renderer {
     }
 
     /**
+     * CTAS: assistant and colour mode rows for the phone navigation drawer.
+     *
+     * @return string
+     */
+    public function ctas_drawer_tools() {
+        return ctas_ui::drawer_tools_html($this);
+    }
+
+    /**
      * CTAS: page heading from ctas_ui::page_heading() (course search, assessment activities).
      *
      * @return string

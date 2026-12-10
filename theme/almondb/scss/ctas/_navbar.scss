@@ -251,3 +251,14 @@ body .navbar .navbar-toggler {
         }
     }
 }
+
+// Phones: the bar keeps the menu, logo, search, notifications, messages, avatar and edit switch. The
+// assistant and colour mode buttons move to the bottom of the navigation drawer (ctas/drawer_tools).
+@include media-breakpoint-down(sm) {
+    body .navbar.fixed-top #usernavigation {
+        .local-ftdsassistant-toggle-region,
+        .ctas-mode-toggle-region {
+            display: none !important;
+        }
+    }
+}

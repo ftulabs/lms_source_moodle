@@ -259,6 +259,26 @@ class ctas_ui {
     }
 
     /**
+     * Assistant and colour mode rows for the phone navigation drawer; empty when neither applies.
+     *
+     * @param \renderer_base $output
+     * @return string
+     */
+    public static function drawer_tools_html(\renderer_base $output): string {
+        $assistant = '';
+        if (class_exists('\\local_ftdsassistant\\hook_callbacks') && \local_ftdsassistant\hook_callbacks::should_show()) {
+            $assistant = get_string('drawertitle', 'local_ftdsassistant');
+        }
+        // The drawer row relies on the navbar toggle's script, so it only appears where that toggle does.
+        $modetoggle = self::toggle_html($output) !== '';
+        if ($assistant === '' && !$modetoggle) {
+            return '';
+        }
+        return $output->render_from_template('theme_almondb/ctas/drawer_tools',
+            ['assistant' => $assistant, 'modetoggle' => $modetoggle]);
+    }
+
+    /**
      * Announcement settings, or null when the banner is off or empty.
      *
      * @return array|null
