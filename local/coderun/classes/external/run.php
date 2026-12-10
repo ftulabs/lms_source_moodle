@@ -25,6 +25,8 @@ use moodle_exception;
 
 defined('MOODLE_INTERNAL') || die();
 
+// The question engine first: CodeRunner's question class extends behaviour classes defined there.
+require_once($CFG->libdir . '/questionlib.php');
 require_once($CFG->dirroot . '/question/type/coderunner/question.php');
 
 /**

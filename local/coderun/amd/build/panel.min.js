@@ -249,8 +249,11 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
             button.disabled = false;
             view.output.textContent = '';
             setStatus(view, 'danger', 'bad', S.error);
-            if (err && err.message) {
-                block(view.output, null, err.message);
+            // Moodle rejects with the exception's translated text in message, or in error for
+            // some failures; show whichever is there so the student sees the reason.
+            var reason = err && (err.message || err.error);
+            if (reason) {
+                block(view.output, null, reason);
             }
         });
     }
