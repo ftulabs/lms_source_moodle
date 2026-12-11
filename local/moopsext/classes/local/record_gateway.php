@@ -172,15 +172,23 @@ class record_gateway {
         $rows = $DB->get_records_select($table, implode(' AND ', $where), $params, 'id', '*', 0, $limit + 1);
         $scope = course_scope::courses((int)$teacher->id);
         $out = [];
+        $skipped = [];
         foreach ($rows as $row) {
-            self::check_row($table, $row, $scope, false);
+            try {
+                self::check_row($table, $row, $scope, false);
+            } catch (\moodle_exception $e) {
+                // Skip rows outside the teacher's courses instead of failing the whole read (the assistant
+                // otherwise retries the same list minus one id, round after round).
+                $skipped[] = (int)$row->id;
+                continue;
+            }
             $vis = self::visible_fields($table, $row);
             if ($fields !== '') {
                 $vis = array_intersect_key($vis, array_flip(array_merge(['id'], explode(',', $fields))));
             }
             $out[] = $vis;
         }
-        return [array_slice($out, 0, $limit), count($rows) > $limit];
+        return [array_slice($out, 0, $limit), count($rows) > $limit, $skipped];
     }
 
     /**

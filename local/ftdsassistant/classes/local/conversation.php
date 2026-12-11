@@ -182,6 +182,8 @@ class conversation {
             'hasconfirm' => $confirm !== null,
             'confirmtitle' => (string)($confirm['title'] ?? ''),
             'confirmmessage' => (string)($confirm['message'] ?? ''),
+            'elapsed' => max(0, (in_array($turn->status, ['done', 'error'], true) ? (int)$turn->timemodified : time())
+                - (int)$turn->timecreated),
         ];
     }
 
@@ -206,6 +208,7 @@ class conversation {
             'hasconfirm' => $v(PARAM_BOOL, 'A tool is waiting for confirmation'),
             'confirmtitle' => $v(PARAM_TEXT, 'Confirmation title (plain text)'),
             'confirmmessage' => $v(PARAM_TEXT, 'Confirmation message (plain text)'),
+            'elapsed' => $v(PARAM_INT, 'Seconds since the turn was sent (until it ended)'),
         ]);
     }
 }

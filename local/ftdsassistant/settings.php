@@ -28,12 +28,14 @@ if ($hassiteconfig) {
             get_string('enabled', $c), get_string('enabled_desc', $c), 1));
         $settings->add(new admin_setting_configtext("$c/owuiurl",
             get_string('owuiurl', $c), get_string('owuiurl_desc', $c), 'http://owui.internal:3001', PARAM_URL));
+        $settings->add(new admin_setting_configtext("$c/owuipublicurl",
+            get_string('owuipublicurl', $c), get_string('owuipublicurl_desc', $c), 'https://swarm.ftds.online', PARAM_URL));
         $settings->add(new admin_setting_configtext("$c/model",
             get_string('model', $c), get_string('model_desc', $c), 'moodle-course-assistant', PARAM_RAW_TRIMMED));
         $settings->add(new admin_setting_configtext("$c/toolids",
             get_string('toolids', $c), get_string('toolids_desc', $c), '', PARAM_RAW_TRIMMED));
         $settings->add(new admin_setting_configtext("$c/turntimeout",
-            get_string('turntimeout', $c), get_string('turntimeout_desc', $c), 240, PARAM_INT));
+            get_string('turntimeout', $c), get_string('turntimeout_desc', $c), 300, PARAM_INT));
         $settings->add(new admin_setting_configtext("$c/confirmtimeout",
             get_string('confirmtimeout', $c), get_string('confirmtimeout_desc', $c), 180, PARAM_INT));
         $settings->add(new admin_setting_configexecutable("$c/phpcli",

@@ -17,7 +17,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ftdsassistant';
-$plugin->version   = 2026120300;
+$plugin->version   = 2026120900;
 $plugin->requires  = 2024042200; // Moodle 4.4 (hook API).
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.2.0';
+$plugin->release   = '0.3.0';
