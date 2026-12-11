@@ -63,23 +63,46 @@
         color: var(--lms-text-muted);
     }
 
-    .copyright-area .small {
-        line-height: 1.8;
+    // Authors column: each link item wraps a .ctas-author (avatar + name),
+    // laid out three to a row. Without :has() support it stays a list.
+    .footer-menu:has(.ctas-author) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: $ctas-sp-16 $ctas-sp-8;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            margin: 0;
+            padding: 0;
+        }
     }
 
-    .copyright-area a {
-        color: var(--lms-text);
-        text-decoration: underline;
-        text-underline-offset: 2px;
+    .ctas-author {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $ctas-sp-4;
+        text-align: center;
 
-        &:hover {
-            color: var(--lms-primary);
+        img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--lms-border);
+            background: var(--lms-surface-2);
         }
+    }
 
-        &:focus-visible {
-            outline: 2px solid var(--lms-mark);
-            outline-offset: 2px;
-        }
+    .ctas-author-name {
+        font-size: .8125rem;
+        line-height: 1.3;
+    }
+
+    .footer-menu a:hover .ctas-author img {
+        border-color: var(--lms-primary);
     }
 }
 
