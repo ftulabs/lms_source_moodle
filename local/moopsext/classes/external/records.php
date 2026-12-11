@@ -57,9 +57,12 @@ class records extends external_api {
                 if (!is_array($f)) {
                     throw requester::error('filter must be a JSON object.');
                 }
-                [$rows, $more] = record_gateway::read($teacher, $p['table'], $f, $p['fields'], $p['limit']);
+                [$rows, $more, $skipped] = record_gateway::read($teacher, $p['table'], $f, $p['fields'], $p['limit']);
                 return ['status' => 'rows', 'summary' => count($rows) . " row(s) from {$p['table']}"
-                    . ($more ? ' (more exist: narrow the filter or raise limit)' : ''),
+                    . ($more ? ' (more exist: narrow the filter or raise limit)' : '')
+                    . ($skipped ? '; skipped ' . count($skipped) . ' row(s) outside your courses (ids '
+                        . implode(', ', array_slice($skipped, 0, 20)) . (count($skipped) > 20 ? ', ...' : '')
+                        . ') - do not ask for them again' : ''),
                     'data' => json_encode($rows, JSON_UNESCAPED_UNICODE)];
             case 'preview':
             case 'apply':
