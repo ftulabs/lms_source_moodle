@@ -19,7 +19,7 @@ use stdClass;
 class store {
 
     /** Event types that mean the student left the exam. */
-    public const DEPARTURES = ['hidden', 'blur', 'fullscreen_exit'];
+    public const DEPARTURES = ['hidden', 'blur', 'fullscreen_exit', 'left_page'];
 
     /** Event types that are suspicious but not departures. */
     public const FLAGS = ['devtools_key', 'devtools_suspect', 'paste_blocked', 'drop_blocked', 'nosignal'];
