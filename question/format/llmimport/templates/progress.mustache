@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qformat_llmimport/progress
+
+    Frame of the import progress page. The AMD module qformat_llmimport/progress fills it in from the status of the job.
+    The frame stays hidden until the first status arrives, so a job that is already done never flashes a progress view.
+
+    Context variables required for this template:
+    * job - The job id
+    * finishurl - URL of finish.php
+    * backurl - URL of the import page
+    * sesskey - The session key
+
+    Example context (json):
+    {
+        "job": "job-1a2b3c4d",
+        "finishurl": "https://example.org/question/format/llmimport/finish.php",
+        "backurl": "https://example.org/question/bank/importquestions/import.php",
+        "sesskey": "abcdef1234"
+    }
+}}
+<p class="llmimport-loading" id="llmimport-loading" role="status">{{#str}} progress_loading, qformat_llmimport {{/str}}</p>
+<div id="llmimport-progress" class="llmimport-progress" data-job="{{job}}" hidden>
+    <p class="llmimport-file" id="llmimport-file"></p>
+    <section class="llmimport-panel" aria-labelledby="llmimport-now">
+        <div class="llmimport-steps-col">
+            <div class="llmimport-now">
+                <div>
+                    <p class="llmimport-now-text" id="llmimport-now"></p>
+                    <p class="llmimport-now-sub" id="llmimport-now-sub"></p>
+                </div>
+                <span class="llmimport-elapsed" id="llmimport-elapsed" role="timer"
+                    aria-label="{{#str}} progress_elapsed, qformat_llmimport {{/str}}">0:00</span>
+            </div>
+            <ol class="llmimport-steps" id="llmimport-steps"></ol>
+        </div>
+        <div class="llmimport-found-col">
+            <div class="llmimport-found-head">
+                <h3>{{#str}} found_heading, qformat_llmimport {{/str}}</h3>
+                <span class="llmimport-found-count" id="llmimport-found-count">0</span>
+            </div>
+            <ul class="llmimport-found" id="llmimport-found"></ul>
+            <p class="llmimport-error" id="llmimport-error" role="alert" hidden></p>
+            <form class="llmimport-found-foot" method="post" action="{{finishurl}}">
+                <input type="hidden" name="job" value="{{job}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <button type="button" class="btn btn-secondary" id="llmimport-cancel">{{#str}} button_cancel, qformat_llmimport {{/str}}</button>
+                <a class="btn btn-secondary" id="llmimport-back" href="{{backurl}}" hidden>{{#str}} button_back, qformat_llmimport {{/str}}</a>
+                <button type="submit" class="btn btn-primary" id="llmimport-go" disabled>{{#str}} button_import, qformat_llmimport {{/str}}</button>
+            </form>
+        </div>
+    </section>
+    <p class="llmimport-sr" aria-live="polite" id="llmimport-live"></p>
+</div>
