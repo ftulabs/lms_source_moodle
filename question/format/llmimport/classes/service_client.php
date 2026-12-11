@@ -271,7 +271,9 @@ class service_client {
         curl_close($ch);
 
         if ($body === false) {
-            throw new service_exception(0, $error !== '' ? $error : 'no response');
+            // The curl message names the service address, so it only goes to the server log.
+            error_log('qformat_llmimport: request to the service failed: ' . ($error !== '' ? $error : 'no response'));
+            throw new service_exception(0, 'no connection');
         }
         $decoded = json_decode((string)$body, true);
         if ($code < 200 || $code >= 300) {

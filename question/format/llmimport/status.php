@@ -86,5 +86,5 @@ try {
     qformat_llmimport_reply(200, array_intersect_key($status, array_flip($allowed)));
 } catch (service_exception $e) {
     qformat_llmimport_reply($e->httpcode === 404 ? 404 : 502,
-        ['error' => ['code' => $e->httpcode, 'detail' => $e->detail]]);
+        ['error' => ['code' => $e->httpcode]]);
 }

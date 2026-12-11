@@ -61,7 +61,7 @@ if ($client === null) {
     try {
         $status = $client->status($job);
     } catch (service_exception $e) {
-        $a = (object)['code' => $e->httpcode, 'detail' => $e->detail];
+        $a = (object)['code' => $e->httpcode, 'detail' => s($e->detail)];
         echo $OUTPUT->notification(get_string('error_backendunreachable', 'qformat_llmimport', $a),
             \core\output\notification::NOTIFY_ERROR);
         $status = null;

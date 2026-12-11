@@ -106,7 +106,7 @@ class qformat_llmimport extends qformat_default {
                 return $this->import_job_result($client, $job);
             case 'failed':
                 $message = $status['error']['message'] ?? '';
-                $this->error(get_string('error_jobfailed', 'qformat_llmimport', $message));
+                $this->error(get_string('error_jobfailed', 'qformat_llmimport', s($message)));
                 return false;
             case 'cancelled':
                 $this->error(get_string('error_jobcancelled', 'qformat_llmimport'));
@@ -195,7 +195,7 @@ class qformat_llmimport extends qformat_default {
      * @return bool Always false, so callers can return it.
      */
     private function fail_unreachable(service_exception $e): bool {
-        $a = (object)['code' => $e->httpcode, 'detail' => $e->detail];
+        $a = (object)['code' => $e->httpcode, 'detail' => s($e->detail)];
         $this->error(get_string('error_backendunreachable', 'qformat_llmimport', $a));
         return false;
     }

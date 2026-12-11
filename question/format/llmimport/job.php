@@ -51,7 +51,7 @@ $keys = [
     'step_export', 'unit_pages', 'unit_chunks', 'unit_seconds', 'skipped', 'why_ingest', 'why_skipped_text_layer',
     'why_skipped_no_pages', 'why_skipped_disabled', 'why_skipped_rules_complete', 'legend_text', 'legend_running',
     'legend_done', 'legend_retry', 'legend_failed', 'notice_retry', 'notice_fallback', 'error_generic',
-    'error_noquestions', 'file_pages', 'found_empty', 'button_import', 'button_import_n',
+    'error_unknownjob', 'error_noquestions', 'file_pages', 'found_empty', 'button_import', 'button_import_n',
 ];
 $strings = [];
 foreach ($keys as $key) {
