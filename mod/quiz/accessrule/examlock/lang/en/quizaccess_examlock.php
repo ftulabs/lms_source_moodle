@@ -61,6 +61,7 @@ $string['roomhelp'] = 'Updates every 5 seconds. "No signal" means no heartbeat f
 $string['ev_hidden'] = 'Switched tab / minimised';
 $string['ev_blur'] = 'Switched to another window';
 $string['ev_fullscreen_exit'] = 'Left fullscreen';
+$string['ev_left_page'] = 'Left the exam page (opened another page)';
 $string['ev_devtools_key'] = 'DevTools / view-source shortcut';
 $string['ev_devtools_suspect'] = 'DevTools probably open';
 $string['ev_paste_blocked'] = 'Paste from outside blocked';
