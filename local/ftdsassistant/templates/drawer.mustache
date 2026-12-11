@@ -31,6 +31,12 @@
                 </div>
             </div>
             <div class="lfa-actions">
+                <button type="button" class="btn btn-icon btn-link icon-no-margin" data-action="lfa-history"
+                        aria-expanded="false"
+                        title="{{#str}}history, local_ftdsassistant{{/str}}"
+                        aria-label="{{#str}}history, local_ftdsassistant{{/str}}">
+                    <i class="icon fa fa-clock-rotate-left fa-fw" aria-hidden="true"></i>
+                </button>
                 <button type="button" class="btn btn-icon btn-link icon-no-margin" data-action="lfa-new"
                         title="{{#str}}newconversation, local_ftdsassistant{{/str}}"
                         aria-label="{{#str}}newconversation, local_ftdsassistant{{/str}}">
@@ -45,6 +51,8 @@
         </div>
         <div class="lfa-notice alert alert-warning hidden" data-region="lfa-notice" role="status"></div>
         <div class="lfa-messages" data-region="lfa-messages" aria-live="polite" tabindex="0"></div>
+        <div class="lfa-history hidden" data-region="lfa-history" role="region"
+             aria-label="{{#str}}history, local_ftdsassistant{{/str}}"></div>
         <div class="lfa-attachments hidden" data-region="lfa-attachments"></div>
         <form class="lfa-composer" data-region="lfa-form" autocomplete="off">
             <input type="file" class="hidden" data-region="lfa-file" multiple tabindex="-1" aria-hidden="true">

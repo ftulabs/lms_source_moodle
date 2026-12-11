@@ -247,9 +247,18 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         dots.appendChild(el('span'));
         dots.appendChild(el('span'));
         dots.appendChild(el('span'));
-        var statusText = el('span');
-        status.appendChild(dots);
-        status.appendChild(statusText);
+        var statusText = el('span', 'lfa-status-text');
+        var clock = el('span', 'lfa-clock');
+        var bar = el('div', 'lfa-progress');
+        bar.setAttribute('role', 'progressbar');
+        bar.setAttribute('aria-label', S.thinking);
+        bar.appendChild(el('span'));
+        var line = el('div', 'lfa-status-line');
+        line.appendChild(dots);
+        line.appendChild(statusText);
+        line.appendChild(clock);
+        status.appendChild(line);
+        status.appendChild(bar);
         var error = el('div', 'lfa-error hidden');
         error.setAttribute('role', 'alert');
         asst.appendChild(bubble);
@@ -257,8 +266,8 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         asst.appendChild(error);
         els.messages.appendChild(asst);
 
-        turns[t.id] = {bubble: bubble, status: status, statusText: statusText, error: error, wrap: asst,
-            confirm: null, html: null};
+        turns[t.id] = {bubble: bubble, status: status, statusText: statusText, clock: clock, error: error, wrap: asst,
+            confirm: null, html: null, since: Date.now() - (t.elapsed || 0) * 1000};
         updateTurn(t);
     };
 
@@ -323,6 +332,10 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         var active = ACTIVE.indexOf(t.status) !== -1;
         nodes.status.classList.toggle('hidden', !active || t.hasconfirm);
         nodes.statusText.textContent = t.statustext || S.thinking;
+        if (typeof t.elapsed === 'number') {
+            nodes.since = Date.now() - t.elapsed * 1000;
+        }
+        tickClock(nodes);
         nodes.error.textContent = t.status === 'error' ? t.error : '';
         nodes.error.classList.toggle('hidden', t.status !== 'error');
         if (t.hasconfirm) {
@@ -333,6 +346,22 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
             nodes.confirm = null;
         }
     };
+
+    /**
+     * Elapsed time next to the progress line, m:ss.
+     *
+     * @param {Object} nodes
+     */
+    var tickClock = function(nodes) {
+        var s = Math.max(0, Math.floor((Date.now() - nodes.since) / 1000));
+        nodes.clock.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    };
+
+    setInterval(function() {
+        if (activeTurn && turns[activeTurn]) {
+            tickClock(turns[activeTurn]);
+        }
+    }, 1000);
 
     var stopPolling = function() {
         if (pollTimer) {
@@ -465,6 +494,118 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
         });
     };
 
+    var historyOpen = function() {
+        return !els.history.classList.contains('hidden');
+    };
+
+    var showHistory = function(show) {
+        els.history.classList.toggle('hidden', !show);
+        els.messages.classList.toggle('hidden', show);
+        els.historyBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        els.historyBtn.classList.toggle('lfa-active', show);
+    };
+
+    /**
+     * Render the conversation list.
+     *
+     * @param {Array} list
+     */
+    var renderHistory = function(list) {
+        els.history.textContent = '';
+        var head = el('div', 'lfa-history-head');
+        var back = el('button', 'btn btn-link btn-sm lfa-history-back', '← ' + S.historyback);
+        back.type = 'button';
+        back.addEventListener('click', function() {
+            showHistory(false);
+        });
+        head.appendChild(back);
+        els.history.appendChild(head);
+        if (!list.length) {
+            els.history.appendChild(el('p', 'lfa-history-empty', S.historyempty));
+            return;
+        }
+        var ul = el('ul', 'lfa-history-list');
+        list.forEach(function(c) {
+            var li = el('li', 'lfa-history-item' + (c.current ? ' lfa-current' : ''));
+            var open = el('button', 'lfa-history-open');
+            open.type = 'button';
+            open.appendChild(el('span', 'lfa-history-title', c.title || '…'));
+            var meta = el('span', 'lfa-history-meta', c.when + ' · ' + String(S.turnscount).replace('{$a}', c.turns)
+                + (c.current ? ' · ' + S.currentconv : ''));
+            open.appendChild(meta);
+            open.addEventListener('click', function() {
+                if (c.current) {
+                    showHistory(false);
+                    return;
+                }
+                manage('open', c.id).then(function(res) {
+                    if (res && res.ok) {
+                        showHistory(false);
+                        stopPolling();
+                        loaded = false;
+                        loadState();
+                    }
+                    return null;
+                }).catch(function(ex) {
+                    setNotice(errorText(ex));
+                });
+            });
+            li.appendChild(open);
+            var tools = el('div', 'lfa-history-tools');
+            if (c.owuiurl) {
+                var a = el('a', 'btn btn-icon btn-link btn-sm');
+                a.href = c.owuiurl;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.title = S.openinowui;
+                a.setAttribute('aria-label', S.openinowui + ': ' + c.title);
+                var ic = el('i', 'icon fa fa-arrow-up-right-from-square fa-fw');
+                ic.setAttribute('aria-hidden', 'true');
+                a.appendChild(ic);
+                tools.appendChild(a);
+            }
+            var del = el('button', 'btn btn-icon btn-link btn-sm');
+            del.type = 'button';
+            del.title = S.deleteconv;
+            del.setAttribute('aria-label', S.deleteconv + ': ' + c.title);
+            var di = el('i', 'icon fa fa-trash-can fa-fw');
+            di.setAttribute('aria-hidden', 'true');
+            del.appendChild(di);
+            del.addEventListener('click', function() {
+                manage('delete', c.id).then(function(res) {
+                    if (res && res.ok && c.current) {
+                        stopPolling();
+                        turns = {};
+                        els.messages.textContent = '';
+                        renderWelcome();
+                    }
+                    return null;
+                }).catch(function(ex) {
+                    setNotice(errorText(ex));
+                });
+            });
+            tools.appendChild(del);
+            li.appendChild(tools);
+            ul.appendChild(li);
+        });
+        els.history.appendChild(ul);
+    };
+
+    /**
+     * List / open / delete conversations; re-renders the list.
+     *
+     * @param {String} action
+     * @param {Number} convid
+     * @returns {Promise}
+     */
+    var manage = function(action, convid) {
+        return call('manage_conversations', {action: action, convid: convid || 0}).then(function(res) {
+            setNotice(res.ok ? '' : res.error);
+            renderHistory(res.conversations || []);
+            return res;
+        });
+    };
+
     var newConversation = function() {
         call('new_conversation', {}).then(function(res) {
             if (!res.ok) {
@@ -472,6 +613,7 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
                 return null;
             }
             stopPolling();
+            showHistory(false);
             turns = {};
             els.messages.textContent = '';
             setNotice('');
@@ -536,8 +678,22 @@ function($, Ajax, DrawerModule, PubSubModule, DrawerEventsModule) {
                 input: root.querySelector('[data-region="lfa-input"]'),
                 send: root.querySelector('[data-action="lfa-send"]'),
                 file: root.querySelector('[data-region="lfa-file"]'),
-                attachments: root.querySelector('[data-region="lfa-attachments"]')
+                attachments: root.querySelector('[data-region="lfa-attachments"]'),
+                history: root.querySelector('[data-region="lfa-history"]'),
+                historyBtn: root.querySelector('[data-action="lfa-history"]')
             };
+            els.historyBtn.addEventListener('click', function() {
+                if (historyOpen()) {
+                    showHistory(false);
+                    return;
+                }
+                showHistory(true);
+                els.history.textContent = '';
+                els.history.appendChild(el('p', 'lfa-history-empty', S.thinking));
+                manage('list', 0).catch(function(ex) {
+                    setNotice(errorText(ex));
+                });
+            });
             root.querySelector('[data-action="lfa-attach"]').addEventListener('click', function() {
                 els.file.click();
             });
