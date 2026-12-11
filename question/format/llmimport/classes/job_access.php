@@ -94,7 +94,7 @@ class job_access {
      *     editparams (the course or module identifier question/edit.php expects).
      */
     public static function load_import_target(int $categoryid): \stdClass {
-        global $DB, $COURSE;
+        global $DB, $COURSE, $PAGE;
 
         $category = $DB->get_record('question_categories', ['id' => $categoryid], '*', MUST_EXIST);
         $categorycontext = \context::instance_by_id($category->contextid);
@@ -112,6 +112,7 @@ class job_access {
             $editparams['cmid'] = $cm->id;
         } else {
             require_login();
+            $PAGE->set_context(\context_system::instance());
         }
         $contexts->require_one_edit_tab_cap('import');
 

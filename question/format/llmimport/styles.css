@@ -1,0 +1,417 @@
+/* Progress page of the llmimport question import. Everything is scoped to .llmimport-progress. */
+
+.llmimport-progress {
+    --llm-surface: #fff;
+    --llm-surface-2: #eeeef0;
+    --llm-line: #e1e1e5;
+    --llm-line-strong: #b9b9c0;
+    --llm-muted: #5a5a61;
+    --llm-ok: #0b7a5a;
+    --llm-warn: #a04a06;
+    --llm-bad: #c8283b;
+    --llm-run: #2860d0;
+}
+
+.llmimport-progress[hidden],
+.llmimport-progress [hidden] {
+    display: none !important;
+}
+
+.llmimport-file {
+    margin: 0 0 1rem;
+    color: var(--llm-muted);
+}
+
+.llmimport-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    background: var(--llm-surface);
+    border: 1px solid var(--llm-line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.llmimport-steps-col {
+    padding: 1.5rem;
+    border-right: 1px solid var(--llm-line);
+}
+
+.llmimport-found-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    background: #fbfbfc;
+}
+
+.llmimport-now {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.llmimport-now-text {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+
+.llmimport-now-sub {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--llm-muted);
+}
+
+.llmimport-elapsed {
+    flex: none;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--llm-muted);
+}
+
+.llmimport-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.llmimport-step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-top: 1px solid var(--llm-line);
+}
+
+.llmimport-step:first-child {
+    border-top: 0;
+}
+
+.llmimport-step-name {
+    font-weight: 600;
+}
+
+.llmimport-step-why,
+.llmimport-pages-wrap {
+    grid-column: 2 / 4;
+    margin-top: 2px;
+}
+
+.llmimport-step-why {
+    font-size: 0.85rem;
+    color: var(--llm-muted);
+}
+
+.llmimport-step-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--llm-muted);
+    white-space: nowrap;
+}
+
+.llmimport-step[data-state="pending"] .llmimport-step-name,
+.llmimport-step[data-state="skipped"] .llmimport-step-name {
+    color: var(--llm-muted);
+    font-weight: 500;
+}
+
+.llmimport-step[data-state="skipped"] .llmimport-step-name {
+    text-decoration: line-through;
+    text-decoration-color: var(--llm-line-strong);
+}
+
+.llmimport-mark {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    border: 2px solid var(--llm-line-strong);
+}
+
+.llmimport-step[data-state="running"] .llmimport-mark {
+    border-color: var(--llm-surface-2);
+    border-top-color: var(--llm-run);
+    animation: llmimport-spin 0.9s linear infinite;
+}
+
+.llmimport-step[data-state="done"] .llmimport-mark {
+    border-color: var(--llm-ok);
+    background: var(--llm-ok);
+}
+
+.llmimport-step[data-state="done"] .llmimport-mark::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.llmimport-step[data-state="skipped"] .llmimport-mark {
+    border-style: dashed;
+}
+
+.llmimport-step[data-state="skipped"] .llmimport-mark::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 8px;
+    height: 2px;
+    background: var(--llm-line-strong);
+}
+
+.llmimport-step[data-state="failed"] .llmimport-mark {
+    border-color: var(--llm-bad);
+    background: var(--llm-bad);
+}
+
+@keyframes llmimport-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* One cell per page. Pages are read in parallel, so the cells fill out of order. */
+.llmimport-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(24px, 32px));
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.llmimport-pg {
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--llm-line-strong);
+    border-radius: 4px;
+    background: var(--llm-surface);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--llm-muted);
+    display: grid;
+    place-items: end center;
+    padding-bottom: 3px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.llmimport-pg[data-state="text"] {
+    background: var(--llm-surface-2);
+    border-color: var(--llm-surface-2);
+}
+
+.llmimport-pg[data-state="running"] {
+    border-color: var(--llm-run);
+    color: var(--llm-run);
+    background: repeating-linear-gradient(180deg, #e9f0fc 0 3px, var(--llm-surface) 3px 7px);
+}
+
+.llmimport-pg[data-state="done"] {
+    background: var(--llm-ok);
+    border-color: var(--llm-ok);
+    color: #fff;
+}
+
+.llmimport-pg[data-state="retry"] {
+    border-color: var(--llm-warn);
+    border-style: dashed;
+    color: var(--llm-warn);
+}
+
+.llmimport-pg[data-state="failed"] {
+    background: var(--llm-bad);
+    border-color: var(--llm-bad);
+    color: #fff;
+}
+
+.llmimport-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--llm-muted);
+}
+
+.llmimport-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    border-radius: 2px;
+    border: 1px solid var(--llm-line-strong);
+}
+
+.llmimport-l-text::before {
+    background: var(--llm-surface-2);
+    border-color: var(--llm-surface-2);
+}
+
+.llmimport-l-running::before {
+    border-color: var(--llm-run);
+    background: #e9f0fc;
+}
+
+.llmimport-l-done::before {
+    background: var(--llm-ok);
+    border-color: var(--llm-ok);
+}
+
+.llmimport-l-retry::before {
+    border: 1px dashed var(--llm-warn);
+}
+
+.llmimport-l-failed::before {
+    background: var(--llm-bad);
+    border-color: var(--llm-bad);
+}
+
+.llmimport-notice {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--llm-warn);
+    border-radius: 6px;
+    background: #fbf3ec;
+    font-size: 0.85rem;
+}
+
+.llmimport-found-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.5rem 1.5rem 0.75rem;
+}
+
+.llmimport-found-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.llmimport-found-count {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.llmimport-found {
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0 1.5rem;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.llmimport-q {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-top: 1px solid var(--llm-line);
+    font-size: 0.9rem;
+    animation: llmimport-arrive 0.35s ease both;
+}
+
+.llmimport-q-n {
+    font-weight: 600;
+    color: var(--llm-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.llmimport-q-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.llmimport-q-type {
+    font-size: 12px;
+    color: var(--llm-muted);
+    white-space: nowrap;
+}
+
+.llmimport-found-empty {
+    padding: 8px 0;
+    color: var(--llm-muted);
+    font-size: 0.9rem;
+}
+
+@keyframes llmimport-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.llmimport-error {
+    margin: 0.75rem 1.5rem 0;
+    padding: 8px 12px;
+    border-left: 3px solid var(--llm-bad);
+    border-radius: 6px;
+    background: #fdeff1;
+    font-size: 0.9rem;
+}
+
+.llmimport-found-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--llm-line);
+}
+
+.llmimport-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+    .llmimport-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .llmimport-steps-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--llm-line);
+    }
+
+    .llmimport-found-col {
+        min-height: 0;
+    }
+
+    .llmimport-found {
+        max-height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .llmimport-step[data-state="running"] .llmimport-mark {
+        animation: none;
+        border-color: var(--llm-run);
+    }
+
+    .llmimport-q {
+        animation: none;
+    }
+
+    .llmimport-pg {
+        transition: none;
+    }
+}
