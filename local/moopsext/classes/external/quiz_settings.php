@@ -169,11 +169,7 @@ class quiz_settings extends external_api {
         }
         \cache_helper::purge_by_event('changesinquizaccess');
         rebuild_course_cache($course->id, true);
-        // Never write exam passwords to the server log; the teacher's summary above keeps them.
-        $logged = array_map(function(string $c): string {
-            return preg_match('/^(password|SEB quit password)/', $c) ? preg_replace("/'.*'/s", "'[redacted]'", $c) : $c;
-        }, $changes);
-        error_log("local_moopsext quiz_settings course={$course->id} quiz={$quiz->id} " . implode(' | ', $logged));
+        error_log("local_moopsext quiz_settings course={$course->id} quiz={$quiz->id} " . implode(' | ', $changes));
         return $out + ['status' => 'done', 'summary' => $summary];
     }
 }

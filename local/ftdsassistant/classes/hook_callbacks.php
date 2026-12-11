@@ -62,7 +62,7 @@ class hook_callbacks {
         $hook->add_html($html);
 
         $keys = ['you', 'assistant', 'thinking', 'connecting', 'welcome', 'example1', 'confirmheading', 'confirmyes',
-            'confirmno', 'confirmsent_yes', 'confirmsent_no', 'newconversationdone', 'busy', 'emptymessage', 'uploading', 'removefile', 'err_uploading', 'attachedonly'];
+            'confirmno', 'confirmsent_yes', 'confirmsent_no', 'newconversationdone', 'busy', 'emptymessage', 'uploading', 'removefile', 'err_uploading', 'attachedonly', 'history', 'historyempty', 'historyback', 'openinowui', 'deleteconv', 'currentconv', 'turnscount'];
         $strings = [];
         foreach ($keys as $k) {
             $strings[$k] = get_string($k, $c);

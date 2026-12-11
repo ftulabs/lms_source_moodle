@@ -255,6 +255,15 @@ $functions = [
         'ajax'        => false,
         'services'    => [],
     ],
+    'local_moopsext_create_questions' => [
+        'classname'   => \local_moopsext\external\create_questions::class,
+        'methodname'  => 'execute',
+        'description' => 'Create new multiple-choice and CodeRunner (SQL/Python) questions in a course bank; CodeRunner expected outputs computed on Jobe from the reference answer.',
+        'type'        => 'write',
+        'capabilities'=> 'local/moopsext:createfromtemplate',
+        'ajax'        => false,
+        'services'    => [],
+    ],
     'local_moopsext_code_tests' => [
         'classname'   => \local_moopsext\external\code_tests::class,
         'methodname'  => 'execute',
@@ -362,6 +371,7 @@ $services = [
             'local_moopsext_import_quiz_xml',
             'local_moopsext_quiz_settings',
             'local_moopsext_code_tests',
+            'local_moopsext_create_questions',
             'local_moopsext_records',
             'local_moopsext_notify_teacher',
         ],

@@ -24,6 +24,9 @@ namespace local_ftdsassistant\local;
  */
 class turn_runner {
 
+    /** Hard cap on one turn, seconds (not counting time spent waiting for a confirmation). */
+    private const MAXTURN = 1800;
+
     /** @var \stdClass */
     private \stdClass $turn;
     /** @var \stdClass */
@@ -44,6 +47,8 @@ class turn_runner {
     private bool $done = false;
     /** @var string */
     private string $owuierror = '';
+    /** @var array tool calls seen so far, call id => name (for the progress line) */
+    private array $calls = [];
 
     /**
      * Run a queued turn to completion. Never throws: failures are written to the turn.
@@ -215,14 +220,17 @@ class turn_runner {
      * @param socketio_client $sio
      */
     private function event_loop(socketio_client $sio): void {
-        $limit = max(30, (int)get_config('local_ftdsassistant', 'turntimeout') ?: 240);
+        // Idle limit: long agentic turns (many tool calls) are fine as long as OWUI keeps sending events.
+        $limit = max(30, (int)get_config('local_ftdsassistant', 'turntimeout') ?: 300);
         $deadline = time() + $limit;
+        $hardstop = time() + self::MAXTURN;
         $lastcheck = microtime(true);
         while (!$this->done) {
-            if (time() > $deadline) {
+            if (time() > $deadline || time() > $hardstop) {
                 throw new \moodle_exception('err_timeout', 'local_ftdsassistant', '', $limit);
             }
             foreach ($sio->poll(0.5) as $packet) {
+                $deadline = max($deadline, time() + $limit);
                 if ($packet['event'] !== 'events' || !is_array($packet['args'][0] ?? null)) {
                     if ($packet['ackid'] !== null) {
                         $sio->ack($packet['ackid'], [null]);
@@ -234,7 +242,8 @@ class turn_runner {
                     && ($payload['message_id'] ?? '') === $this->turn->asstmsgid;
                 if ($packet['ackid'] !== null) {
                     $waited = $this->handle_call($sio, $packet['ackid'], $ours, $payload['data'] ?? []);
-                    $deadline += $waited;
+                    $deadline = time() + $limit;
+                    $hardstop += $waited;
                     continue;
                 }
                 if ($ours) {
@@ -334,7 +343,9 @@ class turn_runner {
                     $this->text .= $data['delta'];
                     $this->dirty = true;
                 } else if ($dtype === 'response.output_item.added' && ($data['item']['type'] ?? '') === 'function_call') {
-                    $this->set_statustext('⚙ ' . (string)($data['item']['name'] ?? ''));
+                    $item = $data['item'];
+                    $this->calls[(string)($item['call_id'] ?? $item['id'] ?? count($this->calls))] = (string)($item['name'] ?? '');
+                    $this->set_statustext($this->step_text([(string)($item['name'] ?? '')]));
                 }
                 if (isset($data['output']) && is_array($data['output'])) {
                     $this->apply_output($data['output']);
@@ -390,19 +401,43 @@ class turn_runner {
                 }
             } else if ($t === 'function_call') {
                 $called[(string)($item['call_id'] ?? $item['id'] ?? '')] = (string)($item['name'] ?? '');
+                $this->calls[(string)($item['call_id'] ?? $item['id'] ?? count($this->calls))] = (string)($item['name'] ?? '');
             } else if ($t === 'function_call_output') {
                 $answered[(string)($item['call_id'] ?? '')] = true;
             }
         }
-        $joined = trim(implode("\n\n", array_filter($texts, fn($s) => trim($s) !== '')));
+        // The model often repeats the same lead-in before each tool round: show each paragraph once.
+        $seen = [];
+        $paras = [];
+        foreach ($texts as $t) {
+            foreach (preg_split('/\n{2,}/', trim($t)) as $para) {
+                $key = preg_replace('/\s+/u', ' ', trim($para));
+                if ($key !== '' && !isset($seen[$key])) {
+                    $seen[$key] = true;
+                    $paras[] = trim($para);
+                }
+            }
+        }
+        $joined = implode("\n\n", $paras);
         if ($joined !== '') {
             $this->text = $joined;
             $this->dirty = true;
         }
         $running = array_diff_key($called, $answered);
         if ($running) {
-            $this->set_statustext('⚙ ' . implode(', ', array_unique($running)));
+            $this->set_statustext($this->step_text(array_values(array_unique($running))));
         }
+    }
+
+    /**
+     * Progress line: "Bước 5 · ⚙ tool_a, tool_b".
+     *
+     * @param string[] $running tools running now
+     * @return string
+     */
+    private function step_text(array $running): string {
+        $names = implode(', ', array_filter($running));
+        return get_string('step', 'local_ftdsassistant', count($this->calls)) . ($names !== '' ? ' · ⚙ ' . $names : '');
     }
 
     /**

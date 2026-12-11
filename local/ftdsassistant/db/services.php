@@ -53,6 +53,15 @@ $functions = [
         'readonlysession' => true,
         'capabilities' => 'moodle/site:config',
     ],
+    'local_ftdsassistant_manage_conversations' => [
+        'classname' => \local_ftdsassistant\external\manage_conversations::class,
+        'description' => 'List, reopen or remove the calling admin\'s sidebar conversations.',
+        'type' => 'write',
+        'ajax' => true,
+        'loginrequired' => true,
+        'readonlysession' => true,
+        'capabilities' => 'moodle/site:config',
+    ],
     'local_ftdsassistant_new_conversation' => [
         'classname' => \local_ftdsassistant\external\new_conversation::class,
         'description' => 'Close the current sidebar conversation and start a new one.',

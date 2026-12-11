@@ -134,8 +134,9 @@ class exam_rules {
         }
         $existing = $DB->get_record('quizaccess_examlock', ['quizid' => $quizid]);
         if (!$on) {
+            // Monitoring off; the in-browser Check (browsercheck) keeps working on its own.
             if ($existing) {
-                $DB->delete_records('quizaccess_examlock', ['quizid' => $quizid]);
+                $DB->set_field('quizaccess_examlock', 'enabled', 0, ['id' => $existing->id]);
             }
             return true;
         }
