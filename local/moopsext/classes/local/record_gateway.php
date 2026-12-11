@@ -85,7 +85,9 @@ class record_gateway {
             case 'gradecourse':
                 return [(int)$row->courseid];
             case 'quiz':
-                return [(int)$DB->get_field('quiz', 'course', ['id' => $table === 'quiz_attempts' ? $row->quiz : $row->quizid])];
+                // quiz_attempts and quiz_overrides name the column 'quiz'; the others 'quizid'.
+                $quizid = isset($row->quizid) ? $row->quizid : $row->quiz;
+                return [(int)$DB->get_field('quiz', 'course', ['id' => $quizid])];
             case 'qref':
                 $ctx = \context::instance_by_id((int)$row->usingcontextid, IGNORE_MISSING);
                 $cctx = $ctx ? $ctx->get_course_context(false) : null;
@@ -215,6 +217,12 @@ class record_gateway {
                     throw requester::error("op {$n}: question " . ($op['id'] ?? '?') . ' not found.');
                 }
                 self::check_row('question', $q, $scope, true);
+                // question_versioner::new_version copies only CodeRunner's option tables, so a
+                // new version of any other qtype would be a broken question.
+                if ($q->qtype !== 'coderunner') {
+                    throw requester::error("op {$n}: question {$q->id} is a {$q->qtype} question; "
+                        . 'new_question_version supports CodeRunner questions only. Edit it in Moodle instead.');
+                }
                 $lines[] = "op {$n}: new version of question {$q->id} \"{$q->name}\" (old attempts keep the old version; "
                     . 'later ops in this batch must use the new id, so run this op ALONE first).';
                 $plan[] = ['op' => $kind, 'table' => 'question', 'id' => (int)$q->id];

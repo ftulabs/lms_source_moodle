@@ -1,7 +1,7 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026120900;
+$plugin->version   = 2026121100;
 $plugin->requires  = 2023041800; // Moodle 4.2+
 $plugin->component = 'local_moopsext';
 $plugin->maturity  = MATURITY_BETA;
