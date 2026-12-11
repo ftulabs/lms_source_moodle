@@ -58,6 +58,14 @@
         white-space: pre-line;
     }
 
+    // The About column's links sit in running text, so they keep an
+    // underline to read as links.
+    .address-line a,
+    .address-line p a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
     .copyright-area,
     .copyright-area p {
         color: var(--lms-text-muted);
