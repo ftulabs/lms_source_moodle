@@ -199,3 +199,13 @@ body.examlock-banner-on {
 .examlock-results td.examlock-mark {
     font-weight: 700;
 }
+
+/* No course content (slides, other activities) during a monitored attempt. */
+body.quizaccess-examlock #theme_boost-drawers-courseindex,
+body.quizaccess-examlock .drawer-toggler.drawer-left-toggle,
+body.quizaccess-examlock [data-target="theme_boost-drawers-courseindex"] {
+    display: none !important;
+}
+body.quizaccess-examlock #page.drawers.show-drawer-left {
+    margin-left: 0 !important;
+}

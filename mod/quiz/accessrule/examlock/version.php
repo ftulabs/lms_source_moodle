@@ -16,7 +16,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'quizaccess_examlock';
-$plugin->version   = 2026120200;
+$plugin->version   = 2026121101;
 $plugin->requires  = 2023042400; // Moodle 4.2 (mod_quiz\local\access_rule_base).
 $plugin->maturity  = MATURITY_BETA;
 $plugin->release   = '0.2.0';
