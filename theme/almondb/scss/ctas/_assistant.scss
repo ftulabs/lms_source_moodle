@@ -83,6 +83,12 @@ $lfa: '[data-region="right-hand-drawer"].local-ftdsassistant-drawer';
                 outline: 2px solid var(--lms-mark);
                 outline-offset: 1px;
             }
+
+            // The history button while the history is open.
+            &.lfa-active {
+                color: var(--lms-text);
+                background: var(--lms-surface-2);
+            }
         }
     }
 
@@ -208,6 +214,132 @@ $lfa: '[data-region="right-hand-drawer"].local-ftdsassistant-drawer';
 
     .lfa-dots span {
         background: var(--lms-text-muted);
+    }
+
+    // While the assistant works: what it is doing, how long it has taken, and a sliding bar. The bar is ink on
+    // a grey track, so the sparkle stays the only colour in the drawer. The status spans the message width, so
+    // the bar does not shrink to the length of the status text.
+    .lfa-msg-assistant .lfa-status {
+        align-self: stretch;
+    }
+
+    .lfa-status-text {
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-clock {
+        color: var(--lms-text-muted);
+        font-weight: 500;
+    }
+
+    .lfa-progress {
+        height: 2px;
+        margin-top: $ctas-sp-8;
+        background: var(--lms-surface-2);
+
+        span {
+            background: var(--lms-text);
+        }
+    }
+
+    // --- Conversation history: replaces the messages while it is open ---
+
+    .lfa-history {
+        padding: $ctas-sp-12 12px $ctas-sp-16;
+        background: transparent;
+    }
+
+    .lfa-history-head {
+        padding: 0 0 $ctas-sp-8;
+    }
+
+    .lfa-history-back {
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: var(--lms-text-muted);
+        font-weight: 500;
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            color: var(--lms-text);
+            background: var(--lms-surface-2);
+            text-decoration: none;
+        }
+    }
+
+    .lfa-history-empty {
+        padding: $ctas-sp-16 8px;
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-history-item {
+        border-radius: 10px;
+        margin-bottom: 2px;
+
+        &:hover,
+        &:focus-within {
+            background: var(--lms-surface-2);
+        }
+
+        // The open conversation: the same grey as a hovered row, with its title in bold.
+        &.lfa-current {
+            background: var(--lms-surface-2);
+
+            .lfa-history-title {
+                font-weight: 600;
+            }
+        }
+    }
+
+    .lfa-history-open {
+        gap: 2px;
+        padding: 10px 8px 10px 12px;
+        border-radius: 10px;
+        color: var(--lms-text);
+
+        &:focus-visible {
+            outline: 2px solid var(--lms-mark);
+            outline-offset: -2px;
+        }
+    }
+
+    .lfa-history-title {
+        font-size: .9375rem;
+        color: var(--lms-text);
+    }
+
+    .lfa-history-meta {
+        font-size: .8125rem;
+        color: var(--lms-text-muted);
+    }
+
+    .lfa-history-tools .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 8px;
+        color: var(--lms-text-muted);
+
+        &:hover,
+        &:focus {
+            color: var(--lms-text);
+            background: var(--lms-bg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--lms-mark);
+            outline-offset: 1px;
+        }
+    }
+
+    // Deleting is the one destructive action here, so its button turns red on hover.
+    .lfa-history-tools .btn:last-child:hover,
+    .lfa-history-tools .btn:last-child:focus {
+        color: var(--lms-danger);
     }
 
     .lfa-error {
