@@ -52,9 +52,34 @@
         }
     }
 
+    // The address setting is plain text (format_string strips tags), so its
+    // line breaks are kept by CSS instead of <br>.
+    .footer-dec p {
+        white-space: pre-line;
+    }
+
     .copyright-area,
     .copyright-area p {
         color: var(--lms-text-muted);
+    }
+
+    .copyright-area .small {
+        line-height: 1.8;
+    }
+
+    .copyright-area a {
+        color: var(--lms-text);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: var(--lms-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--lms-mark);
+            outline-offset: 2px;
+        }
     }
 }
 
