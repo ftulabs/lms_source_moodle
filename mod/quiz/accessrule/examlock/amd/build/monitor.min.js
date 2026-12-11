@@ -33,7 +33,7 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
     var timers = [];
     var el = {};
     var st = {
-        entered: false, resumeUntil: 0, away: false, reason: '', since: 0, leaving: false, finished: false,
+        entered: false, resumeUntil: 0, examNav: 0, away: false, reason: '', since: 0, leaving: false, finished: false,
         departures: 0, lastDeparture: null, queue: [], lastmsgid: 0, inflight: false, online: true,
         lastSentCkpt: '', lastSentAt: 0, lastLocalCkpt: '', fsSupported: true, devtoolsOpen: false,
         lastContextLog: 0, originalTitle: document.title, notification: null, lastNotify: 0
@@ -99,22 +99,83 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         return st.resumeUntil > Date.now();
     }
 
-    function rememberFullscreen() {
+    // Is this URL one of the exam's own pages (another question, the summary, submitting)?
+    function isExamUrl(href) {
         try {
-            window.sessionStorage.setItem(fsKey(), isFullscreen() ? String(Date.now()) : '');
+            var u = new URL(href, window.location.href);
+            if (u.origin !== window.location.origin) {
+                return false;
+            }
+            if (!/\/mod\/quiz\/(attempt|summary|processattempt|review)\.php$/.test(u.pathname)) {
+                return false;
+            }
+            var a = u.searchParams.get('attempt');
+            return !a || parseInt(a, 10) === attemptid;
         } catch (e) {
-            // Private mode: the student just clicks "Go fullscreen" again.
+            return false;
+        }
+    }
+
+    function watchExamNavigation() {
+        // Record the intent just before a navigation: exam pages are not departures, anything else is.
+        document.addEventListener('click', function(e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (a && isExamUrl(a.href)) {
+                st.examNav = Date.now();
+            }
+        }, true);
+        document.addEventListener('submit', function(e) {
+            var f = e.target;
+            if (f && f.action && isExamUrl(f.action)) {
+                st.examNav = Date.now();
+            }
+        }, true);
+    }
+
+    function rememberLeave() {
+        var inside = Date.now() - st.examNav < 10000;
+        try {
+            window.sessionStorage.setItem(fsKey(), JSON.stringify({t: Date.now(), fs: isFullscreen(), inside: inside}));
+        } catch (e) {
+            // Private mode: nothing to carry over.
+        }
+    }
+
+    function navigationType() {
+        try {
+            var n = window.performance.getEntriesByType('navigation')[0];
+            return n ? n.type : '';
+        } catch (e) {
+            return '';
         }
     }
 
     function resumeFullscreenOnInput() {
-        var was = 0;
+        var was = null;
         try {
-            was = parseInt(window.sessionStorage.getItem(fsKey()) || '0', 10);
+            was = JSON.parse(window.sessionStorage.getItem(fsKey()) || 'null');
+            window.sessionStorage.removeItem(fsKey());
         } catch (e) {
             return;
         }
-        if (!was || Date.now() - was > 60000 || !st.fsSupported) {
+        if (!was || !was.t) {
+            return;
+        }
+        var away = Date.now() - was.t;
+        var inside = was.inside || navigationType() === 'reload';
+        if (!inside && away < 12 * 3600 * 1000) {
+            // Went to another page (course content, slides, another site...) and came back.
+            st.departures++;
+            save('departures', st.departures);
+            logEvent('left_page', away, '');
+            setTimeout(function() {
+                toast(S.js_lefttitle, fill(S.js_lefttext, {
+                    time: fmtTime(was.t), duration: fmtDur(away), count: st.departures
+                }), 'warn');
+            }, 500);
+            return;
+        }
+        if (!inside || !was.fs || away > 60000 || !st.fsSupported) {
             return;
         }
         // Moved between exam pages while in fullscreen: the first click or key press on this page
@@ -460,36 +521,9 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         return normalise(parts.join('\n'));
     }
 
-    // Text the student copied or cut inside this page. A cut removes the text from the page,
-    // so without this, moving code around in the editor (cut, then paste) was blocked.
-    var copiedHere = [];
-
-    function rememberCopy() {
-        var t = '';
-        try {
-            var ed = document.activeElement && document.activeElement.closest &&
-                document.activeElement.closest('.ace_editor');
-            if (ed && ed.env && ed.env.editor) {
-                t = ed.env.editor.getCopyText();
-            }
-        } catch (err) {
-            // Not an Ace editor we can read.
-        }
-        if (!t && window.getSelection) {
-            t = String(window.getSelection());
-        }
-        t = normalise(t);
-        if (t.length > SHORT_PASTE) {
-            copiedHere.push(t);
-            if (copiedHere.length > 20) {
-                copiedHere.shift();
-            }
-        }
-    }
-
     function allowedTransfer(text) {
         var t = normalise(text);
-        return t.length <= SHORT_PASTE || copiedHere.indexOf(t) !== -1 || pageText().indexOf(t) !== -1;
+        return t.length <= SHORT_PASTE || pageText().indexOf(t) !== -1;
     }
 
     function onPaste(e) {
@@ -828,6 +862,7 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         st.departures = load('departures', 0);
         st.lastmsgid = load('lastmsgid', 0);
         buildUi();
+        watchExamNavigation();
         resumeFullscreenOnInput();
 
         document.addEventListener('visibilitychange', evaluate);
@@ -851,14 +886,12 @@ define(['core/ajax', 'core/str'], function(Ajax, Str) {
         });
         window.addEventListener('keydown', onKeyDown, true);
         window.addEventListener('contextmenu', onContextMenu, true);
-        window.addEventListener('copy', rememberCopy, true);
-        window.addEventListener('cut', rememberCopy, true);
         window.addEventListener('paste', onPaste, true);
         window.addEventListener('drop', onDrop, true);
         watchDiagnostics();
         var markLeaving = function() {
             if (!st.leaving) {
-                rememberFullscreen();
+                rememberLeave();
             }
             st.leaving = true;
             takeCheckpoint();
