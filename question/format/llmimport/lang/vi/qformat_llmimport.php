@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['button_viewprogress'] = 'Xem tiến độ';
 $string['error_backendunreachable'] = 'Không thể kết nối tới máy chủ (HTTP {$a->code} {$a->detail}).';
 $string['error_filenotfound'] = 'Không tìm thấy tệp đã tải lên.';
 $string['error_invalidresponse'] = 'Máy chủ trả về dữ liệu không hợp lệ.';
@@ -31,6 +32,8 @@ $string['error_jobcancelled'] = 'Việc nhập đã bị huỷ trước khi hoà
 $string['error_jobfailed'] = 'Không thể chuyển đổi tài liệu: {$a}';
 $string['error_noquestions'] = 'Không tìm thấy câu hỏi nào trong tệp đã tải lên.';
 $string['error_serviceunconfigured'] = 'Chưa cấu hình địa chỉ máy chủ (cần thiết lập qformat_llmimport/serviceurl hoặc biến môi trường LLMIMPORT_URL).';
+$string['error_unknownjob'] = 'Không còn tìm thấy lượt nhập này. Hãy nhập lại từ ngân hàng câu hỏi.';
+$string['notice_jobcontinues'] = 'Tài liệu vẫn đang được xử lý. Tiến độ sẽ hiện ở trang tiếp theo.';
 $string['notice_reviewrequired'] = 'Lưu ý: Đề thi được trích xuất tự động bằng AI. Giảng viên vui lòng rà soát lại câu hỏi, đáp án và điểm số trước khi sử dụng.';
 $string['notice_validationwarnings'] = 'Bộ kiểm tra ghi nhận {$a} cảnh báo cần rà soát (ví dụ: câu hỏi chưa có đáp án hoặc thiếu testcase).';
 $string['pluginname'] = 'Nhập đề thi (PDF/DOCX/Hình ảnh)';
