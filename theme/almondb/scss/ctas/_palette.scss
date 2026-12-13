@@ -584,7 +584,11 @@ body .navbar-light {
     }
 }
 
+// frontpage.css gives the back-to-top button z-index 10009, which lifts it over the drawers and the right-hand
+// assistant drawer (at $zindex-sticky + 1). Put it back on Moodle's scale with the other fixed page elements, so
+// anything Moodle draws over the page also covers it.
 body .scrollUp {
+    z-index: $zindex-sticky;
     background-color: var(--lms-surface-2);
     border: 1px solid var(--lms-border);
     color: var(--lms-text);
